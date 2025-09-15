@@ -1,26 +1,851 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #475569;
+  --card: #fdf2f8;
+  --card-foreground: #be123c;
+  --popover: #ffffff;
+  --popover-foreground: #475569;
+  --primary: #be123c;
+  --primary-foreground: #ffffff;
+  --secondary: #fdf2f8;
+  --secondary-foreground: #475569;
+  --muted: #fefce8;
+  --muted-foreground: #374151;
+  --accent: #ec4899;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e5e7eb;
+  --input: #ffffff;
+  --ring: rgba(190, 18, 60, 0.5);
+  --chart-1: #f97316;
+  --chart-2: #ea580c;
+  --chart-3: #d97706;
+  --chart-4: #be123c;
+  --chart-5: #ec4899;
+  --radius: 0.5rem;
+  --sidebar: #f8fafb;
+  --sidebar-foreground: #475569;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #be123c;
+  --sidebar-accent: #ec4899;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: rgba(190, 18, 60, 0.3);
+}
+
+.dark {
+  /* Updated dark mode colors for synthwave aesthetic with better contrast */
+  --background: oklch(0.08 0 0);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.12 0 0);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.12 0 0);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: #ff0080;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.4 0 0);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.2 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: #00ffff;
+  --accent-foreground: #000000;
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.3 0 0);
+  --input: oklch(0.2 0 0);
+  --ring: oklch(0.6 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.12 0 0);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.95 0 0);
+  --sidebar-accent: oklch(0.4 0 0);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(0.3 0 0);
+  --sidebar-ring: oklch(0.6 0 0);
 }
 
 @theme inline {
+  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-mono;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Added synthwave sun animation and simplified effects */
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.blink {
+  animation: blink 1s infinite;
+}
+
+.synthwave-sun {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ff0080 0%, #ff0080 50%, #00ffff 50%, #00ffff 100%);
+  position: relative;
+  margin: 0 auto 2rem;
+}
+
+.synthwave-sun::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #080808; /* Darker lines for better contrast */
+  box-shadow: 0 -20px 0 #080808, 0 -40px 0 #080808, 0 -60px 0 #080808, 0 -80px 0 #080808, 0 20px 0 #080808, 0 40px 0
+    #080808, 0 60px 0 #080808, 0 80px 0 #080808;
+}
+
+.terminal-simple {
+  background: #1a1a1a;
+  border: 1px solid #444; /* Lighter border */
+  border-radius: 8px;
+  padding: 1rem;
+  font-family: "Courier New", monospace;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.terminal-enhanced {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  border: 2px solid #ff0080;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255, 0, 128, 0.3), inset 0 0 20px rgba(0, 255, 255, 0.1);
+  max-width: 700px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.terminal-header {
+  background: linear-gradient(90deg, #333 0%, #444 100%);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #555;
+}
+
+.terminal-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.terminal-button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.terminal-button.red {
+  background: #ff5f56;
+}
+
+.terminal-button.yellow {
+  background: #ffbd2e;
+}
+
+.terminal-button.green {
+  background: #27ca3f;
+}
+
+.terminal-title {
+  color: #ccc;
+  font-size: 0.875rem;
+  font-family: monospace;
+}
+
+.terminal-content {
+  padding: 1.5rem;
+  min-height: 120px;
+}
+
+.ascii-art {
+  text-align: center;
+  filter: drop-shadow(0 0 10px rgba(255, 0, 128, 0.5));
+}
+
+.ascii-art pre {
+  background: linear-gradient(45deg, #ff0080, #00ffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    filter: drop-shadow(0 0 5px rgba(255, 0, 128, 0.5));
+  }
+  to {
+    filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+  }
+}
+
+.retro-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  background: linear-gradient(45deg, var(--primary), var(--accent));
+  border: none;
+  border-radius: var(--radius);
+  color: var(--primary-foreground);
+  font-weight: 700;
+  font-family: monospace;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(255, 0, 128, 0.2);
+  overflow: hidden;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+.retro-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.retro-button:hover::before {
+  left: 100%;
+}
+
+.retro-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(255, 0, 128, 0.4);
+}
+
+.retro-button-text {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out;
+}
+
+.social-icons {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--secondary);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.social-icons a {
+  color: var(--muted-foreground);
+  transition: all 0.3s ease;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.social-icons a:hover {
+  color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 0, 128, 0.3);
+}
+
+/* Added specific styles for better tag contrast */
+.tag-style {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+  .synthwave-sun {
+    width: 150px;
+    height: 150px;
+  }
+
+  .ascii-art pre {
+    font-size: 0.6rem;
+  }
+
+  .terminal-enhanced {
+    max-width: 90%;
+  }
+
+  .retro-button {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  .hexagon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .logo-text {
+    font-size: 2rem;
+  }
+
+  .code-editor {
+    max-width: 95%;
+  }
+
+  .editor-content {
+    padding: 1rem;
+  }
+
+  .editor-content pre {
+    font-size: 0.75rem;
+  }
+}
+
+/* Enhanced banner section with better visual hierarchy */
+.hero-banner {
+  position: relative;
+  width: 100%;
+  padding: 2rem 0;
+  background: linear-gradient(135deg, rgba(255, 0, 128, 0.1) 0%, rgba(0, 255, 255, 0.1) 100%);
+  border-radius: var(--radius);
+  margin-bottom: 3rem;
+}
+
+.tech-banner-container {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.tech-banner-image {
+  max-width: 100%;
+  height: auto;
+  width: 500px;
+  border-radius: var(--radius);
+  box-shadow: 0 0 40px rgba(255, 0, 128, 0.3), 0 0 80px rgba(0, 255, 255, 0.2);
+  animation: banner-glow 4s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.tech-banner-image:hover {
+  transform: scale(1.02);
+}
+
+@keyframes banner-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 40px rgba(255, 0, 128, 0.3), 0 0 80px rgba(0, 255, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 60px rgba(0, 255, 255, 0.4), 0 0 100px rgba(255, 0, 128, 0.3);
+  }
+}
+
+/* Improved code editor section with better spacing and visual hierarchy */
+.code-editor-section {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 2rem;
+}
+
+.code-editor {
+  background: var(--card);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  box-shadow: 0 0 30px rgba(255, 0, 128, 0.2), inset 0 0 20px rgba(0, 255, 255, 0.05);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  flex: 1; /* Take remaining space */
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-header {
+  background: linear-gradient(90deg, var(--muted) 0%, var(--secondary) 100%);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.editor-lang {
+  color: var(--primary-foreground);
+  font-size: 0.875rem;
+  font-family: monospace;
+  background: var(--primary);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.editor-content {
+  padding: 2rem;
+  background: var(--card);
+  position: relative;
+  flex: 1; /* Take remaining space after header */
+  display: flex;
+  align-items: flex-start; /* Align code to top */
+}
+
+.editor-content pre {
+  color: var(--card-foreground);
+  line-height: 1.8;
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+/* Enhanced language switcher with better visual feedback */
+.language-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: var(--secondary);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.language-button {
+  padding: 0.75rem 1.5rem;
+  font-family: monospace;
+  font-weight: 600;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.language-button.active {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+  box-shadow: 0 0 15px rgba(255, 0, 128, 0.3);
+}
+
+.language-button.inactive {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  border-color: var(--border);
+}
+
+.language-button.inactive:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.language-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Enhanced navigation buttons with consistent styling */
+.navigation-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 3rem 0;
+}
+
+.navigation-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+/* Improved social icons section */
+.social-icons {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--secondary);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.social-icons a {
+  color: var(--muted-foreground);
+  transition: all 0.3s ease;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.social-icons a:hover {
+  color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 0, 128, 0.3);
+}
+
+/* Enhanced language logo display */
+.language-logo {
+  text-align: center;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.language-logo pre {
+  background: linear-gradient(45deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 10px rgba(255, 0, 128, 0.3));
+  font-weight: bold;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+  .tech-banner-image {
+    width: 350px;
+  }
+
+  .navigation-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .retro-button {
+    width: 200px;
+  }
+
+  .social-icons {
+    gap: 1rem;
+  }
+
+  .language-switcher {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tech-banner-image {
+    width: 280px;
+  }
+
+  .language-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Improved grid layout for equal height cards */
+.auto-rows-fr {
+  grid-auto-rows: 1fr;
+}
+
+/* Added improved language logo styles for better visibility */
+.language-logo {
+  text-align: center;
+  margin-top: 1rem;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.language-logo pre {
+  background: linear-gradient(45deg, #ff0080, #00ffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 8px rgba(255, 0, 128, 0.4));
+  font-weight: bold;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  text-align: center;
+  white-space: pre;
+  font-family: "Courier New", monospace;
+}
+
+/* Ensure logos are properly sized on different screens */
+@media (max-width: 768px) {
+  .language-logo {
+    min-height: 100px;
+  }
+
+  .language-logo pre {
+    font-size: 0.6rem;
+    letter-spacing: 0.5px;
+  }
+}
+
+@media (min-width: 769px) {
+  .language-logo pre {
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .language-logo pre {
+    font-size: 0.875rem;
+  }
+}
+
+/* Adding improved hero section and banner styles */
+.hero-section {
+  position: relative;
+  width: 100%;
+  padding: 3rem 0;
+  margin-bottom: 3rem;
+}
+
+.tech-banner-wrapper {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  padding: 2rem;
+  background: linear-gradient(135deg, rgba(255, 0, 128, 0.05) 0%, rgba(0, 255, 255, 0.05) 100%);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 0, 128, 0.2);
+}
+
+.tech-banner-main {
+  max-width: 100%;
+  height: auto;
+  width: 600px;
+  border-radius: var(--radius);
+  box-shadow: 0 0 50px rgba(255, 0, 128, 0.4), 0 0 100px rgba(0, 255, 255, 0.3);
+  animation: banner-pulse 6s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.tech-banner-main:hover {
+  transform: scale(1.03);
+}
+
+@keyframes banner-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 50px rgba(255, 0, 128, 0.4), 0 0 100px rgba(0, 255, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 70px rgba(0, 255, 255, 0.5), 0 0 120px rgba(255, 0, 128, 0.4);
+  }
+}
+
+/* Adding improved editor container with sidebar for language display */
+.editor-container {
+  display: flex;
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-items: stretch; /* Changed from flex-start to stretch for equal heights */
+}
+
+.editor-sidebar {
+  flex-shrink: 0;
+  width: 250px;
+  background: var(--card);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: 0 0 20px rgba(255, 0, 128, 0.2);
+  display: flex; /* Added flex to control internal layout */
+  flex-direction: column;
+  justify-content: center; /* Center content vertically */
+}
+
+.current-language-display {
+  text-align: center;
+  height: 100%; /* Take full height of sidebar */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center content vertically */
+}
+
+.language-logo-container {
+  background: linear-gradient(135deg, rgba(255, 0, 128, 0.1), rgba(0, 255, 255, 0.1));
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(255, 0, 128, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px; /* Ensure consistent height */
+}
+
+.language-logo-ascii {
+  background: linear-gradient(45deg, #ff0080, #00ffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 10px rgba(255, 0, 128, 0.5));
+  font-weight: bold;
+  font-size: 0.7rem;
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+  font-family: "Courier New", monospace;
+  white-space: pre;
+  margin: 0;
+  text-align: center;
+}
+
+.language-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center; /* Center align the language info */
+}
+
+.language-name {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--primary);
+  font-family: monospace;
+}
+
+.language-ext {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  font-family: monospace;
+  background: var(--muted);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius);
+  display: inline-block;
+}
+
+/* Responsive adjustments for the new layout */
+@media (max-width: 768px) {
+  .editor-container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .editor-sidebar {
+    width: 100%;
+  }
+
+  .tech-banner-main {
+    width: 400px;
+  }
+
+  .language-logo-ascii {
+    font-size: 0.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tech-banner-main {
+    width: 300px;
+  }
+
+  .tech-banner-wrapper {
+    padding: 1rem;
+  }
+
+  .editor-sidebar {
+    padding: 1rem;
+  }
+
+  .language-logo-ascii {
+    font-size: 0.5rem;
+  }
 }
