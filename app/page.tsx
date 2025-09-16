@@ -249,6 +249,7 @@ export default function HomePage() {
 
   const t = translations[language]
   const currentProgrammingLang = programmingLanguages[currentLang]
+  const fullCode = currentProgrammingLang.code[language]
 
   useEffect(() => {
     const autoRotateTimer = setInterval(() => {
@@ -276,7 +277,7 @@ export default function HomePage() {
         if (i < code.length) {
           setTypedCode(code.slice(0, i + 1))
           i++
-          typingTimer = setTimeout(typeNextChar, 15)
+          typingTimer = setTimeout(typeNextChar, 5)
         } else {
           setIsTyping(false)
         }
@@ -304,15 +305,6 @@ export default function HomePage() {
       <LanguageToggle />
 
       <div className="container mx-auto px-4 py-8">
-        <section className="hero-section">
-          <div className="tech-banner-wrapper">
-            <img
-              src="/tech-banner.png"
-              alt="Kailima Tech Banner - Programming Languages and Technologies"
-              className="tech-banner-main"
-            />
-          </div>
-        </section>
 
         <section className="code-editor-section">
           <div className="editor-container">
@@ -341,7 +333,8 @@ export default function HomePage() {
                 <div className="editor-lang">{currentProgrammingLang.name}</div>
               </div>
               <div className="editor-content">
-                <pre className="font-mono">
+                <pre className="font-mono invisible absolute">{fullCode}</pre>
+                <pre className="font-mono relative">
                   {typedCode}
                   {showCursor && <span className="blink text-accent">|</span>}
                 </pre>

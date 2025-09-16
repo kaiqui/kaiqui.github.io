@@ -16,7 +16,7 @@ export function LanguageToggle() {
             onClick={() => setLanguage("pt")}
             className="h-6 px-2 text-xs font-mono"
           >
-            PT-BR
+            PT
           </Button>
           <Button
             variant={language === "en" ? "default" : "ghost"}
