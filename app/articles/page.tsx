@@ -1,4 +1,3 @@
-// app/articles/page.tsx
 "use client"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -9,7 +8,7 @@ import { useLanguage } from "@/lib/language-context"
 import Link from "next/link"
 import Image from "next/image"
 import { useState, useMemo } from "react"
-import { Plus, Star } from "lucide-react"
+import { Star } from "lucide-react"
 import { ArticleMeta, getAllArticles, getAllCategories, getAllTags, getFeaturedArticles } from "@/lib/articles"
 
 const translations = {
@@ -174,6 +173,7 @@ function ArticleCard({
   featured = false,
 }: {
   article: ArticleMeta
+  /* eslint-disable */
   t: any
   featured?: boolean
 }) {

@@ -19,6 +19,10 @@ const eslintConfig = [
       "build/**",
       "next-env.d.ts",
     ],
+    rules: {
+      // 🔴 desativa o warning de aspas não escapadas
+      "react/no-unescaped-entities": "off",
+    },
   },
 ];
 

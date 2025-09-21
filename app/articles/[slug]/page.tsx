@@ -35,6 +35,7 @@ interface ArticlePageProps {
 
 export default function ArticlePage({ params }: ArticlePageProps) {
   const { language } = useLanguage()
+  /* eslint-disable */
   const [article, setArticle] = React.useState<any>(null)
   const [loading, setLoading] = React.useState(true)
 

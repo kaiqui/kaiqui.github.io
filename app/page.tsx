@@ -3,7 +3,6 @@ import { useState, useEffect } from "react"
 import { LanguageToggle } from "@/components/language-toggle"
 import { useLanguage } from "@/lib/language-context"
 import Link from "next/link"
-import Image from "next/image"
 
 const programmingLanguages = {
   kotlin: {
