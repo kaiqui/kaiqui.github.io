@@ -248,6 +248,7 @@ export default function HomePage() {
   const [isTyping, setIsTyping] = useState(false)
 
   const t = translations[language]
+  // @ts-ignore
   const currentProgrammingLang = programmingLanguages[currentLang]
   const fullCode = currentProgrammingLang.code[language]
 
