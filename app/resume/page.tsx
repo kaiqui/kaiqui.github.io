@@ -39,179 +39,239 @@ const translations = {
 const resumeData = {
   pt: {
     summary:
-      "Engenheiro sênior especializado em segurança cibernética, SRE e desenvolvimento de software com mais de 8 anos de experiência. Expertise em arquiteturas distribuídas, implementação de práticas DevSecOps e construção de sistemas resilientes e seguros.",
+      "Engenheiro SRE e AppSec com sólido background em segurança da informação, DevSecOps e engenharia de confiabilidade. Experiência em automação, IaC, observabilidade e construção de ambientes escaláveis e seguros (AWS, Kubernetes, Terraform).",
     contact: {
-      email: "kai@example.com",
+      email: "kaiqui82@gmail.com",
       location: "São Paulo, Brasil",
-      github: "github.com/kai",
-      linkedin: "linkedin.com/in/kai",
+      github: "github.com/kaiqui82",
+      linkedin: "linkedin.com/in/kaiqui",
     },
     experience: [
       {
-        title: "Engenheiro Sênior de Segurança",
-        company: "TechCorp",
-        period: "2022 - Presente",
+        title: "Site Reliability Engineer | Software Engineer",
+        company: "Itaú Unibanco",
+        period: "jul 2024 - Presente",
         description:
-          "Liderança em implementação de arquiteturas Zero Trust, desenvolvimento de políticas de segurança e automação de processos de compliance.",
+          "Atuação em engenharia de software e SRE focada em escalabilidade, automação e confiabilidade de aplicações em nuvem.",
         achievements: [
-          "Reduziu incidentes de segurança em 85%",
-          "Implementou pipeline DevSecOps completo",
-          "Liderou equipe de 5 engenheiros",
+          "Desenvolveu e manteve pipelines CI/CD e automações operacionais (Jenkins, scripts em Python/Shell).",
+          "Infraestrutura como código com Terraform e provisionamento de ambientes AWS (ECS, EKS, EC2, Lambda).",
+          "Implementou monitoramento e runbooks com Datadog e Splunk para detecção e resposta a incidentes.",
         ],
       },
       {
-        title: "SRE Sênior",
-        company: "CloudSystems",
-        period: "2020 - 2022",
-        description: "Responsável por observabilidade, automação e confiabilidade de sistemas distribuídos em escala.",
+        title: "Application Security Engineer | DevSecOps",
+        company: "Luizalabs / Sinqia / PagBank PagSeguro",
+        period: "fev 2023 - jul 2024 (contratos/rotatividade)",
+        description:
+          "Atuação em AppSec integrada ao ciclo de desenvolvimento: análise estática/dinâmica, modelagem de ameaças e gestão de vulnerabilidades.",
         achievements: [
-          "Alcançou 99.99% de uptime",
-          "Implementou monitoramento com Prometheus/Grafana",
-          "Automatizou deploys com GitOps",
+          "Conduziu modelagem de ameaças e integração de ferramentas SAST/DAST/SCA em pipelines CI/CD.",
+          "Definiu práticas de SDLC seguro alinhadas a OWASP, NIST e requisitos de compliance (PCI-DSS, LGPD).",
+          "Colaborou com times de desenvolvimento para remediação e priorização de vulnerabilidades.",
         ],
       },
       {
-        title: "Desenvolvedor Full Stack",
-        company: "StartupTech",
-        period: "2018 - 2020",
-        description: "Desenvolvimento de aplicações web escaláveis usando tecnologias modernas e práticas ágeis.",
+        title: "Site Reliability Engineer",
+        company: "TIM Brasil (via Engineering Brasil)",
+        period: "dez 2020 - mai 2022",
+        description:
+          "SRE em ambientes críticos com foco em automação, observabilidade e otimização operacional.",
         achievements: [
-          "Desenvolveu 15+ aplicações web",
-          "Implementou arquitetura de microserviços",
-          "Mentoria de desenvolvedores júnior",
+          "Implementou monitoramento com Grafana, Prometheus e ELK; troubleshooting de ambientes distribuídos.",
+          "Automatizou processos operacionais com Shell Scripts, Ansible e integração Jenkins CI/CD.",
+          "Desenvolveu modelos de ML para previsão de SLA e reduziu falhas operacionais via IOPs.",
+        ],
+      },
+      {
+        title: "Estágio em TI",
+        company: "TIM Brasil",
+        period: "jan 2020 - nov 2020",
+        description:
+          "Suporte e automação em processos de operações, integração com sistemas legados e aprendizado em infraestrutura.",
+        achievements: [
+          "Suporte a integrações com APIs REST/SOAP e automação de rotinas operacionais.",
         ],
       },
     ],
     skills: {
-      security: ["Zero Trust", "SIEM", "Penetration Testing", "Compliance", "IAM"],
-      sre: ["Kubernetes", "Prometheus", "Grafana", "Terraform", "GitOps"],
-      development: ["Python", "Go", "TypeScript", "React", "Node.js"],
-      cloud: ["AWS", "GCP", "Azure", "Docker", "Helm"],
+      security: [
+        "DevSecOps",
+        "Threat Modeling",
+        "Vulnerability Management",
+        "SAST/DAST/SCA",
+        "OWASP",
+        "NIST",
+        "PCI-DSS",
+        "LGPD",
+        "Mitre ATT&CK",
+      ],
+      sre: [
+        "Kubernetes (EKS)",
+        "Docker",
+        "Prometheus",
+        "Grafana",
+        "Datadog",
+        "Splunk",
+        "ELK",
+        "Observability",
+        "CI/CD",
+      ],
+      infra_iac: ["Terraform", "Ansible", "CloudFormation", "JFrog", "IaC"],
+      development: ["Java", "Python", "Golang", "Node.js", "Shell Scripting"],
+      cloud: ["AWS", "GCP", "ECS", "EKS", "Lambda", "SQS", "SNS", "DynamoDB"],
     },
     education: [
       {
-        degree: "Mestrado em Segurança da Informação",
-        institution: "Universidade de São Paulo",
-        year: "2018",
+        degree: "Pós-graduação em Offensive Cyber Security (Red Team Operations)",
+        institution: "FIAP",
+        year: "2023 - 2024",
       },
       {
-        degree: "Bacharelado em Ciência da Computação",
-        institution: "UNICAMP",
-        year: "2016",
+        degree: "Tecnólogo em Segurança da Informação",
+        institution: "Faculdade de Tecnologia São Caetano do Sul",
+        year: "2018 - 2021",
       },
     ],
-    certifications: [
-      "CISSP - Certified Information Systems Security Professional",
-      "CKA - Certified Kubernetes Administrator",
-      "AWS Solutions Architect Professional",
-      "OSCP - Offensive Security Certified Professional",
-    ],
+    certifications: [],
     projects: [
       {
-        name: "SecureCloud Platform",
-        description: "Plataforma de segurança em nuvem com detecção automática de ameaças",
-        tech: ["Python", "Kubernetes", "ML"],
+        name: "Automação de Observability & Runbooks",
+        description:
+          "Implementação de pipelines e runbooks integrados com Datadog/Splunk para detecção e resposta a incidentes.",
+        tech: ["Datadog", "Splunk", "Jenkins", "Python"],
       },
       {
-        name: "ObservabilityStack",
-        description: "Stack completo de observabilidade para microserviços",
-        tech: ["Prometheus", "Grafana", "Jaeger"],
+        name: "Previsão de SLA (PoC)",
+        description:
+          "Modelo de machine learning para previsão de SLA usado na redução de falhas operacionais.",
+        tech: ["Python", "ML", "PL/SQL"],
       },
     ],
     languages: [
       { name: "Português", level: "Nativo" },
-      { name: "Inglês", level: "Fluente" },
-      { name: "Espanhol", level: "Intermediário" },
+      { name: "Inglês", level: "Avançado" },
     ],
   },
+
   en: {
     summary:
-      "Senior engineer specialized in cybersecurity, SRE, and software development with over 8 years of experience. Expertise in distributed architectures, DevSecOps practices implementation, and building resilient and secure systems.",
+      "SRE and AppSec engineer with a strong background in information security, DevSecOps and reliability engineering. Experienced in automation, IaC, observability and building scalable, secure cloud environments (AWS, Kubernetes, Terraform).",
     contact: {
-      email: "kai@example.com",
+      email: "kaiqui82@gmail.com",
       location: "São Paulo, Brazil",
-      github: "github.com/kai",
-      linkedin: "linkedin.com/in/kai",
+      github: "github.com/kaiqui82",
+      linkedin: "linkedin.com/in/kaiqui",
     },
     experience: [
       {
-        title: "Senior Security Engineer",
-        company: "TechCorp",
-        period: "2022 - Present",
+        title: "Site Reliability Engineer | Software Engineer",
+        company: "Itaú Unibanco",
+        period: "Jul 2024 - Present",
         description:
-          "Leading Zero Trust architecture implementation, security policy development, and compliance process automation.",
+          "SRE/software engineering role focused on scalability, automation and reliability of cloud-native applications.",
         achievements: [
-          "Reduced security incidents by 85%",
-          "Implemented complete DevSecOps pipeline",
-          "Led team of 5 engineers",
+          "Built and maintained CI/CD pipelines and operational automations (Jenkins, Python/Shell).",
+          "Infrastructure as code with Terraform and provisioning on AWS (ECS, EKS, EC2, Lambda).",
+          "Implemented monitoring and runbooks with Datadog and Splunk for incident detection and response.",
         ],
       },
       {
-        title: "Senior SRE",
-        company: "CloudSystems",
-        period: "2020 - 2022",
-        description: "Responsible for observability, automation, and reliability of distributed systems at scale.",
+        title: "Application Security Engineer | DevSecOps",
+        company: "Luizalabs / Sinqia / PagBank PagSeguro",
+        period: "Feb 2023 - Jul 2024 (contracts)",
+        description:
+          "AppSec across the SDLC: static/dynamic analysis, threat modeling and vulnerability management.",
         achievements: [
-          "Achieved 99.99% uptime",
-          "Implemented monitoring with Prometheus/Grafana",
-          "Automated deployments with GitOps",
+          "Integrated SAST/DAST/SCA tools into CI/CD pipelines and conducted threat modeling sessions.",
+          "Defined secure SDLC practices aligned with OWASP and NIST; supported compliance (PCI-DSS, LGPD).",
+          "Collaborated with development teams to prioritize and remediate vulnerabilities.",
         ],
       },
       {
-        title: "Full Stack Developer",
-        company: "StartupTech",
-        period: "2018 - 2020",
-        description: "Development of scalable web applications using modern technologies and agile practices.",
+        title: "Site Reliability Engineer",
+        company: "TIM Brasil (via Engineering Brasil)",
+        period: "Dec 2020 - May 2022",
+        description:
+          "SRE in high-criticality systems with emphasis on automation, observability and operational efficiency.",
         achievements: [
-          "Developed 15+ web applications",
-          "Implemented microservices architecture",
-          "Mentored junior developers",
+          "Implemented monitoring with Grafana, Prometheus and ELK; performed distributed system troubleshooting.",
+          "Automated operations using Shell Scripts, Ansible and Jenkins CI/CD pipelines.",
+          "Developed ML models for SLA prediction and reduced operational failures via IOPs.",
+        ],
+      },
+      {
+        title: "IT Intern",
+        company: "TIM Brasil",
+        period: "Jan 2020 - Nov 2020",
+        description:
+          "Support and automation of operational processes, integrations with legacy systems.",
+        achievements: [
+          "Supported API integrations (REST/SOAP) and automated routine operational tasks.",
         ],
       },
     ],
     skills: {
-      security: ["Zero Trust", "SIEM", "Penetration Testing", "Compliance", "IAM"],
-      sre: ["Kubernetes", "Prometheus", "Grafana", "Terraform", "GitOps"],
-      development: ["Python", "Go", "TypeScript", "React", "Node.js"],
-      cloud: ["AWS", "GCP", "Azure", "Docker", "Helm"],
+      security: [
+        "DevSecOps",
+        "Threat Modeling",
+        "Vulnerability Management",
+        "SAST/DAST/SCA",
+        "OWASP",
+        "NIST",
+        "PCI-DSS",
+        "LGPD",
+        "Mitre ATT&CK",
+      ],
+      sre: [
+        "Kubernetes (EKS)",
+        "Docker",
+        "Prometheus",
+        "Grafana",
+        "Datadog",
+        "Splunk",
+        "ELK",
+        "Observability",
+        "CI/CD",
+      ],
+      infra_iac: ["Terraform", "Ansible", "CloudFormation", "JFrog", "IaC"],
+      development: ["Java", "Python", "Golang", "Node.js", "Shell Scripting"],
+      cloud: ["AWS", "GCP", "ECS", "EKS", "Lambda", "SQS", "SNS", "DynamoDB"],
     },
     education: [
       {
-        degree: "Master's in Information Security",
-        institution: "University of São Paulo",
-        year: "2018",
+        degree: "Postgraduate - Offensive Cyber Security (Red Team Operations)",
+        institution: "FIAP",
+        year: "2023 - 2024",
       },
       {
-        degree: "Bachelor's in Computer Science",
-        institution: "UNICAMP",
-        year: "2016",
+        degree: "Technologist - Information Security",
+        institution: "Faculdade de Tecnologia São Caetano do Sul",
+        year: "2018 - 2021",
       },
     ],
-    certifications: [
-      "CISSP - Certified Information Systems Security Professional",
-      "CKA - Certified Kubernetes Administrator",
-      "AWS Solutions Architect Professional",
-      "OSCP - Offensive Security Certified Professional",
-    ],
+    certifications: [],
     projects: [
       {
-        name: "SecureCloud Platform",
-        description: "Cloud security platform with automatic threat detection",
-        tech: ["Python", "Kubernetes", "ML"],
+        name: "Observability & Runbooks Automation",
+        description:
+          "Implemented pipelines and runbooks integrated with Datadog/Splunk for incident detection and response.",
+        tech: ["Datadog", "Splunk", "Jenkins", "Python"],
       },
       {
-        name: "ObservabilityStack",
-        description: "Complete observability stack for microservices",
-        tech: ["Prometheus", "Grafana", "Jaeger"],
+        name: "SLA Prediction (PoC)",
+        description:
+          "Machine learning model to predict SLA behavior and reduce operational failures.",
+        tech: ["Python", "ML", "PL/SQL"],
       },
     ],
     languages: [
       { name: "Portuguese", level: "Native" },
-      { name: "English", level: "Fluent" },
-      { name: "Spanish", level: "Intermediate" },
+      { name: "English", level: "Advanced" },
     ],
   },
-}
+};
+
 
 export default function ResumePage() {
   const { language } = useLanguage()

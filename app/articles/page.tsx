@@ -1,3 +1,4 @@
+// app/articles/page.tsx
 "use client"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -5,11 +6,11 @@ import { TerminalWindow } from "@/components/terminal-window"
 import { LanguageToggle } from "@/components/language-toggle"
 import { ArticlesFilter } from "@/components/articles-filter"
 import { useLanguage } from "@/lib/language-context"
-import { articlesData, getAllCategories, getAllTags, type Article } from "@/lib/articles-data"
 import Link from "next/link"
 import Image from "next/image"
 import { useState, useMemo } from "react"
 import { Plus, Star } from "lucide-react"
+import { ArticleMeta, getAllArticles, getAllCategories, getAllTags, getFeaturedArticles } from "@/lib/articles"
 
 const translations = {
   pt: {
@@ -23,6 +24,7 @@ const translations = {
     featured: "Destaque",
     noResults: "Nenhum artigo encontrado",
     noResultsDesc: "Tente ajustar os filtros ou termo de busca",
+    otherArticles: "Outros Artigos",
   },
   en: {
     title: "Technical Articles",
@@ -35,6 +37,7 @@ const translations = {
     featured: "Featured",
     noResults: "No articles found",
     noResultsDesc: "Try adjusting your filters or search term",
+    otherArticles: "Other Articles",
   },
 }
 
@@ -44,10 +47,17 @@ export default function ArticlesPage() {
   const [selectedTag, setSelectedTag] = useState<string | null>(null)
   const [searchTerm, setSearchTerm] = useState("")
 
+  const articles = useMemo(() => getAllArticles(language), [language])
   const t = translations[language]
-  const articles = articlesData[language]
-  const categories = getAllCategories(language)
-  const tags = getAllTags(language)
+
+  // Extrair categorias e tags dos artigos
+  const categories = useMemo(() => {
+    return getAllCategories(articles)
+  }, [articles])
+
+  const tags = useMemo(() => {
+    return getAllTags(articles)
+  }, [articles])
 
   const filteredArticles = useMemo(() => {
     return articles.filter((article) => {
@@ -56,19 +66,24 @@ export default function ArticlesPage() {
       const matchesSearch =
         !searchTerm ||
         article.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        article.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        article.subtitle.toLowerCase().includes(searchTerm.toLowerCase()) ||
         article.tags.some((tag) => tag.toLowerCase().includes(searchTerm.toLowerCase()))
 
       return matchesCategory && matchesTag && matchesSearch
     })
   }, [articles, selectedCategory, selectedTag, searchTerm])
 
-  const featuredArticles = filteredArticles.filter((article) => article.featured)
-  const regularArticles = filteredArticles.filter((article) => !article.featured)
+  const featuredArticles = useMemo(() => {
+    return getFeaturedArticles(filteredArticles)
+  }, [filteredArticles])
+
+  const regularArticles = useMemo(() => {
+    return filteredArticles.filter((article) => !article.featured)
+  }, [filteredArticles])
 
   return (
     <div className="min-h-screen p-4">
-      <LanguageToggle currentLanguage={language} />
+      <LanguageToggle />
 
       <div className="max-w-6xl mx-auto space-y-8">
         {/* Header */}
@@ -143,7 +158,7 @@ export default function ArticlesPage() {
               {regularArticles.length > 0 && (
                 <div>
                   {featuredArticles.length > 0 && (
-                    <h3 className="text-xl font-bold text-accent mb-4">Outros Artigos</h3>
+                    <h3 className="text-xl font-bold text-accent mb-4">{t.otherArticles}</h3>
                   )}
                   <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
                     {regularArticles.map((article) => (
@@ -165,7 +180,7 @@ function ArticleCard({
   t,
   featured = false,
 }: {
-  article: Article
+  article: ArticleMeta
   t: any
   featured?: boolean
 }) {

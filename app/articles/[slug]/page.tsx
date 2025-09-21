@@ -1,3 +1,4 @@
+// app/articles/[slug]/page.tsx
 "use client"
 import { Button } from "@/components/ui/button"
 import { TerminalWindow } from "@/components/terminal-window"
@@ -5,7 +6,9 @@ import { LanguageToggle } from "@/components/language-toggle"
 import { useLanguage } from "@/lib/language-context"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import type { JSX } from "react/jsx-runtime" // Import JSX to fix the undeclared variable error
+import React from "react"
+import type { JSX } from "react/jsx-runtime"
+import { getArticle } from "@/lib/articles"
 
 const translations = {
   pt: {
@@ -24,143 +27,40 @@ const translations = {
   },
 }
 
-// Sample article content
-const articleContent = {
-  "kubernetes-security": {
-    pt: {
-      title: "Segurança em Kubernetes: Melhores Práticas",
-      subtitle: "Como implementar segurança robusta em clusters Kubernetes",
-      publishedDate: "2024-01-15",
-      readTime: "8 min",
-      tags: ["Kubernetes", "Segurança", "DevOps"],
-      content: `
-## Introdução
-
-A segurança em Kubernetes é um tópico crítico que requer atenção especial. Neste artigo, vamos explorar as principais estratégias para manter seus clusters seguros.
-
-## RBAC (Role-Based Access Control)
-
-O RBAC é fundamental para controlar o acesso aos recursos do cluster:
-
-\`\`\`yaml
-apiVersion: rbac.authorization.k8s.io/v1
-kind: Role
-metadata:
-  namespace: default
-  name: pod-reader
-rules:
-- apiGroups: [""]
-  resources: ["pods"]
-  verbs: ["get", "watch", "list"]
-\`\`\`
-
-## Network Policies
-
-As Network Policies permitem controlar o tráfego de rede entre pods:
-
-\`\`\`yaml
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: deny-all
-spec:
-  podSelector: {}
-  policyTypes:
-  - Ingress
-  - Egress
-\`\`\`
-
-## Pod Security Standards
-
-Implemente Pod Security Standards para garantir que os pods sigam práticas de segurança:
-
-- **Privileged**: Política mais permissiva
-- **Baseline**: Política com restrições mínimas
-- **Restricted**: Política mais restritiva
-
-## Conclusão
-
-A implementação dessas práticas garante um ambiente Kubernetes mais seguro e confiável.
-      `,
-    },
-    en: {
-      title: "Kubernetes Security: Best Practices",
-      subtitle: "How to implement robust security in Kubernetes clusters",
-      publishedDate: "2024-01-15",
-      readTime: "8 min",
-      tags: ["Kubernetes", "Security", "DevOps"],
-      content: `
-## Introduction
-
-Kubernetes security is a critical topic that requires special attention. In this article, we'll explore key strategies to keep your clusters secure.
-
-## RBAC (Role-Based Access Control)
-
-RBAC is fundamental for controlling access to cluster resources:
-
-\`\`\`yaml
-apiVersion: rbac.authorization.k8s.io/v1
-kind: Role
-metadata:
-  namespace: default
-  name: pod-reader
-rules:
-- apiGroups: [""]
-  resources: ["pods"]
-  verbs: ["get", "watch", "list"]
-\`\`\`
-
-## Network Policies
-
-Network Policies allow you to control network traffic between pods:
-
-\`\`\`yaml
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: deny-all
-spec:
-  podSelector: {}
-  policyTypes:
-  - Ingress
-  - Egress
-\`\`\`
-
-## Pod Security Standards
-
-Implement Pod Security Standards to ensure pods follow security practices:
-
-- **Privileged**: Most permissive policy
-- **Baseline**: Policy with minimal restrictions
-- **Restricted**: Most restrictive policy
-
-## Conclusion
-
-Implementing these practices ensures a more secure and reliable Kubernetes environment.
-      `,
-    },
-  },
-}
-
 interface ArticlePageProps {
-  params: {
+  params: Promise<{
     slug: string
-  }
+  }>
 }
 
 export default function ArticlePage({ params }: ArticlePageProps) {
   const { language } = useLanguage()
+  const [article, setArticle] = React.useState<any>(null)
+  const [loading, setLoading] = React.useState(true)
 
-  const t = translations[language]
-  const article = articleContent[params.slug as keyof typeof articleContent]
+  React.useEffect(() => {
+    async function loadArticle() {
+      const resolvedParams = await params
+      const articleData = getArticle(resolvedParams.slug, language)
+      
+      if (!articleData) {
+        notFound()
+      }
+      
+      setArticle(articleData)
+      setLoading(false)
+    }
+    
+    loadArticle()
+  }, [params, language])
 
-  if (!article) {
-    notFound()
+  if (loading) {
+    return <div>Loading...</div>
   }
 
-  const articleData = article[language]
+  const t = translations[language]
 
-  // Simple markdown-like rendering for demonstration
+  // Função renderContent (mantida do código original)
   const renderContent = (content: string) => {
     const lines = content.trim().split("\n")
     const elements: JSX.Element[] = []
@@ -231,20 +131,20 @@ export default function ArticlePage({ params }: ArticlePageProps) {
             </Button>
           </Link>
 
-          <h1 className="text-3xl md:text-5xl font-bold text-primary neon-glow">{articleData.title}</h1>
-          <p className="text-xl text-accent">{articleData.subtitle}</p>
+          <h1 className="text-3xl md:text-5xl font-bold text-primary neon-glow">{article.title}</h1>
+          <p className="text-xl text-accent">{article.subtitle}</p>
 
           <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground">
             <span>
-              {t.publishedOn} {articleData.publishedDate}
+              {t.publishedOn} {article.publishedDate}
             </span>
             <span>•</span>
-            <span>{articleData.readTime}</span>
+            <span>{article.readTime}</span>
           </div>
 
           <div className="flex flex-wrap justify-center gap-2 mt-4">
             <span className="text-sm text-muted-foreground">{t.tags}:</span>
-            {articleData.tags.map((tag) => (
+            {article.tags.map((tag: string) => (
               <span key={tag} className="text-sm bg-primary/20 text-primary px-3 py-1 rounded border border-primary/30">
                 #{tag}
               </span>
@@ -257,11 +157,11 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           <div className="space-y-2 mb-8">
             <div className="text-green-400">
               <span className="text-muted-foreground">kai@retro-system:~$ </span>
-              <span>cat {params.slug}.md</span>
+              <span>cat {article.id}.md</span>
             </div>
           </div>
 
-          <article className="prose prose-invert max-w-none">{renderContent(articleData.content)}</article>
+          <article className="prose prose-invert max-w-none">{renderContent(article.content)}</article>
         </TerminalWindow>
       </div>
     </div>

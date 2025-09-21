@@ -19,6 +19,7 @@
     "next": "15.5.3",
     "react": "19.1.0",
     "react-dom": "19.1.0",
+    "react-social-icons": "^6.25.0",
     "tailwind-merge": "^3.3.1"
   },
   "devDependencies": {
@@ -32,5 +33,10 @@
     "tailwindcss": "^4",
     "tw-animate-css": "^1.3.8",
     "typescript": "^5"
+  },
+  "browser": {
+    "fs": false,
+    "os": false,
+    "path": false
   }
 }
