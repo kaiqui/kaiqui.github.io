@@ -23,6 +23,12 @@ const eslintConfig = [
       // 🔴 desativa o warning de aspas não escapadas
       "react/no-unescaped-entities": "off",
     },
+    "@typescript-eslint/ban-ts-comment": [
+      "error",
+      {
+        "ts-ignore": false // permite @ts-ignore
+      }
+    ]
   },
 ];
 
