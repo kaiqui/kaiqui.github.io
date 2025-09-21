@@ -294,7 +294,7 @@ export default function ResumePage() {
   return (
     <div className="min-h-screen p-4">
       
-      <LanguageToggle currentLanguage={language} />
+      <LanguageToggle/>
 
       <div className="max-w-6xl mx-auto space-y-8">
         {/* Header */}
