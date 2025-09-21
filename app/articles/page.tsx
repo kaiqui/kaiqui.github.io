@@ -97,13 +97,6 @@ export default function ArticlesPage() {
                 {"< " + t.backHome}
               </Button>
             </Link>
-
-            <Link href="/articles/new">
-              <Button className="font-mono">
-                <Plus className="w-4 h-4 mr-2" />
-                {t.addArticle}
-              </Button>
-            </Link>
           </div>
         </div>
 
