@@ -1,0 +1,12 @@
+---
+import CommitLine from "./CommitLine.astro";
+import type { Ref } from "./Decor.astro";
+
+interface Props {
+  hash: string;
+  refs?: Ref[];
+}
+const { hash, refs } = Astro.props;
+---
+
+<CommitLine hash={hash} refs={refs} muted><span><slot /></span></CommitLine>

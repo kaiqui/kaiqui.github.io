@@ -1,0 +1,41 @@
+---
+/**
+ * Company / school logo on a fixed light tile, so original brand colors read
+ * well in both themes. Falls back to initials when the asset is missing.
+ */
+interface Props {
+  id: string;
+  name: string;
+  size?: number;
+}
+const { id, name, size = 28 } = Astro.props;
+
+const files = import.meta.glob<string>("/src/assets/logos/*.{svg,png,webp}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const src = Object.entries(files).find(([file]) => file.split("/").pop()?.replace(/\.\w+$/, "") === id)?.[1];
+const initials = name
+  .split(/\s+/)
+  .filter((w) => /^[A-Za-zÀ-ú]/.test(w))
+  .slice(0, 2)
+  .map((w) => w[0].toUpperCase())
+  .join("");
+---
+
+<span
+  class="inline-grid shrink-0 place-items-center overflow-hidden rounded-md border border-line bg-white align-middle"
+  style={`width:${size}px;height:${size}px`}
+  title={name}
+>
+  {
+    src ? (
+      <img src={src} alt={name} width={size - 6} height={size - 6} class="h-[calc(100%-6px)] w-[calc(100%-6px)] object-contain" loading="lazy" decoding="async" />
+    ) : (
+      <span class="font-mono text-[10px] font-bold text-[#343b58]" role="img" aria-label={name}>
+        {initials}
+      </span>
+    )
+  }
+</span>

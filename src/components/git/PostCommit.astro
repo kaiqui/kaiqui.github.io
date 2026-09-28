@@ -1,0 +1,34 @@
+---
+import CommitLine from "./CommitLine.astro";
+import type { Ref } from "./Decor.astro";
+
+interface Props {
+  hash: string;
+  refs?: Ref[];
+  /** Conventional-commit style type, e.g. "post(ai)". */
+  type: string;
+  title: string;
+  href: string;
+  excerpt?: string;
+  date: string;
+  minutes: number;
+  tags: string[];
+  /** Shown when the post is only available in another language. */
+  badge?: string;
+}
+const { hash, refs, type, title, href, excerpt, date, minutes, tags, badge } = Astro.props;
+---
+
+<article>
+  <CommitLine hash={hash} refs={refs}><span class="text-mu">{type}</span></CommitLine>
+  <h3 class="mt-1 text-[17.5px] leading-snug font-semibold">
+    <a href={href} class="text-ink no-underline hover:text-acc">{title}</a>
+    {badge && <span class="ml-1 rounded border border-line px-1.5 align-middle font-mono text-[11px] font-normal text-mu">{badge}</span>}
+  </h3>
+  {excerpt && <p class="mt-1 max-w-[64ch] text-[15px] text-ink2">{excerpt}</p>}
+  <div class="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 font-mono text-xs text-mu">
+    <span>{date}</span>
+    <span>{minutes} min</span>
+    <span>{tags.map((t) => `#${t}`).join(" ")}</span>
+  </div>
+</article>

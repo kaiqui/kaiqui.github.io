@@ -1,0 +1,91 @@
+---
+/** Dev-only visual check of the git kit. Not generated in production builds. */
+import Base from "@/layouts/Base.astro";
+import CommitGraph from "@/components/git/CommitGraph.astro";
+import PostCommit from "@/components/git/PostCommit.astro";
+import SmallCommit from "@/components/git/SmallCommit.astro";
+import JobCommit from "@/components/git/JobCommit.astro";
+import SectionHead from "@/components/git/SectionHead.astro";
+import GitShow from "@/components/git/GitShow.astro";
+import Term from "@/components/git/Term.astro";
+import RepoCard from "@/components/git/RepoCard.astro";
+import { langs, type Lang } from "@/i18n/ui";
+
+export function getStaticPaths() {
+  return import.meta.env.PROD ? [] : langs.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+
+const post = (title: string, extra: Record<string, unknown> = {}) => ({
+  kind: "post", title, excerpt: "Resumo de uma linha do post, pra testar quebra de linha em telas estreitas.", ...extra,
+});
+const blog = [
+  { lane: 0, head: true, ...post("Compressão extrema de vetores para baratear IA: o que do TurboQuant serve quando você não hospeda o modelo", { hash: "5000a56", refs: [{ type: "head", branch: "main" }, { type: "remote", name: "origin/main" }] }) },
+  { lane: 0, ...post("Confused Deputy em agentes de IA", { hash: "c41e2b9" }) },
+  { lane: 0, small: true, kind: "merge", hash: "d4e1f00", msg: "serie/datadog-custo" },
+  { lane: 1, ...post("Custom metrics no Datadog", { hash: "2fa9c11", refs: [{ type: "branch", name: "serie/datadog-custo" }] }) },
+  { lane: 0, ...post("Por que compressão e KV cache importam mais que prompt engineering", { hash: "e7b3d05" }) },
+  { lane: 1, ...post("A armadilha do sidecar no Kubernetes", { hash: "438f69e" }) },
+  { lane: 1, ...post("Reduzindo a conta do Datadog: Infra Host", { hash: "a1d88f2" }) },
+  { lane: 0, ...post("LangChain e Vector Store", { hash: "77c0e14", refs: [{ type: "tag", name: "2025" }] }) },
+  { lane: 0, small: true, kind: "init", hash: "0a9b8c7", msg: "init: kailima.me" },
+];
+const career = [
+  { lane: 2, small: true, kind: "edu", hash: "b3e0c71", msg: "Especialização em IA Generativa e LLMs · PUC-Rio · início previsto out/2026", refs: [{ type: "branch", name: "formacao/puc-rio" }] },
+  { lane: 0, head: true, kind: "job", hash: "3f2a1c0", refs: [{ type: "head", branch: "carreira" }, { type: "tag", name: "jeitto" }], org: { id: "jeitto", name: "Jeitto" }, role: "AI Engineer · AI Platform, SRE & AI Security", period: "nov/2025 – atual", bullets: ["Agentes de IA para investigação de incidentes com Datadog, Vertex AI e Slack.", "Operador Kubernetes de Reliability Posture Management."], stack: ["Python", "FastAPI", "GKE", "Terraform"] },
+  { lane: 0, kind: "job", hash: "81d4e7a", refs: [{ type: "tag", name: "itau" }], org: { id: "itau", name: "Itaú Unibanco" }, role: "Engenheiro SRE e Software Engineer", period: "jul/2024 – nov/2025" },
+  { lane: 0, small: true, kind: "merge-edu", hash: "5b7e2f9", msg: "formacao/fiap" },
+  { lane: 2, detached: true, small: true, kind: "edu", hash: "a4c1e88", msg: "Pós em Segurança Cibernética Ofensiva – Red Team · FIAP · 2024" },
+  { lane: 0, kind: "job", hash: "c09b2d4", refs: [{ type: "tag", name: "pagbank" }], org: { id: "pagbank", name: "PagBank PagSeguro" }, role: "Engenheiro AppSec, DevSecOps e Red Team", period: "mai/2022 – jul/2023" },
+];
+---
+
+<Base lang={lang} title="Kit">
+  <div class="mx-auto grid max-w-[820px] gap-10 px-4 py-10 sm:px-8">
+    <section class="grid gap-4">
+      <SectionHead cmd="git log --graph --all" title="Blog (série como branch)" />
+      <CommitGraph rows={blog} edges={[{ from: 2, to: 3, toLane: 1 }, { from: 6, to: 7, toLane: 0 }]}>
+        {(r: any) =>
+          r.kind === "post" ? (
+            <PostCommit hash={r.hash} refs={r.refs} type="post(ai)" title={r.title} href="#" excerpt={r.excerpt} date="30 jun 2026" minutes={11} tags={["ai", "llm"]} />
+          ) : (
+            <SmallCommit hash={r.hash}>{r.kind === "merge" ? <>Merge branch '<span class="font-bold text-git-branch">{r.msg}</span>'</> : r.msg}</SmallCommit>
+          )}
+      </CommitGraph>
+    </section>
+
+    <section class="grid gap-4">
+      <SectionHead cmd="git log --graph carreira" title="Carreira (branch aberto + merge de formação)" />
+      <CommitGraph rows={career} edges={[{ from: 0, to: 1, toLane: 0 }, { from: 3, to: 4, toLane: 2 }, { from: 4, to: 5, toLane: 0 }]}>
+        {(r: any) =>
+          r.kind === "job" ? (
+            <JobCommit hash={r.hash} refs={r.refs} org={r.org} role={r.role} period={r.period} bullets={r.bullets} stack={r.stack} />
+          ) : (
+            <SmallCommit hash={r.hash} refs={r.refs}>{r.kind === "merge-edu" ? <>Merge branch '<span class="font-bold text-git-branch">{r.msg}</span>' into carreira</> : r.msg}</SmallCommit>
+          )}
+      </CommitGraph>
+    </section>
+
+    <section class="grid gap-3">
+      <p class="font-mono text-xs text-mu">blog / turboquant</p>
+      <GitShow hash="5000a56d3f8e1b2c" refs={[{ type: "head", branch: "main" }, { type: "remote", name: "origin/main" }]} author="Kaique Lima" date="Tue Jun 30 2026" file="posts/turboquant.mdx" words={2135} minutes={11} minutesLabel="min de leitura" tags={["ai", "cost-optimization"]}>
+        <h1 class="my-3.5 font-mono text-[clamp(26px,4.2vw,40px)] leading-tight font-extrabold tracking-tight">Compressão extrema de vetores para baratear IA</h1>
+      </GitShow>
+    </section>
+
+    <section class="grid gap-3">
+      <SectionHead cmd="git status" title="Agora" />
+      <Term>On branch <span class="font-bold text-git-branch">agora</span>
+Changes not staged for commit:
+	<span class="text-git-remote">modified:   estudando X</span>
+
+Untracked files:
+	<span class="text-git-remote">lendo Y</span></Term>
+    </section>
+
+    <section class="grid gap-3 sm:grid-cols-2">
+      <RepoCard name="kailima/turboquant-ts" description="Codec de vetores com 1 bit por dimensão, sem dependências." language="TypeScript" color="#3178C6" hash="5000a56" updated="30 jun" repo="#" post={{ href: "#", label: "post" }} />
+      <RepoCard name="kailima/‹projeto›" description="Uma frase dizendo o que resolve." language="Go" color="#00ADD8" />
+    </section>
+  </div>
+</Base>

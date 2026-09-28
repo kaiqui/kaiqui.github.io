@@ -1,0 +1,25 @@
+---
+/** "$ git log -4 --graph" caption + section title + optional "all →" link. */
+interface Props {
+  cmd: string;
+  title: string;
+  href?: string;
+  linkLabel?: string;
+  as?: "h1" | "h2";
+}
+const { cmd, title, href, linkLabel, as: Tag = "h2" } = Astro.props;
+---
+
+<div class:list={["grid gap-0.5", Tag === "h2" && "border-b border-line pb-2"]}>
+  <p class="cmd">{cmd}</p>
+  <div class="flex items-baseline justify-between gap-3">
+    {
+      Tag === "h1" ? (
+        <h1 class="font-mono text-[clamp(26px,4.2vw,40px)] leading-tight font-extrabold tracking-tight">{title}</h1>
+      ) : (
+        <h2 class="font-mono text-[15px] font-bold">{title}</h2>
+      )
+    }
+    {href && <a href={href} class="font-mono text-[12.5px] text-acc no-underline hover:underline">{linkLabel}</a>}
+  </div>
+</div>

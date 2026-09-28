@@ -1,0 +1,137 @@
+---
+/**
+ * Renders a `git log --graph` list. Each item's content comes from the default
+ * slot as a render function: <CommitGraph rows={rows}>{(row, i) => <PostCommit … />}</CommitGraph>
+ */
+import { layoutGraph, type GraphEdge } from "@/lib/git-graph";
+
+export interface GraphRow {
+  lane: number;
+  /** Filled node (HEAD). */
+  head?: boolean;
+  /** Smaller node for merges, promotions, init… */
+  small?: boolean;
+  [key: string]: unknown;
+}
+
+interface Props {
+  rows: GraphRow[];
+  edges?: GraphEdge[];
+  label?: string;
+}
+
+const { rows, edges = [], label } = Astro.props;
+const layout = layoutGraph(rows, edges);
+
+const LANE = 16;
+const PAD = 8;
+const NODE_Y = 20; // row padding-top (10) + half of the 20px mono header line
+const CONN = 18; // connector height, must match padding-bottom below
+// Lanes keep their semantic color, but unused lanes don't take up a column.
+const used = [...new Set(rows.map((r) => r.lane))].sort((a, b) => a - b);
+const column = (lane: number) => used.indexOf(lane);
+const gw = used.length * LANE + 12;
+const x = (lane: number) => PAD + column(lane) * LANE;
+const color = (lane: number) => `var(--lane-${Math.min(lane, 2)})`;
+
+const items = await Promise.all(rows.map((row, i) => Astro.slots.render("default", [row, i])));
+---
+
+<ol class="cg" style={`--gw:${gw}px;--node-y:${NODE_Y}px;--conn:${CONN}px`} aria-label={label}>
+  {
+    layout.rows.map((lr, i) => {
+      const next = layout.rows[i + 1];
+      const row = rows[i];
+      const r = row.head ? 6 : row.small ? 3.5 : 5;
+      return (
+        <li class="cg-row">
+          <div class="cg-gutter" aria-hidden="true">
+            {lr.top.map((l) => (
+              <span class="cg-v cg-top" style={`left:${x(l) - 1}px;background:${color(l)}`} />
+            ))}
+            {lr.body.map((l) => (
+              <span
+                class:list={["cg-v cg-body", !next?.top.includes(l) && "cg-short"]}
+                style={`left:${x(l) - 1}px;background:${color(l)}`}
+              />
+            ))}
+            {lr.curves.length > 0 && (
+              <svg class="cg-conn" width={gw} height={CONN} viewBox={`0 0 ${gw} ${CONN}`}>
+                {lr.curves.map(([a, b]) => (
+                  <path
+                    d={`M${x(a)} 0 C ${x(a)} ${CONN * 0.65}, ${x(b)} ${CONN * 0.35}, ${x(b)} ${CONN}`}
+                    fill="none"
+                    stroke={color(Math.max(a, b))}
+                    stroke-width="2"
+                  />
+                ))}
+              </svg>
+            )}
+            <span
+              class:list={["cg-node", row.head && "cg-head"]}
+              style={`left:${x(lr.lane) - r}px;top:${NODE_Y - r}px;width:${r * 2}px;height:${r * 2}px;--c:${color(lr.lane)}`}
+            />
+          </div>
+          <div class="cg-content">
+            <Fragment set:html={items[i]} />
+          </div>
+        </li>
+      );
+    })
+  }
+</ol>
+
+<style>
+  .cg {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .cg-row {
+    position: relative;
+    padding: 10px 0 var(--conn) var(--gw);
+    min-width: 0;
+  }
+  .cg-gutter {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--gw);
+    pointer-events: none;
+  }
+  .cg-v {
+    position: absolute;
+    width: 2px;
+  }
+  .cg-top {
+    top: 0;
+    height: var(--node-y);
+  }
+  .cg-body {
+    top: var(--node-y);
+    bottom: 0;
+  }
+  .cg-short {
+    bottom: var(--conn);
+  }
+  .cg-conn {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    overflow: visible;
+  }
+  .cg-node {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--c);
+    box-sizing: border-box;
+  }
+  .cg-head {
+    background: var(--c);
+  }
+  .cg-content {
+    min-width: 0;
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+/** Ref decorations in git's colors: (HEAD -> main, origin/main, tag: v1) */
+export type Ref =
+  | { type: "head"; branch: string }
+  | { type: "branch"; name: string }
+  | { type: "remote"; name: string }
+  | { type: "tag"; name: string };
+
+interface Props {
+  refs: Ref[];
+}
+const { refs } = Astro.props;
+---
+
+{
+  refs.length > 0 && (
+    <span class="whitespace-normal">
+      <span class="text-mu">(</span>
+      {refs.map((ref, i) => (
+        <>
+          {i > 0 && <span class="text-mu">, </span>}
+          {ref.type === "head" && (
+            <>
+              <span class="font-bold text-git-head">HEAD -&gt; </span>
+              <span class="font-bold text-git-branch">{ref.branch}</span>
+            </>
+          )}
+          {ref.type === "branch" && <span class="font-bold text-git-branch">{ref.name}</span>}
+          {ref.type === "remote" && <span class="font-bold text-git-remote">{ref.name}</span>}
+          {ref.type === "tag" && <span class="font-bold text-git-tag">tag: {ref.name}</span>}
+        </>
+      ))}
+      <span class="text-mu">)</span>
+    </span>
+  )
+}

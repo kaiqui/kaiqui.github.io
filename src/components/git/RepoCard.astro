@@ -1,0 +1,30 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  language: string;
+  color: string;
+  branch?: string;
+  hash?: string;
+  updated?: string;
+  repo?: string;
+  post?: { href: string; label: string };
+  codeLabel?: string;
+}
+const { name, description, language, color, branch = "main", hash, updated, repo, post, codeLabel = "código" } = Astro.props;
+---
+
+<article class="grid min-w-0 gap-1.5 rounded-lg border border-line bg-surf px-3.5 py-3">
+  <div class="flex flex-wrap gap-x-2 font-mono text-[11.5px] text-mu">
+    <span class="text-git-branch">⎇ {branch}</span>
+    {hash && <span class="text-git-hash">{hash}</span>}
+    {updated && <span>{updated}</span>}
+  </div>
+  <h3 class="font-mono text-sm font-bold [overflow-wrap:anywhere] text-acc">{name}</h3>
+  <p class="text-[14.5px] text-ink2">{description}</p>
+  <div class="flex flex-wrap gap-x-3.5 font-mono text-xs text-mu">
+    <span><span class="mr-1.5 inline-block size-2.5 rounded-full" style={`background:${color}`}></span>{language}</span>
+    {repo && <a href={repo} class="text-mu hover:text-acc" rel="noopener">{codeLabel} ↗</a>}
+    {post && <a href={post.href} class="text-mu hover:text-acc">{post.label} →</a>}
+  </div>
+</article>

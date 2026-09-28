@@ -1,0 +1,17 @@
+---
+/** The mono first line of a commit: hash · decorations · type/message. Aligned with the graph node. */
+import Decor, { type Ref } from "./Decor.astro";
+
+interface Props {
+  hash: string;
+  refs?: Ref[];
+  muted?: boolean;
+}
+const { hash, refs = [], muted = false } = Astro.props;
+---
+
+<div class:list={["flex flex-wrap gap-x-2 font-mono text-[12.5px] leading-5", muted ? "text-mu" : "text-ink2"]}>
+  <span class="text-git-hash">{hash}</span>
+  <Decor refs={refs} />
+  <slot />
+</div>
