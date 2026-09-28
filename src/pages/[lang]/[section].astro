@@ -1,0 +1,31 @@
+---
+/**
+ * /pt/carreira · /en/career · /pt/projetos · /en/projects · /pt/sobre · /en/about
+ * One route because the three share the same dynamic shape.
+ */
+import Base from "@/layouts/Base.astro";
+import CareerPage from "@/components/pages/CareerPage.astro";
+import ProjectsPage from "@/components/pages/ProjectsPage.astro";
+import AboutPage from "@/components/pages/AboutPage.astro";
+import { langs, sections, type Lang } from "@/i18n/ui";
+import { t } from "@/i18n/utils";
+
+type Page = "career" | "projects" | "about";
+
+export function getStaticPaths() {
+  // getStaticPaths runs in isolation: it can't see other frontmatter variables
+  const pages: Page[] = ["career", "projects", "about"];
+  return langs.flatMap((lang) => pages.map((page) => ({ params: { lang, section: sections[page][lang] }, props: { page } })));
+}
+
+const { page } = Astro.props as { page: Page };
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+const title = { career: tr("career.title"), projects: tr("projects.title"), about: tr("about.title") }[page];
+---
+
+<Base lang={lang} title={title}>
+  {page === "career" && <CareerPage lang={lang} />}
+  {page === "projects" && <ProjectsPage lang={lang} />}
+  {page === "about" && <AboutPage lang={lang} />}
+</Base>

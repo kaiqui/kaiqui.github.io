@@ -11,7 +11,8 @@ export interface GraphRow {
   head?: boolean;
   /** Smaller node for merges, promotions, init… */
   small?: boolean;
-  [key: string]: unknown;
+  /** Start a new branch on this lane instead of joining the previous row. */
+  detached?: boolean;
 }
 
 interface Props {

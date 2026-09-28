@@ -1,0 +1,35 @@
+---
+import type { Lang } from "@/i18n/ui";
+import { t } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+  text: string;
+}
+const { lang, text } = Astro.props;
+const tr = t(lang);
+---
+
+<button
+  type="button"
+  data-copy={text}
+  data-copied={tr("copied")}
+  class="rounded-full border border-line px-2 font-mono text-[11px] text-mu hover:text-ink"
+>
+  {tr("copy")}
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
+    const label = btn.textContent;
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy!);
+        btn.textContent = btn.dataset.copied ?? "ok";
+        setTimeout(() => (btn.textContent = label), 1500);
+      } catch {
+        /* clipboard unavailable: the address stays visible to copy by hand */
+      }
+    });
+  });
+</script>

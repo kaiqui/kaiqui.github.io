@@ -1,0 +1,103 @@
+---
+import { render } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import GitShow from "@/components/git/GitShow.astro";
+import Toc from "@/components/Toc.astro";
+import { langs, type Lang } from "@/i18n/ui";
+import { path, t } from "@/i18n/utils";
+import { getOwnPosts, getSeriesMap, type PostView } from "@/lib/content";
+import { gitDate } from "@/lib/format";
+import { longHash } from "@/lib/hash";
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of langs) {
+    const posts = await getOwnPosts(lang);
+    for (const [i, post] of posts.entries()) {
+      paths.push({ params: { lang, slug: post.slug }, props: { post, newer: posts[i - 1], older: posts[i + 1] } });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  post: PostView;
+  newer?: PostView;
+  older?: PostView;
+}
+const { post, newer, older } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+const { Content, headings } = await render(post.entry);
+const toc = headings.filter((h) => h.depth === 2);
+const series = post.series ? (await getSeriesMap())[post.series.id] : undefined;
+const other: Lang = lang === "pt" ? "en" : "pt";
+const otherSlug = post.translations[other];
+const isHead = !newer;
+---
+
+<Base lang={lang} title={post.title} description={post.description} translations={post.translations} noAlternate={!otherSlug}>
+  <meta slot="head" property="og:type" content="article" />
+  <meta slot="head" property="article:published_time" content={post.date.toISOString()} />
+  <div class="mx-auto grid max-w-[1060px] gap-11 px-4 pt-8 pb-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_220px]">
+    <article class="min-w-0">
+      <p class="font-mono text-[12.5px] text-mu">
+        <a href={path(lang, "blog")} class="text-acc no-underline hover:underline">blog</a> / <span class="break-all">{post.slug}</span>
+      </p>
+      <GitShow
+        hash={longHash(post.key, post.date.toISOString())}
+        refs={isHead ? [{ type: "head", branch: "main" }, { type: "remote", name: "origin/main" }] : series ? [{ type: "branch", name: series.branch }] : []}
+        author="Kaique Lima"
+        date={gitDate(post.date)}
+        file={`posts/${post.slug}.${post.entry.filePath?.endsWith(".mdx") ? "mdx" : "md"}`}
+        words={post.words}
+        minutes={post.minutes}
+        minutesLabel={tr("post.minutes")}
+        tags={post.tags}
+      >
+        <h1 class="my-3.5 font-mono text-[clamp(26px,4vw,38px)] leading-[1.15] font-extrabold tracking-tight">{post.title}</h1>
+      </GitShow>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <p class="mt-8 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[12.5px] text-mu">
+        {(otherSlug || post.entry.data.mediumUrl) && <span>{tr("post.alsoIn")}</span>}
+        {otherSlug && <a href={path(other, "blog", otherSlug)} hreflang={other} class="text-acc no-underline hover:underline">{tr("post.otherLang")}</a>}
+        {post.entry.data.mediumUrl && <a href={post.entry.data.mediumUrl} rel="noopener" class="text-acc no-underline hover:underline">{tr("post.medium")} ↗</a>}
+      </p>
+
+      <nav class="mt-9 grid gap-3 sm:grid-cols-2" aria-label="Posts">
+        {
+          older ? (
+            <a href={older.href} class="grid min-w-0 gap-1 rounded-lg border border-line px-3.5 py-3 no-underline hover:border-acc">
+              <span class="font-mono text-[11.5px] text-mu">← parent <span class="text-git-hash">{older.hash}</span> · {tr("post.parent")}</span>
+              <span class="text-[15px] font-semibold text-ink">{older.title}</span>
+            </a>
+          ) : (
+            <span class="grid gap-1 rounded-lg border border-dashed border-line px-3.5 py-3">
+              <span class="font-mono text-[11.5px] text-mu">← parent —</span>
+              <span class="text-[15px] text-mu">{tr("post.oldest")}</span>
+            </span>
+          )
+        }
+        {
+          newer ? (
+            <a href={newer.href} class="grid min-w-0 gap-1 rounded-lg border border-line px-3.5 py-3 text-right no-underline hover:border-acc">
+              <span class="font-mono text-[11.5px] text-mu">{tr("post.child")} · <span class="text-git-hash">{newer.hash}</span> child →</span>
+              <span class="text-[15px] font-semibold text-ink">{newer.title}</span>
+            </a>
+          ) : (
+            <span class="grid gap-1 rounded-lg border border-dashed border-line px-3.5 py-3 text-right">
+              <span class="font-mono text-[11.5px] text-mu">child → <span class="font-bold text-git-head">HEAD</span></span>
+              <span class="text-[15px] text-mu">{tr("post.newest")}</span>
+            </span>
+          )
+        }
+      </nav>
+    </article>
+
+    {toc.length > 1 && <Toc lang={lang} headings={toc} />}
+  </div>
+</Base>

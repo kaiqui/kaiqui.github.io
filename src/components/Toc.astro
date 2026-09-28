@@ -1,0 +1,56 @@
+---
+import type { MarkdownHeading } from "astro";
+import type { Lang } from "@/i18n/ui";
+import { t } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+  headings: MarkdownHeading[];
+}
+const { lang, headings } = Astro.props;
+const tr = t(lang);
+---
+
+<aside class="hidden lg:block" aria-label={tr("post.toc")}>
+  <div class="sticky top-5 grid gap-2.5">
+    <p class="cmd">git show --stat</p>
+    <ol class="grid gap-1.5 border-l border-line text-[13.5px]" data-toc>
+      {
+        headings.map((h) => (
+          <li>
+            <a href={`#${h.slug}`} class="-ml-px block border-l-2 border-transparent pl-3 leading-snug text-mu no-underline hover:text-ink" data-toc-link={h.slug}>
+              {h.text}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</aside>
+
+<script>
+  // Highlight the section being read.
+  const links = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]").forEach((a) => links.set(a.dataset.tocLink!, a));
+  const setActive = (id: string) =>
+    links.forEach((a, key) => {
+      const on = key === id;
+      a.classList.toggle("text-ink", on);
+      a.classList.toggle("border-acc", on);
+      a.classList.toggle("text-mu", !on);
+      if (on) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+  const headings = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+  if (headings.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActive(visible[0].target.id);
+      },
+      { rootMargin: "0px 0px -70% 0px" },
+    );
+    headings.forEach((h) => observer.observe(h));
+    setActive(headings[0].id);
+  }
+</script>

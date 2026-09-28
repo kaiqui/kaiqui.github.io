@@ -1,0 +1,41 @@
+---
+import SectionHead from "@/components/git/SectionHead.astro";
+import RepoCard from "@/components/git/RepoCard.astro";
+import type { Lang } from "@/i18n/ui";
+import { t } from "@/i18n/utils";
+import { getPosts, getProjects } from "@/lib/content";
+import { shortHash } from "@/lib/hash";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+const projects = await getProjects();
+const posts = await getPosts(lang);
+---
+
+<div class="mx-auto grid max-w-[820px] gap-5 px-4 py-10 sm:px-8">
+  <SectionHead as="h1" cmd="git remote -v" title={tr("projects.title")} />
+  <p class="max-w-[62ch] text-[17px] text-ink2">{tr("projects.lede")}</p>
+  <div class="grid gap-3 sm:grid-cols-2">
+    {
+      projects.map((p) => {
+        const post = posts.find((x) => x.key === p.postKey);
+        return (
+          <RepoCard
+            name={p.name}
+            description={p.description[lang]}
+            language={p.language}
+            color={p.color}
+            branch={p.branch}
+            hash={shortHash("project", p.name)}
+            repo={p.repo}
+            codeLabel={tr("projects.code")}
+            post={post ? { href: post.href, label: tr("projects.post") } : undefined}
+          />
+        );
+      })
+    }
+  </div>
+</div>

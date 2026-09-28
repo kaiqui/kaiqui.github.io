@@ -1,0 +1,55 @@
+---
+import SectionHead from "@/components/git/SectionHead.astro";
+import Term from "@/components/git/Term.astro";
+import CopyButton from "@/components/CopyButton.astro";
+import type { Lang } from "@/i18n/ui";
+import { path, t } from "@/i18n/utils";
+import { getAbout, getCareer } from "@/lib/content";
+import { formatYearMonth } from "@/lib/format";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+const about = await getAbout(lang);
+const career = await getCareer(lang);
+const careerLink = `<a href="${path(lang, "career")}" class="text-acc underline underline-offset-3">${tr("nav.career")}</a>`;
+---
+
+<div class="mx-auto grid max-w-[820px] gap-5 px-4 py-10 sm:px-8">
+  <SectionHead as="h1" cmd="cat sobre.md" title={tr("about.title")} />
+  <div class="grid gap-4">
+    {about.bio.map((p) => <p class="max-w-[62ch] text-[17px] leading-relaxed text-ink2">{p}</p>)}
+    <p class="max-w-[62ch] text-[17px] leading-relaxed text-ink2" set:html={tr("about.careerLink", { link: careerLink })} />
+  </div>
+
+  <section class="grid gap-3 pt-4">
+    <SectionHead cmd="git config --list" title={tr("about.config")} />
+    <Term>{about.config.map(([k, v]) => <><span class="text-acc">{k}</span>={v}{"\n"}</>)}</Term>
+  </section>
+
+  <section class="grid gap-3 pt-4">
+    <div class="grid gap-0.5 border-b border-line pb-2">
+      <p class="cmd">git status</p>
+      <div class="flex items-baseline justify-between gap-3">
+        <h2 class="font-mono text-[15px] font-bold">{tr("about.now")}</h2>
+        <span class="font-mono text-xs text-mu">{tr("about.updated", { date: formatYearMonth(about.now.updated, lang) })}</span>
+      </div>
+    </div>
+    <Term wrap>On branch <span class="font-bold text-git-branch">agora</span>
+Changes not staged for commit:
+{about.now.modified.map((m) => <>{"\t"}<span class="text-git-remote">modified:   {m}</span>{"\n"}</>)}
+Untracked files:
+{about.now.untracked.map((m) => <>{"\t"}<span class="text-git-remote">{m}</span>{"\n"}</>)}</Term>
+  </section>
+
+  <section class="grid gap-3 pt-4">
+    <SectionHead cmd="git remote -v" title={tr("about.contact")} />
+    <dl class="grid gap-1.5 font-mono text-[13.5px]">
+      <div class="flex flex-wrap items-center gap-x-3"><dt class="w-20 text-mu">email</dt><dd class="flex items-center gap-2"><a href={`mailto:${career.contacts.email}`} class="text-ink no-underline hover:text-acc">{career.contacts.email}</a><CopyButton lang={lang} text={career.contacts.email} /></dd></div>
+      <div class="flex flex-wrap gap-x-3"><dt class="w-20 text-mu">linkedin</dt><dd><a href={`https://${career.contacts.linkedin}`} rel="noopener" class="text-ink no-underline hover:text-acc">{career.contacts.linkedin}</a></dd></div>
+      {career.contacts.github && <div class="flex flex-wrap gap-x-3"><dt class="w-20 text-mu">github</dt><dd><a href={`https://${career.contacts.github}`} rel="noopener" class="text-ink no-underline hover:text-acc">{career.contacts.github}</a></dd></div>}
+    </dl>
+  </section>
+</div>

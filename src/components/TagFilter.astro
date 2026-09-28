@@ -1,0 +1,36 @@
+---
+import type { Lang } from "@/i18n/ui";
+import { path, t } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+  tags: [string, number][];
+  active?: string;
+}
+const { lang, tags, active } = Astro.props;
+const tr = t(lang);
+const chip = "rounded-full border border-line px-2.5 py-0.5 font-mono text-xs no-underline";
+---
+
+<nav aria-label="Tags">
+  <ul class="flex flex-wrap gap-2">
+    <li>
+      <a href={path(lang, "blog")} aria-current={!active ? "page" : undefined} class:list={[chip, !active ? "border-ink bg-ink text-bg" : "text-ink2 hover:text-ink"]}>
+        {tr("blog.all")}
+      </a>
+    </li>
+    {
+      tags.map(([tag, n]) => (
+        <li>
+          <a
+            href={path(lang, "blog", "tag", tag)}
+            aria-current={active === tag ? "page" : undefined}
+            class:list={[chip, active === tag ? "border-ink bg-ink text-bg" : "text-ink2 hover:text-ink"]}
+          >
+            #{tag} <span class="opacity-60">{n}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

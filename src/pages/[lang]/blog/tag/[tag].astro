@@ -1,0 +1,31 @@
+---
+import Base from "@/layouts/Base.astro";
+import BlogGraph from "@/components/BlogGraph.astro";
+import SectionHead from "@/components/git/SectionHead.astro";
+import TagFilter from "@/components/TagFilter.astro";
+import { langs, type Lang } from "@/i18n/ui";
+import { t } from "@/i18n/utils";
+import { allTags, getPosts } from "@/lib/content";
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of langs) {
+    const posts = await getPosts(lang);
+    for (const [tag] of allTags(posts)) paths.push({ params: { lang, tag } });
+  }
+  return paths;
+}
+const lang = Astro.params.lang as Lang;
+const tag = Astro.params.tag!;
+const tr = t(lang);
+const all = await getPosts(lang);
+const posts = all.filter((p) => p.tags.includes(tag));
+---
+
+<Base lang={lang} title={tr("blog.tagTitle", { tag })}>
+  <div class="mx-auto grid max-w-[820px] gap-5 px-4 py-10 sm:px-8">
+    <SectionHead as="h1" cmd={`git log --grep="#${tag}"`} title={tr("blog.tagTitle", { tag })} />
+    <TagFilter lang={lang} tags={allTags(all).filter(([t, n]) => n > 1 || t === tag)} active={tag} />
+    <BlogGraph lang={lang} posts={posts} withSeries={false} init={false} />
+  </div>
+</Base>

@@ -11,7 +11,8 @@ export function getLang(url: URL): Lang {
 }
 
 export function t(lang: Lang) {
-  return (key: UIKey): string => ui[lang][key] ?? ui[defaultLang][key];
+  return (key: UIKey, vars: Record<string, string | number> = {}): string =>
+    (ui[lang][key] ?? ui[defaultLang][key]).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 }
 
 /** "/pt/carreira", "/en/blog/some-post", "/pt" */

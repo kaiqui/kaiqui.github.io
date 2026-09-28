@@ -1,0 +1,54 @@
+---
+import CommitGraph from "@/components/git/CommitGraph.astro";
+import PostCommit from "@/components/git/PostCommit.astro";
+import SmallCommit from "@/components/git/SmallCommit.astro";
+import { blogGraph } from "@/lib/graphs";
+import { getSeriesMap, type PostView } from "@/lib/content";
+import { formatDate } from "@/lib/format";
+import type { Lang } from "@/i18n/ui";
+import { t } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+  posts: PostView[];
+  withSeries?: boolean;
+  /** Hide excerpts (compact lists). */
+  compact?: boolean;
+  /** Show the closing "init" commit. */
+  init?: boolean;
+  label?: string;
+}
+const { lang, posts, withSeries = true, compact = false, init = true, label } = Astro.props;
+const tr = t(lang);
+const series = await getSeriesMap();
+const graph = blogGraph(posts, series, { withSeries });
+const rows = init ? graph.rows : graph.rows.filter((r) => r.kind !== "init");
+const edges = init ? graph.edges : graph.edges.filter((e) => e.to < rows.length);
+---
+
+<CommitGraph rows={rows} edges={edges} label={label}>
+  {
+    (row: (typeof rows)[number]) =>
+      row.kind === "post" ? (
+        <PostCommit
+          hash={row.hash}
+          refs={row.refs}
+          type={row.post.type}
+          title={row.post.title}
+          href={row.post.href}
+          excerpt={compact ? undefined : row.post.description}
+          date={formatDate(row.post.date, lang)}
+          minutes={row.post.minutes}
+          tags={row.post.tags}
+          badge={row.post.fallback ? tr("blog.onlyIn") : undefined}
+        />
+      ) : row.kind === "merge" ? (
+        <SmallCommit hash={row.hash}>
+          Merge branch '<span class="font-bold text-git-branch">{row.branch}</span>'{" "}
+          <span class="text-mu">· {tr("blog.merge", { published: row.published, planned: row.planned })}</span>
+        </SmallCommit>
+      ) : (
+        <SmallCommit hash={row.hash}>{tr("blog.init")}</SmallCommit>
+      )
+  }
+</CommitGraph>
