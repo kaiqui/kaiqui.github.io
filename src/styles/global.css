@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/400-italic.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Tokyo Night Day (light, :root) and Tokyo Night (dark, .dark).
+ * Site tokens (--bg, --ink, --acc…) are the source of truth; shadcn's
+ * variables below are mapped onto them so ui/ components match.
+ */
+:root {
+  --bg: #e1e2e7;
+  --surf: #eaebf0;
+  --sunk: #d5d6dd;
+  --ink: #343b58;
+  --ink2: #4c5378;
+  --mu: #5b6390;
+  --line: #c4c8da;
+  --acc: #2e62c9;
+  --acc2: #8043d6;
+  --on-acc: #ffffff;
+  /* git's default color roles */
+  --git-hash: #80612f;
+  --git-head: #006a8e;
+  --git-branch: #46652a;
+  --git-remote: #b4304a;
+  --git-tag: #80612f;
+  --lane-0: var(--acc);
+  --lane-1: var(--acc2);
+  --lane-2: #46652a;
+
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--surf);
+  --card-foreground: var(--ink);
+  --popover: var(--surf);
+  --popover-foreground: var(--ink);
+  --primary: var(--acc);
+  --primary-foreground: var(--on-acc);
+  --secondary: var(--sunk);
+  --secondary-foreground: var(--ink);
+  --muted: var(--sunk);
+  --muted-foreground: var(--mu);
+  --accent: var(--bg);
+  --accent-foreground: var(--ink);
+  --destructive: var(--git-remote);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--acc);
+  --radius: 0.375rem;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #1a1b26;
+  --surf: #1f2335;
+  --sunk: #16161e;
+  --ink: #c0caf5;
+  --ink2: #a9b1d6;
+  --mu: #7a82ae;
+  --line: #292e42;
+  --acc: #7aa2f7;
+  --acc2: #bb9af7;
+  --on-acc: #1a1b26;
+  --git-hash: #e0af68;
+  --git-head: #7dcfff;
+  --git-branch: #9ece6a;
+  --git-remote: #f7768e;
+  --git-tag: #e0af68;
+  --lane-2: #9ece6a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-heading: var(--font-mono);
+
+  --color-bg: var(--bg);
+  --color-surf: var(--surf);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-mu: var(--mu);
+  --color-line: var(--line);
+  --color-acc: var(--acc);
+  --color-acc2: var(--acc2);
+  --color-on-acc: var(--on-acc);
+  --color-git-hash: var(--git-hash);
+  --color-git-head: var(--git-head);
+  --color-git-branch: var(--git-branch);
+  --color-git-remote: var(--git-remote);
+  --color-git-tag: var(--git-tag);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg text-ink antialiased;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--acc) 30%, transparent);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* "$ git …" caption */
+.cmd {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--mu);
+}
+.cmd::before {
+  content: "$ ";
+  color: var(--git-branch);
+}
+
+/* Shiki dual theme: light by default, dark under .dark */
+.astro-code,
+.astro-code span {
+  background-color: var(--shiki-light-bg, transparent);
+}
+.astro-code span {
+  color: var(--shiki-light);
+}
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg, transparent) !important;
+}

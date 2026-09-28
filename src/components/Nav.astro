@@ -1,0 +1,75 @@
+---
+import { sections, type Lang, type Section } from "@/i18n/ui";
+import { alternatePath, branchFor, getSection, path, t } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+  /** Slug of this page in each language, for posts. */
+  translations?: Partial<Record<Lang, string>>;
+}
+const { lang, translations } = Astro.props;
+const tr = t(lang);
+const current = getSection(Astro.url);
+const other: Lang = lang === "pt" ? "en" : "pt";
+const links: Section[] = ["blog", "career", "projects", "about"];
+---
+
+<div class="mx-auto max-w-[1060px] px-4 sm:px-8">
+  <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-line py-4" aria-label="Principal">
+    <a href={path(lang)} class="flex items-baseline gap-2.5 font-mono text-base font-extrabold tracking-tight text-ink no-underline">
+      kailima
+      <span class="rounded-full border border-line px-2 text-[11.5px] font-medium text-git-branch">⎇ {branchFor(current)}</span>
+    </a>
+
+    <ul class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[13.5px]">
+      {links.map((s) => {
+        const on = current === s;
+        return (
+          <li>
+            <a
+              href={path(lang, s)}
+              aria-current={on ? "page" : undefined}
+              class:list={[
+                "no-underline hover:text-ink",
+                on ? "font-bold text-git-branch" : s === "career" ? "text-acc" : "text-ink2",
+              ]}
+            >
+              <span class="text-git-branch" aria-hidden="true">{on ? "* " : ""}</span>{tr(`nav.${s}` as const)}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+
+    <div class="flex items-center gap-2.5 font-mono text-[12.5px] text-mu sm:ml-auto">
+      <button
+        type="button"
+        data-open-search
+        class="flex items-center gap-2 rounded-md border border-line bg-surf px-2 py-0.5 text-mu hover:text-ink"
+      >
+        <span class="hidden sm:inline">{tr("nav.search")}</span>
+        <kbd class="font-mono text-[11px]">⌘K</kbd>
+      </button>
+      <a
+        href={alternatePath(Astro.url, other, translations)}
+        hreflang={other}
+        aria-label={tr("lang.switch")}
+        class="px-1 no-underline hover:text-ink"
+      >
+        <span class:list={[lang === "pt" && "text-ink"]}>PT</span>/<span class:list={[lang === "en" && "text-ink"]}>EN</span>
+      </a>
+      <button type="button" data-theme-toggle aria-label={tr("theme.toggle")} class="px-1 hover:text-ink">◐</button>
+    </div>
+  </nav>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      try {
+        localStorage.setItem("theme", dark ? "dark" : "light");
+      } catch {}
+    }),
+  );
+</script>

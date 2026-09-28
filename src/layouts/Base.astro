@@ -1,0 +1,64 @@
+---
+import "@/styles/global.css";
+import Nav from "@/components/Nav.astro";
+import Footer from "@/components/Footer.astro";
+import type { Lang } from "@/i18n/ui";
+import { alternatePath, t } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  /** Slug of this page in each language, for posts; omit a lang when no translation exists. */
+  translations?: Partial<Record<Lang, string>>;
+  /** Pages without an equivalent in the other language (e.g. untranslated posts). */
+  noAlternate?: boolean;
+}
+
+const { lang, title, description = "", translations, noAlternate = false } = Astro.props;
+const tr = t(lang);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const other: Lang = lang === "pt" ? "en" : "pt";
+const alternate = noAlternate ? undefined : new URL(alternatePath(Astro.url, other, translations), Astro.site);
+const fullTitle = title === "Kaique Lima" ? title : `${title} · Kaique Lima`;
+---
+
+<!doctype html>
+<html lang={lang === "pt" ? "pt-BR" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang === "pt" ? "pt-BR" : "en"} href={canonical} />
+    {alternate && <link rel="alternate" hreflang={other === "pt" ? "pt-BR" : "en"} href={alternate} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === "pt" ? "pt_BR" : "en_US"} />
+    <slot name="head" />
+    <script is:inline>
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch {}
+        const dark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-surf focus:px-3 focus:py-2">
+      {tr("skip")}
+    </a>
+    <Nav lang={lang} translations={translations} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

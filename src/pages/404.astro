@@ -1,0 +1,18 @@
+---
+import Base from "@/layouts/Base.astro";
+---
+
+<Base lang="pt" title="404" noAlternate>
+  <section class="mx-auto grid max-w-[820px] gap-4 px-4 py-16 sm:px-8">
+    <pre class="overflow-x-auto whitespace-pre-wrap rounded-lg border border-line bg-sunk p-4 font-mono text-sm leading-relaxed text-ink2"><span class="text-mu">$</span> git checkout <span id="nf-path">/pt/…</span>
+<span class="font-bold text-git-remote">error:</span> pathspec '<span id="nf-path2">/pt/…</span>' did not match any file(s) known to git
+
+<span class="text-mu">hint: talvez você quis dizer / did you mean</span> <a class="font-bold text-git-branch" href="/pt/blog">blog</a>, <a class="font-bold text-git-branch" href="/pt/carreira">carreira</a> <span class="text-mu">ou</span> <a class="font-bold text-git-branch" href="/pt">main</a></pre>
+    <h1 class="font-mono text-3xl font-extrabold tracking-tight">Essa página não existe</h1>
+    <p class="text-lg text-ink2">Pode ter mudado de endereço ou nunca ter existido. <span class="text-mu">This page doesn't exist.</span></p>
+  </section>
+  <script is:inline>
+    document.getElementById("nf-path").textContent = location.pathname;
+    document.getElementById("nf-path2").textContent = location.pathname;
+  </script>
+</Base>
