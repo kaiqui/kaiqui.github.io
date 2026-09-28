@@ -1,21 +1,40 @@
 ---
 /**
  * Company / school logo on a fixed light tile, so original brand colors read
- * well in both themes. Falls back to initials when the asset is missing.
+ * well in both themes. Square marks get a square tile; wordmarks get a wider
+ * one instead of being squeezed. Falls back to initials when there's no asset.
+ *
+ * Sources (see README): Itaú, PagBank → Wikimedia Commons (public domain);
+ * Jeitto, FIAP, PUC-Rio, Fatec São Caetano, Luizalabs → the organizations' own sites.
  */
 interface Props {
   id: string;
   name: string;
+  /** Tile height in px. */
   size?: number;
 }
 const { id, name, size = 28 } = Astro.props;
 
-const files = import.meta.glob<string>("/src/assets/logos/*.{svg,png,webp}", {
+/** width / height of each asset's visible artwork */
+const RATIO: Record<string, number> = {
+  itau: 1,
+  pagbank: 1,
+  luizalabs: 1,
+  jeitto: 3.34,
+  fiap: 3.57,
+  "puc-rio": 1.7,
+  fatec: 1.93,
+};
+
+const files = import.meta.glob<string>("/src/assets/logos/*.{svg,png,jpg,webp}", {
   eager: true,
   query: "?url",
   import: "default",
 });
 const src = Object.entries(files).find(([file]) => file.split("/").pop()?.replace(/\.\w+$/, "") === id)?.[1];
+const ratio = src ? (RATIO[id] ?? 1) : 1;
+const square = ratio <= 1.05;
+const width = square ? size : Math.min(Math.round((size - 8) * ratio + 10), size * 3);
 const initials = name
   .split(/\s+/)
   .filter((w) => /^[A-Za-zÀ-ú]/.test(w))
@@ -26,12 +45,18 @@ const initials = name
 
 <span
   class="inline-grid shrink-0 place-items-center overflow-hidden rounded-md border border-line bg-white align-middle"
-  style={`width:${size}px;height:${size}px`}
+  style={`width:${width}px;height:${size}px`}
   title={name}
 >
   {
     src ? (
-      <img src={src} alt={name} width={size - 6} height={size - 6} class="h-[calc(100%-6px)] w-[calc(100%-6px)] object-contain" loading="lazy" decoding="async" />
+      <img
+        src={src}
+        alt={name}
+        class:list={["block object-contain", square ? "h-full w-full" : "h-[calc(100%-8px)] w-[calc(100%-10px)]"]}
+        loading="lazy"
+        decoding="async"
+      />
     ) : (
       <span class="font-mono text-[10px] font-bold text-[#343b58]" role="img" aria-label={name}>
         {initials}

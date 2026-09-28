@@ -9,6 +9,7 @@ import SectionHead from "@/components/git/SectionHead.astro";
 import GitShow from "@/components/git/GitShow.astro";
 import Term from "@/components/git/Term.astro";
 import RepoCard from "@/components/git/RepoCard.astro";
+import OrgLogo from "@/components/git/OrgLogo.astro";
 import { langs, type Lang } from "@/i18n/ui";
 
 export function getStaticPaths() {
@@ -42,6 +43,10 @@ const career = [
 
 <Base lang={lang} title="Kit">
   <div class="mx-auto grid max-w-[820px] gap-10 px-4 py-10 sm:px-8">
+    <section class="flex flex-wrap items-center gap-3">
+      {[["jeitto","Jeitto"],["itau","Itaú Unibanco"],["luizalabs","Luizalabs"],["pagbank","PagBank PagSeguro"],["puc-rio","PUC-Rio"],["fiap","FIAP"],["fatec","FATEC São Caetano do Sul"],["nope","Sem Logo"]].map(([id, name]) => <OrgLogo id={id} name={name} size={32} />)}
+    </section>
+
     <section class="grid gap-4">
       <SectionHead cmd="git log --graph --all" title="Blog (série como branch)" />
       <CommitGraph rows={blog} edges={[{ from: 2, to: 3, toLane: 1 }, { from: 6, to: 7, toLane: 0 }]}>

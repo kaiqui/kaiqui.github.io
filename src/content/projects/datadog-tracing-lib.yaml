@@ -1,0 +1,11 @@
+# Citado no post "Enriquecimento de spans no Datadog"
+name: kaiqui/datadog-tracing-lib
+description:
+  pt: Biblioteca Java com a anotação @DataDogTraceable para enriquecer spans com contexto de negócio.
+  en: Java library with a @DataDogTraceable annotation that enriches spans with business context.
+language: Java
+color: "#b07219"
+repo: https://github.com/kaiqui/datadog-tracing-lib
+featured: true
+postKey: enriquecimento-de-spans-no-datadog
+order: 2

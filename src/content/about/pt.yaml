@@ -1,0 +1,17 @@
+bio:
+  - "‹parágrafo 1: quem você é, onde mora, o que faz no dia a dia›"
+  - "‹parágrafo 2: por que escreve, sobre o que gosta de escrever›"
+config:
+  - [user.name, Kaique Lima]
+  - [user.email, kaiqui82@gmail.com]
+  - [user.location, "São Paulo, SP"]
+  - [user.role, "AI Engineer @ Jeitto"]
+  - [core.lang, "pt,en"]
+  - [init.defaultbranch, main]
+now:
+  updated: "2026-09"
+  modified:
+    - "‹estudando X›"
+    - "escrevendo a parte 4 da série de custo de observabilidade"
+  untracked:
+    - "especialização em IA Generativa e LLMs na PUC-Rio (começa em out/2026)"

@@ -1,0 +1,10 @@
+# Código apresentado no post sobre TurboQuant (ainda sem repositório público)
+name: turboquant-ts
+description:
+  pt: Codec de vetores com 1 bit por dimensão, índice ANN e cache semântico em ~200 linhas de TypeScript, sem dependências.
+  en: 1-bit-per-dimension vector codec, ANN index and semantic cache in ~200 lines of TypeScript, no dependencies.
+language: TypeScript
+color: "#3178c6"
+featured: true
+postKey: turboquant-sem-hospedar-o-modelo
+order: 1

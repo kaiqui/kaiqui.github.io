@@ -1,0 +1,103 @@
+# English version of pt.yaml (translated; review before launch)
+headline: AI Engineer · AI Platform, SRE & AI Security
+summary: >-
+  Software, platform and security engineer who builds AI agents, APIs and automation for critical
+  financial and e-commerce environments. I integrate LLMs with Datadog, Kubernetes, GitHub and Slack
+  under identity, authorization, traceability and human-oversight controls, combining Python,
+  Google Vertex AI, observability, infrastructure as code and reliability engineering to take AI
+  solutions from prototype to production.
+location: São Paulo, Brazil
+contacts:
+  email: kaiqui82@gmail.com
+  linkedin: linkedin.com/in/kaiqui
+  github: github.com/kaiqui
+cv:
+  - label: CV · AI Platform (PT)
+    file: /cv/kaique-lima-cv-ai-platform.pdf
+  - label: CV · AI Security (PT)
+    file: /cv/kaique-lima-cv-ai-security.pdf
+
+skills:
+  - group: AI Platform
+    items: [AI agents, RAG, MCP, function calling, context engineering, structured outputs, evals, human in the loop]
+  - group: AI Security
+    items: [OWASP Top 10 for LLM Applications, MITRE ATLAS, prompt injection, data leakage, tool abuse, guardrails, agentic authorization]
+  - group: LLMs and cloud
+    items: [Google Vertex AI, Gemini, AgentScope, embeddings, vector search, GCP, AWS]
+  - group: Platform
+    items: [Python, Go, Java, Kotlin, FastAPI, Kubernetes, GKE, Docker, Terraform, GitHub Actions, event-driven architecture]
+  - group: Reliability
+    items: [Datadog, Splunk, metrics, logs, traces, SLOs and SLIs, RCA, postmortems, incident management]
+  - group: AppSec and DevSecOps
+    items: [threat modeling, secure by design, code review, web/API/mobile pentesting, SAST, DAST, IAST, RASP, SCA, supply chain, IAM, RBAC, secrets management]
+  - group: Governance
+    items: [PCI DSS, LGPD, ISO 27001, risk analysis]
+
+jobs:
+  - id: jeitto
+    org: { id: jeitto, name: Jeitto }
+    role: AI Engineer · AI Platform, SRE & AI Security
+    start: "2025-11"
+    end: null
+    bullets:
+      - Builds AI agents for assisted incident investigation, wiring webhooks, FastAPI, Datadog APIs, Vertex AI with Gemini and Slack to gather evidence, correlate signals and generate technical hypotheses.
+      - Designs tool integrations through MCP and function calling so agents can query observability, inspect Kubernetes workloads and work with repositories under authentication, authorization and human-oversight controls.
+      - Applies threat modeling to architectures with LLMs, RAG, MCP and function calling, assessing prompt injection, data leakage, tool misuse and excessive privilege.
+      - Sets security standards for integrations between models and corporate systems, with permission segregation, credential protection and limits on sensitive actions.
+      - Implements RAG for semantic search over runbooks, postmortems, technical docs and SLO definitions, with source access control, context management, structured outputs and traceable answers.
+      - Builds an internal Reliability Posture Management platform with a Kubernetes operator in Python/Kopf, CRDs, resilience, security, performance and cost scoring, and remediation automation through GitHub.
+      - Defines SLOs and SLIs and automates Datadog monitors with Terraform for critical services on GKE, supporting investigations, postmortems and continuous improvement.
+      - Helps define architecture, stack and technical standards for internal AI and platform initiatives alongside engineering, security, architecture, product and operations.
+    stack: [Python, FastAPI, Go, Vertex AI, Gemini, MCP, RAG, GKE, Kopf, Terraform, Datadog, GitHub Actions]
+
+  - id: itau
+    org: { id: itau, name: Itaú Unibanco }
+    role: SRE and Software Engineer
+    start: "2024-07"
+    end: "2025-11"
+    bullets:
+      - Built and maintained backend microservices in Java, Kotlin and Spring Boot in a high-criticality banking environment, reviewing architectures for resilience, security and observability.
+      - Worked with AWS (ECS, EKS, EC2, Lambda, SQS, SNS and DynamoDB) with availability, scalability, security and operational efficiency in mind.
+      - Implemented observability with Datadog and Splunk, SLOs and SLIs, and took part in incident investigations, root cause analyses and recurrence-prevention plans.
+      - Built CI/CD pipelines with GitHub Actions and provisioned infrastructure with Terraform, supporting technical designs and architecture reviews.
+    stack: [Java, Kotlin, Spring Boot, AWS, EKS, Datadog, Splunk, Terraform, GitHub Actions]
+
+  - id: luizalabs
+    org: { id: luizalabs, name: Luizalabs }
+    role: AppSec, DevSecOps and Red Team Engineer
+    start: "2024-02"
+    end: "2024-07"
+    bullets:
+      - Ran threat modeling, secure code review and security testing on web and mobile apps, APIs and e-commerce business flows.
+      - Integrated SAST, DAST, IAST and RASP into the development lifecycle, working on cloud security for GCP and AWS, incident response and vulnerability prioritization.
+      - Built internal CLIs, SDKs and automation to improve developer experience and increase adoption of security controls.
+    stack: [SAST, DAST, IAST, RASP, GCP, AWS]
+
+  - id: pagbank
+    org: { id: pagbank, name: PagBank PagSeguro }
+    role: AppSec, DevSecOps and Red Team Engineer
+    start: "2022-05"
+    end: "2023-07"
+    bullets:
+      - Implemented secure SDLC practices for APIs and web and mobile apps in a financial environment, including code review, SAST, DAST, pentesting and vulnerability management.
+      - Ran threat modeling and security testing on transactional flows, supporting PCI DSS, LGPD and ISO 27001 requirements.
+      - Automated controls in Jenkins pipelines and infrastructure with Terraform and CloudFormation.
+    stack: [Jenkins, Terraform, CloudFormation, PCI DSS, pentest]
+
+education:
+  - id: puc-rio
+    org: { id: puc-rio, name: PUC-Rio }
+    title: Specialization in Generative AI and Large Language Models
+    status: planned
+    date: "2026-10"
+    note: starts Oct 2026 · 360 hours
+  - id: fiap
+    org: { id: fiap, name: FIAP }
+    title: Postgraduate degree in Offensive Cybersecurity – Red Team
+    status: done
+    date: "2024"
+  - id: fatec
+    org: { id: fatec, name: FATEC São Caetano do Sul }
+    title: Technologist degree in Information Security
+    status: done
+    date: "2021"

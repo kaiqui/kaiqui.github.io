@@ -1,0 +1,103 @@
+# Fonte: Kaique_Lima_AI_Platform_Infrastructure.pdf + Kaique_Lima_AI_Security.pdf (unificados)
+headline: AI Engineer · AI Platform, SRE & AI Security
+summary: >-
+  Engenheiro de software, plataforma e segurança com experiência na construção de agentes de IA,
+  APIs e automações para ambientes financeiros críticos e de e-commerce. Integro LLMs a Datadog,
+  Kubernetes, GitHub e Slack com controles de identidade, autorização, rastreabilidade e supervisão
+  humana, combinando Python, Google Vertex AI, observabilidade, infraestrutura como código e
+  engenharia de confiabilidade para levar soluções de IA do protótipo à produção.
+location: São Paulo, SP
+contacts:
+  email: kaiqui82@gmail.com
+  linkedin: linkedin.com/in/kaiqui
+  github: github.com/kaiqui
+cv:
+  - label: CV · AI Platform
+    file: /cv/kaique-lima-cv-ai-platform.pdf
+  - label: CV · AI Security
+    file: /cv/kaique-lima-cv-ai-security.pdf
+
+skills:
+  - group: AI Platform
+    items: [agentes de IA, RAG, MCP, function calling, context engineering, structured outputs, evals, human in the loop]
+  - group: AI Security
+    items: [OWASP Top 10 for LLM Applications, MITRE ATLAS, prompt injection, data leakage, tool abuse, guardrails, agentic authorization]
+  - group: LLM e cloud
+    items: [Google Vertex AI, Gemini, AgentScope, embeddings, busca vetorial, GCP, AWS]
+  - group: Plataforma
+    items: [Python, Go, Java, Kotlin, FastAPI, Kubernetes, GKE, Docker, Terraform, GitHub Actions, arquitetura orientada a eventos]
+  - group: Confiabilidade
+    items: [Datadog, Splunk, métricas, logs, traces, SLOs e SLIs, RCA, postmortems, gestão de incidentes]
+  - group: AppSec e DevSecOps
+    items: [threat modeling, secure by design, revisão de código, pentest web/APIs/mobile, SAST, DAST, IAST, RASP, SCA, supply chain, IAM, RBAC, gestão de segredos]
+  - group: Governança
+    items: [PCI DSS, LGPD, ISO 27001, análise de risco]
+
+jobs:
+  - id: jeitto
+    org: { id: jeitto, name: Jeitto }
+    role: AI Engineer · AI Platform, SRE & AI Security
+    start: "2025-11"
+    end: null
+    bullets:
+      - Desenvolve agentes de IA para investigação assistida de incidentes, integrando webhooks, FastAPI, APIs do Datadog, Vertex AI com Gemini e Slack para coleta de evidências, correlação de sinais e geração de hipóteses técnicas.
+      - Estrutura integrações de ferramentas por MCP e function calling, permitindo que agentes consultem observabilidade, inspecionem workloads Kubernetes e interajam com repositórios sob controles de autenticação, autorização e supervisão humana.
+      - Aplica threat modeling a arquiteturas com LLMs, RAG, MCP e function calling, avaliando riscos de prompt injection, vazamento de dados, uso indevido de ferramentas e excesso de privilégios.
+      - Define padrões de segurança para integrações entre modelos e sistemas corporativos, com segregação de permissões, proteção de credenciais e limitação de ações sensíveis.
+      - Implementa RAG para consulta semântica de runbooks, postmortems, documentação técnica e definições de SLO, com controle de acesso às fontes, gerenciamento de contexto, structured outputs e rastreabilidade das respostas.
+      - Desenvolve uma plataforma interna de Reliability Posture Management com operador Kubernetes em Python/Kopf, CRDs, scoring de resiliência, segurança, performance e custo, e automações de remediação via GitHub.
+      - Define SLOs e SLIs e automatiza monitores Datadog com Terraform para serviços críticos em GKE, apoiando investigação, postmortems e melhoria contínua.
+      - Contribui na definição de arquitetura, stack e padrões técnicos para iniciativas internas de IA e plataforma, junto de desenvolvimento, segurança, arquitetura, produto e operações.
+    stack: [Python, FastAPI, Go, Vertex AI, Gemini, MCP, RAG, GKE, Kopf, Terraform, Datadog, GitHub Actions]
+
+  - id: itau
+    org: { id: itau, name: Itaú Unibanco }
+    role: Engenheiro SRE e Software Engineer
+    start: "2024-07"
+    end: "2025-11"
+    bullets:
+      - Desenvolveu e sustentou microsserviços backend com Java, Kotlin e Spring Boot em ambiente bancário de alta criticidade, revisando arquiteturas com foco em resiliência, segurança e observabilidade.
+      - Atuou com AWS (ECS, EKS, EC2, Lambda, SQS, SNS e DynamoDB), considerando disponibilidade, escalabilidade, segurança e eficiência operacional.
+      - Implementou observabilidade com Datadog e Splunk, SLOs e SLIs, e participou de investigações de incidentes, análises de causa raiz e planos de prevenção de recorrência.
+      - Construiu pipelines CI/CD com GitHub Actions e provisionamento de infraestrutura com Terraform, apoiando desenhos técnicos e revisões de arquitetura.
+    stack: [Java, Kotlin, Spring Boot, AWS, EKS, Datadog, Splunk, Terraform, GitHub Actions]
+
+  - id: luizalabs
+    org: { id: luizalabs, name: Luizalabs }
+    role: Engenheiro AppSec, DevSecOps e Red Team
+    start: "2024-02"
+    end: "2024-07"
+    bullets:
+      - Executou threat modeling, revisão de código seguro e testes de segurança em aplicações web, mobile, APIs e fluxos de negócio de e-commerce.
+      - Integrou SAST, DAST, IAST e RASP ao ciclo de desenvolvimento, com atuação em cloud security para GCP e AWS, resposta a incidentes e priorização de vulnerabilidades.
+      - Desenvolveu CLIs, SDKs e automações internas para melhorar a developer experience e ampliar a adoção de controles de segurança.
+    stack: [SAST, DAST, IAST, RASP, GCP, AWS]
+
+  - id: pagbank
+    org: { id: pagbank, name: PagBank PagSeguro }
+    role: Engenheiro AppSec, DevSecOps e Red Team
+    start: "2022-05"
+    end: "2023-07"
+    bullets:
+      - Implementou práticas de SDLC seguro para APIs e aplicações web e mobile em ambiente financeiro, com revisão de código, SAST, DAST, pentest e gestão de vulnerabilidades.
+      - Realizou threat modeling e testes de segurança em fluxos transacionais, apoiando requisitos de PCI DSS, LGPD e ISO 27001.
+      - Automatizou controles em pipelines Jenkins e infraestrutura com Terraform e CloudFormation.
+    stack: [Jenkins, Terraform, CloudFormation, PCI DSS, pentest]
+
+education:
+  - id: puc-rio
+    org: { id: puc-rio, name: PUC-Rio }
+    title: Especialização em Inteligência Artificial Generativa e Large Language Models
+    status: planned
+    date: "2026-10"
+    note: início previsto em out/2026 · 360 horas
+  - id: fiap
+    org: { id: fiap, name: FIAP }
+    title: Pós-graduação em Segurança Cibernética Ofensiva – Red Team
+    status: done
+    date: "2024"
+  - id: fatec
+    org: { id: fatec, name: FATEC São Caetano do Sul }
+    title: Tecnologia em Segurança da Informação
+    status: done
+    date: "2021"
