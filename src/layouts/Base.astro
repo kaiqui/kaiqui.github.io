@@ -6,6 +6,7 @@ import Shortcuts from "@/components/Shortcuts.astro";
 import CommandPalette from "@/components/CommandPalette.tsx";
 import type { Lang } from "@/i18n/ui";
 import { alternatePath, t } from "@/i18n/utils";
+import { ogImagePath } from "@/lib/og-path";
 
 interface Props {
   lang: Lang;
@@ -15,14 +16,22 @@ interface Props {
   translations?: Partial<Record<Lang, string>>;
   /** Pages without an equivalent in the other language (e.g. untranslated posts). */
   noAlternate?: boolean;
+  /** "website" by default; posts pass "article". */
+  ogType?: "website" | "article";
+  /** schema.org objects rendered as JSON-LD. */
+  jsonLd?: Record<string, unknown>[];
 }
 
-const { lang, title, description = "", translations, noAlternate = false } = Astro.props;
+const { lang, title, description = "", translations, noAlternate = false, ogType = "website", jsonLd = [] } = Astro.props;
 const tr = t(lang);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const other: Lang = lang === "pt" ? "en" : "pt";
 const alternate = noAlternate ? undefined : new URL(alternatePath(Astro.url, other, translations), Astro.site);
 const fullTitle = title === "Kaique Lima" ? title : `${title} · Kaique Lima`;
+const hreflang = (l: Lang) => (l === "pt" ? "pt-BR" : "en");
+// x-default points at the Portuguese version when both exist
+const xDefault = alternate ? (lang === "pt" ? canonical : alternate) : undefined;
+const ogImage = new URL(ogImagePath(Astro.url.pathname, lang), Astro.site);
 ---
 
 <!doctype html>
@@ -33,14 +42,29 @@ const fullTitle = title === "Kaique Lima" ? title : `${title} · Kaique Lima`;
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang={lang === "pt" ? "pt-BR" : "en"} href={canonical} />
-    {alternate && <link rel="alternate" hreflang={other === "pt" ? "pt-BR" : "en"} href={alternate} />}
+    {alternate && <link rel="alternate" hreflang={hreflang(lang)} href={canonical} />}
+    {alternate && <link rel="alternate" hreflang={hreflang(other)} href={alternate} />}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
+    <link rel="alternate" type="application/rss+xml" title={`Kaique Lima (${lang.toUpperCase()})`} href={`/${lang}/rss.xml`} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="author" content="Kaique Lima" />
+    <meta property="og:site_name" content="Kaique Lima" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === "pt" ? "pt_BR" : "en_US"} />
+    {alternate && <meta property="og:locale:alternate" content={lang === "pt" ? "en_US" : "pt_BR"} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#1a1b26" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e1e2e7" media="(prefers-color-scheme: light)" />
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     <slot name="head" />
     <script is:inline>
       (() => {

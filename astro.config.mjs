@@ -22,7 +22,8 @@ export default defineConfig({
     mdx(),
     sitemap({
       i18n: { defaultLocale: "pt", locales: { pt: "pt-BR", en: "en" } },
-      filter: (page) => !page.includes("/_kit"),
+      // "/" only redirects to /pt or /en; kit exists only in dev
+      filter: (page) => !/\/kit\/?$/.test(page) && !/\/404\/?$/.test(page) && new URL(page).pathname !== "/",
     }),
   ],
   markdown: {

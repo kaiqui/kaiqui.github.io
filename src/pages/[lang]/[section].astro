@@ -9,6 +9,8 @@ import ProjectsPage from "@/components/pages/ProjectsPage.astro";
 import AboutPage from "@/components/pages/AboutPage.astro";
 import { langs, sections, type Lang } from "@/i18n/ui";
 import { t } from "@/i18n/utils";
+import { getCareer } from "@/lib/content";
+import { person } from "@/lib/jsonld";
 
 type Page = "career" | "projects" | "about";
 
@@ -22,9 +24,27 @@ const { page } = Astro.props as { page: Page };
 const lang = Astro.params.lang as Lang;
 const tr = t(lang);
 const title = { career: tr("career.title"), projects: tr("projects.title"), about: tr("about.title") }[page];
+const career = await getCareer(lang);
+const description = {
+  career: `${career.headline}. ${career.summary.split(". ")[0]}.`,
+  projects: tr("projects.lede"),
+  about: `Kaique Lima · ${career.headline} · ${career.location}`,
+}[page];
+const jsonLd =
+  page === "projects"
+    ? []
+    : [
+        person({
+      jobTitle: career.headline,
+      email: career.contacts.email,
+      worksFor: career.jobs.find((j) => j.end === null)?.org.name,
+      sameAs: [`https://${career.contacts.linkedin}`, career.contacts.github && `https://${career.contacts.github}`, "https://medium.com/@kailima"].filter(Boolean) as string[],
+      lang,
+    }),
+      ];
 ---
 
-<Base lang={lang} title={title}>
+<Base lang={lang} title={title} description={description} jsonLd={jsonLd}>
   {page === "career" && <CareerPage lang={lang} />}
   {page === "projects" && <ProjectsPage lang={lang} />}
   {page === "about" && <AboutPage lang={lang} />}

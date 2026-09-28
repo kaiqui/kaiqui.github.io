@@ -8,6 +8,8 @@ import { path, t } from "@/i18n/utils";
 import { getOwnPosts, getSeriesMap, type PostView } from "@/lib/content";
 import { gitDate } from "@/lib/format";
 import { longHash } from "@/lib/hash";
+import { blogPosting } from "@/lib/jsonld";
+import { ogImagePath } from "@/lib/og-path";
 
 export async function getStaticPaths() {
   const paths = [];
@@ -36,9 +38,29 @@ const otherSlug = post.translations[other];
 const isHead = !newer;
 ---
 
-<Base lang={lang} title={post.title} description={post.description} translations={post.translations} noAlternate={!otherSlug}>
-  <meta slot="head" property="og:type" content="article" />
+<Base
+  lang={lang}
+  title={post.title}
+  description={post.description}
+  translations={post.translations}
+  noAlternate={!otherSlug}
+  ogType="article"
+  jsonLd={[
+    blogPosting({
+      title: post.title,
+      description: post.description,
+      url: new URL(post.href, Astro.site).href,
+      image: new URL(ogImagePath(post.href, lang), Astro.site).href,
+      datePublished: post.date,
+      dateModified: post.entry.data.updatedDate,
+      lang,
+      tags: post.tags,
+      words: post.words,
+    }),
+  ]}
+>
   <meta slot="head" property="article:published_time" content={post.date.toISOString()} />
+  {post.tags.map((tag) => <meta slot="head" property="article:tag" content={tag} />)}
   <div class="mx-auto grid max-w-[1060px] gap-11 px-4 pt-8 pb-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_220px]">
     <article class="min-w-0">
       <p class="font-mono text-[12.5px] text-mu">

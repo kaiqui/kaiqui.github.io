@@ -8,6 +8,7 @@ import { langs, type Lang } from "@/i18n/ui";
 import { path, t } from "@/i18n/utils";
 import { getCareer, getPosts, getProjects } from "@/lib/content";
 import { shortHash } from "@/lib/hash";
+import { person } from "@/lib/jsonld";
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -21,7 +22,20 @@ const allPosts = await getPosts(lang);
 const orgs = career.jobs.map((j) => j.org);
 ---
 
-<Base lang={lang} title="Kaique Lima" description={tr("home.lede")}>
+<Base
+  lang={lang}
+  title="Kaique Lima"
+  description={tr("home.lede")}
+  jsonLd={[
+    person({
+      jobTitle: career.headline,
+      email: career.contacts.email,
+      worksFor: career.jobs.find((j) => j.end === null)?.org.name,
+      sameAs: [`https://${career.contacts.linkedin}`, career.contacts.github && `https://${career.contacts.github}`, "https://medium.com/@kailima"].filter(Boolean) as string[],
+      lang,
+    }),
+  ]}
+>
   <div class="mx-auto max-w-[820px] px-4 sm:px-8">
     <section class="grid gap-3 pt-[clamp(36px,7vw,64px)] pb-6">
       <p class="cmd">git config user.name</p>
