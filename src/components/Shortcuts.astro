@@ -1,0 +1,26 @@
+---
+/** Single-key shortcuts: c → career, t → theme, l → language. ⌘K and "/" live in CommandPalette. */
+import type { Lang } from "@/i18n/ui";
+import { path } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<script is:inline data-career={path(lang, "career")}>
+  (() => {
+    const career = document.currentScript.dataset.career;
+    document.addEventListener("keydown", (e) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+      const el = e.target;
+      if (el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+      if (document.querySelector("[role=dialog]")) return;
+      const key = e.key.toLowerCase();
+      if (key === "c" && location.pathname !== career) location.href = career;
+      else if (key === "t") document.querySelector("[data-theme-toggle]")?.click();
+      else if (key === "l") document.querySelector("[data-lang-switch]")?.click();
+    });
+  })();
+</script>

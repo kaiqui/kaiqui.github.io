@@ -2,6 +2,8 @@
 import "@/styles/global.css";
 import Nav from "@/components/Nav.astro";
 import Footer from "@/components/Footer.astro";
+import Shortcuts from "@/components/Shortcuts.astro";
+import CommandPalette from "@/components/CommandPalette.tsx";
 import type { Lang } from "@/i18n/ui";
 import { alternatePath, t } from "@/i18n/utils";
 
@@ -60,5 +62,22 @@ const fullTitle = title === "Kaique Lima" ? title : `${title} · Kaique Lima`;
       <slot />
     </main>
     <Footer lang={lang} />
+    <CommandPalette
+      client:idle
+      lang={lang}
+      labels={{
+        title: tr("search.title"),
+        placeholder: tr("search.placeholder"),
+        empty: tr("search.empty"),
+        pages: tr("search.pages"),
+        posts: tr("search.posts"),
+        actions: tr("search.actions"),
+        theme: tr("search.theme"),
+        lang: tr("search.lang"),
+        onlyIn: tr("blog.onlyIn"),
+        hint: tr("search.hint"),
+      }}
+    />
+    <Shortcuts lang={lang} />
   </body>
 </html>

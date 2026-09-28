@@ -53,6 +53,7 @@ const links: Section[] = ["blog", "career", "projects", "about"];
       <a
         href={alternatePath(Astro.url, other, translations)}
         hreflang={other}
+        data-lang-switch
         aria-label={tr("lang.switch")}
         class="px-1 no-underline hover:text-ink"
       >
