@@ -12,10 +12,12 @@ interface Props {
   location?: string;
   bullets?: string[];
   stack?: string[];
+  /** Link to a project card instead of describing it in the bullets. */
+  project?: { label: string; href: string };
   /** Heading level: 2 under a page h1, 3 under an h2 section. */
   level?: 2 | 3;
 }
-const { hash, refs, org, role, period, location, bullets = [], stack = [], level = 2 } = Astro.props;
+const { hash, refs, org, role, period, location, bullets = [], stack = [], project, level = 2 } = Astro.props;
 const H = `h${level}` as const;
 ---
 
@@ -46,6 +48,13 @@ const H = `h${level}` as const;
           <li class="rounded-full border border-line px-2 font-mono text-[11.5px] text-ink2">{s}</li>
         ))}
       </ul>
+    )
+  }
+  {
+    project && (
+      <a href={project.href} class="mt-2.5 inline-flex items-center gap-1.5 font-mono text-[12.5px] text-acc no-underline hover:underline">
+        <span aria-hidden="true">→</span> {project.label}
+      </a>
     )
   }
 </article>

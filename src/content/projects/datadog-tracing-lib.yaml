@@ -8,4 +8,4 @@ color: "#b07219"
 repo: https://github.com/kaiqui/datadog-tracing-lib
 featured: true
 postKey: enriquecimento-de-spans-no-datadog
-order: 2
+order: 3

@@ -1,0 +1,23 @@
+# Projeto interno (Luizalabs) — sem repositório público; detalhes em um artigo.
+name: ASPM · orquestrador de AppSec
+description:
+  pt: >-
+    Ferramenta interna que orquestra SAST, SCA e secret detection na pipeline de
+    segurança, com execução síncrona e assíncrona via API, e um ASPM que centraliza
+    os achados, prioriza por risco e corrige automaticamente parte das vulnerabilidades.
+    Impacto (preencher com números reais): tempo de correção de ‹X› para ‹Y› e
+    cobertura de scan de ‹X%› para ‹Y%›.
+  en: >-
+    Internal tool that orchestrates SAST, SCA and secret detection in the security
+    pipeline, with sync and async execution via an API, plus an ASPM that centralizes
+    findings, prioritizes them by risk and auto-remediates part of the vulnerabilities.
+    Impact (fill in real numbers): remediation time from ‹X› to ‹Y› and scan
+    coverage from ‹X%› to ‹Y%›.
+language: Python
+color: "#3572A5"
+branch: privado
+# Sem repo público (projeto interno). Quando o artigo existir, use o mesmo
+# translationKey aqui para o card ligar ao post automaticamente.
+postKey: aspm-orquestrador-de-appsec
+featured: true
+order: 1

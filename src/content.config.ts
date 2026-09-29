@@ -75,6 +75,8 @@ const career = defineCollection({
         location: z.string().optional(),
         bullets: z.array(z.string()),
         stack: z.array(z.string()).default([]),
+        /** Links to a project card (by its collection id) instead of describing it in full. */
+        project: z.object({ id: z.string(), label: z.string() }).optional(),
       }),
     ),
     education: z.array(

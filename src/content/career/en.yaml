@@ -47,6 +47,7 @@ jobs:
       - Implements RAG for semantic search over runbooks, postmortems, technical docs and SLO definitions, with source access control, context management, structured outputs and traceable answers.
       - Builds an internal Reliability Posture Management platform with a Kubernetes operator in Python/Kopf, CRDs, resilience, security, performance and cost scoring, and remediation automation through GitHub.
       - Defines SLOs and SLIs and automates Datadog monitors with Terraform for critical services on GKE, supporting investigations, postmortems and continuous improvement.
+      - Led the observability migration from New Relic to Datadog, unifying metrics, logs and traces and cutting cost and tool fragmentation.
       - Helps define architecture, stack and technical standards for internal AI and platform initiatives alongside engineering, security, architecture, product and operations.
     stack: [Python, FastAPI, Go, Vertex AI, Gemini, MCP, RAG, GKE, Kopf, Terraform, Datadog, GitHub Actions]
 
@@ -64,25 +65,29 @@ jobs:
 
   - id: luizalabs
     org: { id: luizalabs, name: Luizalabs }
-    role: AppSec, DevSecOps and Red Team Engineer
+    role: Application Security Engineer
     start: "2024-02"
     end: "2024-07"
     bullets:
-      - Ran threat modeling, secure code review and security testing on web and mobile apps, APIs and e-commerce business flows.
-      - Integrated SAST, DAST, IAST and RASP into the development lifecycle, working on cloud security for AWS, incident response and vulnerability prioritization.
-      - Built internal CLIs, SDKs and automation to improve developer experience and increase adoption of security controls.
-    stack: [SAST, DAST, IAST, RASP, AWS]
+      - "AppSec: threat modeling, secure code review and pentesting on web and mobile apps, APIs and e-commerce business flows, with risk-based vulnerability prioritization."
+      - "DevSecOps: integrated SAST, SCA, secret detection, DAST and IAST/RASP into the CI/CD pipeline, with security gates and remediation before deploy."
+      - "Red Team: offensive testing on applications and integrations, assessing real exploitation of vulnerabilities and chained abuse paths."
+      - Led the code-analysis tooling migration from Fortify to Snyk, cutting false positives and improving adoption by the development teams.
+      - Built internal CLIs, SDKs and automation to increase adoption of security controls and improve developer experience.
+    stack: [SAST, SCA, secret detection, DAST, IAST, RASP, Snyk, threat modeling, AWS]
+    project: { id: aspm-appsec, label: "ASPM · AppSec orchestrator" }
 
   - id: pagbank
     org: { id: pagbank, name: PagBank PagSeguro }
-    role: AppSec, DevSecOps and Red Team Engineer
+    role: Application Security Engineer
     start: "2022-05"
     end: "2023-07"
     bullets:
-      - Implemented secure SDLC practices for APIs and web and mobile apps in a financial environment, including code review, SAST, DAST, pentesting and vulnerability management.
-      - Ran threat modeling and security testing on transactional flows, supporting PCI DSS, LGPD and ISO 27001 requirements.
-      - Automated controls in Jenkins pipelines and infrastructure with Terraform and CloudFormation.
-    stack: [Jenkins, Terraform, CloudFormation, PCI DSS, pentest]
+      - "AppSec: secure SDLC for APIs, web and mobile in a financial environment, with code review, vulnerability analysis and remediation guidance."
+      - "DevSecOps: automated controls in Jenkins pipelines and IaC (Terraform, CloudFormation), with SAST, DAST and SCA, and a WAF on CloudFront."
+      - "Red Team: threat modeling and security testing on transactional flows, plus security incident management and response."
+      - Applied security frameworks (OWASP Top 10/SAMM, NIST SSDF, CIS Controls and MITRE ATT&CK) and supported PCI DSS, LGPD, ISO 27001 and SOX compliance.
+    stack: [SAST, DAST, SCA, Jenkins, Terraform, CloudFormation, WAF, PCI DSS]
 
   - id: tim
     org: { id: tim, name: TIM Brasil · via Engineering Brasil }

@@ -1,5 +1,7 @@
 ---
 interface Props {
+  /** Anchor id, so a career job link can deep-link to this card. */
+  id?: string;
   name: string;
   description: string;
   language: string;
@@ -11,10 +13,10 @@ interface Props {
   post?: { href: string; label: string };
   codeLabel?: string;
 }
-const { name, description, language, color, branch = "main", hash, updated, repo, post, codeLabel = "código" } = Astro.props;
+const { id, name, description, language, color, branch = "main", hash, updated, repo, post, codeLabel = "código" } = Astro.props;
 ---
 
-<article class="grid min-w-0 gap-1.5 rounded-lg border border-line bg-surf px-3.5 py-3">
+<article id={id} class="grid min-w-0 scroll-mt-4 gap-1.5 rounded-lg border border-line bg-surf px-3.5 py-3 target:border-acc">
   <div class="flex flex-wrap gap-x-2 font-mono text-[11.5px] text-mu">
     <span class="text-git-branch">⎇ {branch}</span>
     {hash && <span class="text-git-hash">{hash}</span>}

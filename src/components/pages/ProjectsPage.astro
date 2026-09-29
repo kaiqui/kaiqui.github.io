@@ -24,6 +24,7 @@ const posts = await getPosts(lang);
         const post = posts.find((x) => x.key === p.postKey);
         return (
           <RepoCard
+            id={p.id}
             name={p.name}
             description={p.description[lang]}
             language={p.language}

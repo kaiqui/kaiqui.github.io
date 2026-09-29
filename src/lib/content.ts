@@ -95,7 +95,9 @@ export async function getAbout(lang: Lang) {
 }
 
 export async function getProjects() {
-  return (await getCollection("projects")).map((p) => p.data).sort((a, b) => a.order - b.order);
+  return (await getCollection("projects"))
+    .map((p) => ({ id: p.id, ...p.data }))
+    .sort((a, b) => a.order - b.order);
 }
 
 export function allTags(posts: PostView[]): [string, number][] {
