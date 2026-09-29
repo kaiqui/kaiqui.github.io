@@ -1,7 +1,7 @@
 ---
 title: "Um ASPM para reger a orquestra: como domamos o AppSec de um grupo inteiro"
 description: "Doze empresas, centenas de repositórios e três scanners de segurança que ninguém olhava. A história de como construímos, na Luizalabs, um orquestrador de AppSec e um ASPM que tirou o scan do caminho crítico e a segurança da planilha."
-pubDate: 2026-09-29
+pubDate: 2024-06-20
 tags: ["appsec", "devsecops", "aspm", "security"]
 lang: pt
 translationKey: aspm-orquestrador-de-appsec

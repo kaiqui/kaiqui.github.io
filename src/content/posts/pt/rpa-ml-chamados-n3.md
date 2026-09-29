@@ -1,7 +1,7 @@
 ---
 title: "Fechando chamados N3 sozinho: um RPA com um motor de ML antes da era dos LLMs"
 description: "Muito antes de 'agente de IA' virar palavra da moda, montei na TIM Brasil um RPA de suporte N3 com um cérebro de regressão logística. Ele executava a tratativa, decidia se dava pra fechar e resolvia a maioria dos chamados sozinho. A história — e por que um modelo simples num arquivo resolveu."
-pubDate: 2026-09-29
+pubDate: 2022-03-20
 tags: ["machine-learning", "automation", "python", "sre"]
 lang: pt
 translationKey: rpa-ml-chamados-n3
