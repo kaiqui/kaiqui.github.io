@@ -20,21 +20,7 @@ const career = await getCareer(lang);
   <p class="max-w-[64ch] text-[17px] leading-relaxed text-ink2">{career.summary}</p>
 
   <div class="flex flex-wrap gap-2">
-    {
-      career.cv.map((cv, i) => (
-        <a
-          href={cv.file}
-          download
-          class:list={[
-            "inline-flex items-center gap-2 rounded-md border px-3 py-1.5 font-mono text-[13px] no-underline",
-            i === 0 ? "border-acc bg-acc text-on-acc hover:opacity-90" : "border-line bg-surf text-ink hover:border-acc",
-          ]}
-        >
-          ↓ {cv.label}
-        </a>
-      ))
-    }
-    <a href={`https://${career.contacts.linkedin}`} rel="noopener" class="inline-flex items-center gap-2 rounded-md border border-line bg-surf px-3 py-1.5 font-mono text-[13px] text-ink no-underline hover:border-acc">
+    <a href={`https://${career.contacts.linkedin}`} rel="noopener" class="inline-flex items-center gap-2 rounded-md border border-acc bg-acc px-3 py-1.5 font-mono text-[13px] text-on-acc no-underline hover:opacity-90">
       linkedin ↗
     </a>
   </div>
