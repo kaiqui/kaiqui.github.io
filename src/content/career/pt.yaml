@@ -52,7 +52,7 @@ jobs:
 
   - id: itau
     org: { id: itau, name: Itaú Unibanco }
-    role: Engenheiro SRE e Software Engineer
+    role: Engenheiro de Software · Java/Kotlin
     start: "2024-07"
     end: "2025-11"
     bullets:
@@ -69,9 +69,9 @@ jobs:
     end: "2024-07"
     bullets:
       - Executou threat modeling, revisão de código seguro e testes de segurança em aplicações web, mobile, APIs e fluxos de negócio de e-commerce.
-      - Integrou SAST, DAST, IAST e RASP ao ciclo de desenvolvimento, com atuação em cloud security para GCP e AWS, resposta a incidentes e priorização de vulnerabilidades.
+      - Integrou SAST, DAST, IAST e RASP ao ciclo de desenvolvimento, com atuação em cloud security na AWS, resposta a incidentes e priorização de vulnerabilidades.
       - Desenvolveu CLIs, SDKs e automações internas para melhorar a developer experience e ampliar a adoção de controles de segurança.
-    stack: [SAST, DAST, IAST, RASP, GCP, AWS]
+    stack: [SAST, DAST, IAST, RASP, AWS]
 
   - id: pagbank
     org: { id: pagbank, name: PagBank PagSeguro }
@@ -83,6 +83,18 @@ jobs:
       - Realizou threat modeling e testes de segurança em fluxos transacionais, apoiando requisitos de PCI DSS, LGPD e ISO 27001.
       - Automatizou controles em pipelines Jenkins e infraestrutura com Terraform e CloudFormation.
     stack: [Jenkins, Terraform, CloudFormation, PCI DSS, pentest]
+
+  - id: tim
+    org: { id: tim, name: TIM Brasil · via Engineering Brasil }
+    role: Site Reliability Engineer e Software Engineer
+    start: "2020-12"
+    end: "2022-05"
+    bullets:
+      - Atuou como SRE e DevOps em sistemas críticos de telecom, com gestão de incidentes, análise de causa raiz e melhoria contínua, em ambientes on-premise (Unix/Windows) e AWS.
+      - Desenvolveu backend em Java e Python (microsserviços, WebLogic, APIs REST e SOAP) em sistemas como CRM Siebel, tarifação e faturamento.
+      - Automatizou operações com Shell Script e PL/SQL, RPA para fechamento de tickets e modelos de machine learning para previsão de SLA.
+      - Observabilidade com Grafana, Prometheus e ELK, monitorando infraestrutura, filas RabbitMQ e banco Oracle; pipelines CI/CD com Jenkins.
+    stack: [Java, Python, AWS, Kubernetes, Jenkins, Grafana, Prometheus, ELK, Oracle]
 
 education:
   - id: puc-rio
