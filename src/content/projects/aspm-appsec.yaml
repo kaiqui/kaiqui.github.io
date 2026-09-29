@@ -1,23 +1,25 @@
-# Projeto interno (Luizalabs) — sem repositório público; detalhes em um artigo.
+# Projeto interno na Luizalabs (grupo Magazine Luiza) — sem repositório
+# público; a história está no post ligado por postKey.
 name: ASPM · orquestrador de AppSec
 description:
   pt: >-
-    Ferramenta interna que orquestra SAST, SCA e secret detection na pipeline de
-    segurança, com execução síncrona e assíncrona via API, e um ASPM que centraliza
-    os achados, prioriza por risco e corrige automaticamente parte das vulnerabilidades.
-    Impacto (preencher com números reais): tempo de correção de ‹X› para ‹Y› e
-    cobertura de scan de ‹X%› para ‹Y%›.
+    Na Luizalabs, para as empresas do grupo Magazine Luiza: uma plataforma que
+    orquestra SAST, SCA e secret detection na pipeline de segurança (execução
+    síncrona e assíncrona via API) e um ASPM que centraliza os achados, prioriza
+    por risco e corrige parte das vulnerabilidades automaticamente. Cobertura de
+    scan de 45% para 98% dos repositórios, MTTR de 41 para 9 dias e 34% das
+    vulnerabilidades de dependência resolvidas sem intervenção humana.
   en: >-
-    Internal tool that orchestrates SAST, SCA and secret detection in the security
-    pipeline, with sync and async execution via an API, plus an ASPM that centralizes
-    findings, prioritizes them by risk and auto-remediates part of the vulnerabilities.
-    Impact (fill in real numbers): remediation time from ‹X› to ‹Y› and scan
-    coverage from ‹X%› to ‹Y%›.
-language: Python
-color: "#3572A5"
+    At Luizalabs, for the Magazine Luiza group companies: a platform that
+    orchestrates SAST, SCA and secret detection in the security pipeline (sync and
+    async execution via an API) and an ASPM that centralizes findings, prioritizes
+    them by risk and auto-remediates part of the vulnerabilities. Scan coverage
+    from 45% to 98% of repositories, MTTR from 41 to 9 days and 34% of dependency
+    vulnerabilities fixed with no human intervention.
+language: Node.js · React
+color: "#f1e05e"
 branch: privado
-# Sem repo público (projeto interno). Quando o artigo existir, use o mesmo
-# translationKey aqui para o card ligar ao post automaticamente.
+# Sem repo público (projeto interno). O card liga a este post pelo translationKey.
 postKey: aspm-orquestrador-de-appsec
 featured: true
 order: 1
