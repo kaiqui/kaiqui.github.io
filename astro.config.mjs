@@ -7,6 +7,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { transformerNotationDiff, transformerNotationHighlight } from "@shikijs/transformers";
 import { tokyoNightDay } from "./src/lib/shiki-tokyo-day.ts";
+import { tokyoNight } from "./src/lib/shiki-tokyo-night.ts";
 
 // https://astro.build/config
 export default defineConfig({
@@ -28,7 +29,7 @@ export default defineConfig({
   ],
   markdown: {
     shikiConfig: {
-      themes: { light: tokyoNightDay, dark: "tokyo-night" },
+      themes: { light: tokyoNightDay, dark: tokyoNight },
       defaultColor: false,
       wrap: false,
       transformers: [transformerNotationDiff(), transformerNotationHighlight()],

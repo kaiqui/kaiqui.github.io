@@ -64,7 +64,7 @@ const isHead = !newer;
   <div class="mx-auto grid max-w-[1060px] gap-11 px-4 pt-8 pb-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_220px]">
     <article class="min-w-0">
       <p class="font-mono text-[12.5px] text-mu">
-        <a href={path(lang, "blog")} class="text-acc no-underline hover:underline">blog</a> / <span class="break-all">{post.slug}</span>
+        <a href={path(lang, "blog")} class="text-acc underline underline-offset-2 hover:no-underline">blog</a> / <span class="break-all">{post.slug}</span>
       </p>
       <GitShow
         hash={longHash(post.key, post.date.toISOString())}

@@ -18,19 +18,20 @@
   --bg: #e1e2e7;
   --surf: #eaebf0;
   --sunk: #d5d6dd;
+  --code-bg: #f2f3f7;
   --ink: #343b58;
   --ink2: #4c5378;
-  --mu: #5b6390;
+  --mu: #515879;
   --line: #c4c8da;
-  --acc: #2e62c9;
-  --acc2: #8043d6;
+  --acc: #26539f;
+  --acc2: #7538c4;
   --on-acc: #ffffff;
   /* git's default color roles */
-  --git-hash: #80612f;
-  --git-head: #006a8e;
+  --git-hash: #6f5320;
+  --git-head: #005f7e;
   --git-branch: #46652a;
-  --git-remote: #b4304a;
-  --git-tag: #80612f;
+  --git-remote: #9e2a41;
+  --git-tag: #6f5320;
   --lane-0: var(--acc);
   --lane-1: var(--acc2);
   --lane-2: #46652a;
@@ -61,9 +62,10 @@
   --bg: #1a1b26;
   --surf: #1f2335;
   --sunk: #16161e;
+  --code-bg: #16161e;
   --ink: #c0caf5;
   --ink2: #a9b1d6;
-  --mu: #7a82ae;
+  --mu: #8b93c0;
   --line: #292e42;
   --acc: #7aa2f7;
   --acc2: #bb9af7;
@@ -291,7 +293,7 @@
   border-radius: 8px;
   padding: 14px 0;
   overflow-x: auto;
-  background: var(--sunk) !important;
+  background: var(--code-bg) !important;
 }
 .prose pre code {
   display: grid;
