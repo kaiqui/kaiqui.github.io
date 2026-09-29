@@ -14,7 +14,7 @@ const tr = t(lang);
 const career = await getCareer(lang);
 ---
 
-<div class="mx-auto grid max-w-[820px] gap-5 px-4 py-10 sm:px-8">
+<div class="mx-auto grid max-w-[1120px] gap-5 px-4 py-10 sm:px-8">
   <SectionHead as="h1" cmd="git log --graph carreira" title={tr("career.title")} />
   <p class="font-mono text-sm font-bold text-acc">{career.headline}</p>
   <p class="max-w-[64ch] text-[17px] leading-relaxed text-ink2">{career.summary}</p>

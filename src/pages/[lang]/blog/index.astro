@@ -20,7 +20,7 @@ const since = oldest ? formatYearMonth(oldest.toISOString().slice(0, 7), lang) :
 ---
 
 <Base lang={lang} title={tr("blog.title")} description={tr("blog.lede", { n: posts.length, since })}>
-  <div class="mx-auto grid max-w-[820px] gap-5 px-4 py-10 sm:px-8">
+  <div class="mx-auto grid max-w-[1120px] gap-5 px-4 py-10 sm:px-8">
     <SectionHead as="h1" cmd="git log --graph --all" title={tr("blog.title")} />
     <p class="max-w-[62ch] text-[17px] text-ink2">{tr("blog.lede", { n: posts.length, since })}</p>
     <TagFilter lang={lang} tags={allTags(posts).filter(([, n]) => n > 1)} />

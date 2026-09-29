@@ -17,7 +17,7 @@ const career = await getCareer(lang);
 const careerLink = `<a href="${path(lang, "career")}" class="text-acc underline underline-offset-3">${tr("nav.career")}</a>`;
 ---
 
-<div class="mx-auto grid max-w-[820px] gap-5 px-4 py-10 sm:px-8">
+<div class="mx-auto grid max-w-[1120px] gap-5 px-4 py-10 sm:px-8">
   <SectionHead as="h1" cmd="cat sobre.md" title={tr("about.title")} />
   <div class="grid gap-4">
     {about.bio.map((p) => <p class="max-w-[62ch] text-[17px] leading-relaxed text-ink2">{p}</p>)}

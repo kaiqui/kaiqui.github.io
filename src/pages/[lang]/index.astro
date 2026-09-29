@@ -3,7 +3,6 @@ import Base from "@/layouts/Base.astro";
 import BlogGraph from "@/components/BlogGraph.astro";
 import SectionHead from "@/components/git/SectionHead.astro";
 import RepoCard from "@/components/git/RepoCard.astro";
-import OrgLogo from "@/components/git/OrgLogo.astro";
 import { langs, type Lang } from "@/i18n/ui";
 import { path, t } from "@/i18n/utils";
 import { getCareer, getPosts, getProjects } from "@/lib/content";
@@ -19,7 +18,6 @@ const posts = (await getPosts(lang)).slice(0, 4);
 const career = await getCareer(lang);
 const projects = (await getProjects()).filter((p) => p.featured).slice(0, 2);
 const allPosts = await getPosts(lang);
-const orgs = career.jobs.map((j) => j.org);
 ---
 
 <Base
@@ -36,11 +34,10 @@ const orgs = career.jobs.map((j) => j.org);
     }),
   ]}
 >
-  <div class="mx-auto max-w-[820px] px-4 sm:px-8">
+  <div class="mx-auto max-w-[1120px] px-4 sm:px-8">
     <section class="grid gap-3 pt-[clamp(36px,7vw,64px)] pb-6">
       <p class="cmd">git config user.name</p>
-      <h1 class="font-mono text-[clamp(30px,5vw,44px)] leading-tight font-extrabold tracking-tight">Kaique Lima</h1>
-      <p class="max-w-[62ch] text-[17.5px] leading-relaxed text-ink2">{tr("home.lede")}</p>
+      <h1 class="font-mono text-[clamp(30px,5vw,44px)] leading-tight font-extrabold tracking-tight">Kaique</h1>
       <ul class="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[13px]">
         <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href={`https://${career.contacts.github}`} rel="me noopener">github</a></li>
         <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href={`https://${career.contacts.linkedin}`} rel="me noopener">linkedin</a></li>
@@ -57,11 +54,6 @@ const orgs = career.jobs.map((j) => j.org);
       <span><span class="text-mu">$ </span><span class="font-bold text-acc group-hover:underline">git checkout carreira</span></span>
       <span class="text-xs text-mu">Switched to branch 'carreira' · {tr("home.pointer")} ({tr("home.pointerHint")})</span>
     </a>
-
-    <div class="mt-4 flex flex-wrap items-center gap-2" aria-label={tr("home.orgs")}>
-      <span class="mr-1 font-mono text-xs text-mu">{tr("home.orgs")}</span>
-      {orgs.map((o) => <OrgLogo id={o.id} name={o.name} size={26} />)}
-    </div>
 
     <section class="grid gap-3 pt-10">
       <SectionHead cmd="git log -4 --graph" title={tr("home.latest")} href={path(lang, "blog")} linkLabel={tr("all")} />
