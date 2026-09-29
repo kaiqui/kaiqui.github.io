@@ -1,0 +1,23 @@
+# Projeto interno na TIM Brasil (via Engineering Brasil), no suporte N3.
+# Sem repositório público; a história está no post ligado por postKey.
+name: RPA de chamados N3 · motor de ML
+description:
+  pt: >-
+    Na TIM Brasil (via Engineering Brasil), no suporte N3: um RPA que executava as
+    ações de tratativa e fechava chamados automaticamente, guiado por um motor de
+    machine learning (regressão logística) que decidia a ação e se o chamado podia
+    ser encerrado. Fechava ~78% dos chamados N3 sem intervenção humana, com
+    precisão de 93% e tempo médio de tratativa de ~38 min para menos de 1 min.
+  en: >-
+    At TIM Brasil (via Engineering Brasil), in N3 support: an RPA that ran the
+    remediation actions and closed tickets automatically, driven by a machine
+    learning engine (logistic regression) that decided the action and whether the
+    ticket could be closed. It closed ~78% of N3 tickets with no human intervention,
+    with 93% precision and average handling time down from ~38 min to under 1 min.
+language: Python
+color: "#3572A5"
+branch: privado
+# Sem repo público (projeto interno). O card liga a este post pelo translationKey.
+postKey: rpa-ml-chamados-n3
+featured: true
+order: 2

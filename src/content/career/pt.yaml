@@ -97,9 +97,11 @@ jobs:
     bullets:
       - Atuou como SRE e DevOps em sistemas críticos de telecom, com gestão de incidentes, análise de causa raiz e melhoria contínua, em ambientes on-premise (Unix/Windows) e AWS.
       - Desenvolveu backend em Java e Python (microsserviços, WebLogic, APIs REST e SOAP) em sistemas como CRM Siebel, tarifação e faturamento.
-      - Automatizou operações com Shell Script e PL/SQL, RPA para fechamento de tickets e modelos de machine learning para previsão de SLA.
+      - Construiu um RPA de suporte N3 com motor de machine learning (regressão logística) que decidia ações e fechava a maioria dos chamados automaticamente.
+      - Automatizou operações com Shell Script e PL/SQL e modelos de machine learning para previsão de SLA.
       - Observabilidade com Grafana, Prometheus e ELK, monitorando infraestrutura, filas RabbitMQ e banco Oracle; pipelines CI/CD com Jenkins.
-    stack: [Java, Python, AWS, Kubernetes, Jenkins, Grafana, Prometheus, ELK, Oracle]
+    stack: [Java, Python, scikit-learn, AWS, Jenkins, Grafana, Prometheus, ELK, Oracle]
+    project: { id: rpa-n3, label: "RPA de chamados N3 · motor de ML" }
 
 education:
   - id: puc-rio
