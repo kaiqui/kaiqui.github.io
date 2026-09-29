@@ -80,3 +80,7 @@ Mas o número de que mais me orgulho não está nessa lista: **os times voltaram
 ## O recado
 
 Quando a segurança escala para muitas empresas, o gargalo raramente é a ferramenta. É a **falta de um lugar único** onde os dados fazem sentido e onde a correção começa. Um bom ASPM não é mais um scanner: é o maestro que faz os que você já tem tocarem juntos — e, de vez em quando, rege a correção também.
+
+---
+
+*Relato pessoal, em alto nível, da abordagem. Números ilustrativos; não reproduz código-fonte, dados ou detalhes internos de nenhum empregador.*

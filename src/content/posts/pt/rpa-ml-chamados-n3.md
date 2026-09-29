@@ -79,3 +79,7 @@ E, como sempre, o número que não aparece no slide: os analistas de N3 pararam 
 É fácil olhar para trás e achar que "antes do LLM" era a idade da pedra. Não era. A engenharia de decisão automática já estava toda lá: **features boas, um modelo simples, um limiar honesto e um sistema preparado para agir sobre a saída.** O LLM mudou a interface e a flexibilidade — mas a disciplina de decidir com confiança calibrada, escalar o que não se sabe e medir o resultado continua exatamente a mesma.
 
 Um modelo de regressão logística num arquivo `.pkl` fechou a maioria dos chamados mais difíceis de uma operadora. Às vezes o cérebro certo é o mais simples que resolve o problema.
+
+---
+
+*Relato pessoal, em alto nível, da abordagem. Números ilustrativos; não reproduz código-fonte, dados ou detalhes internos de nenhum empregador.*

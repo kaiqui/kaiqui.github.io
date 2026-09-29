@@ -87,3 +87,7 @@ public class OrderService {
 Enriquecer spans no Datadog com a biblioteca [kaiqui/datadog-tracing-lib](https://github.com/kaiqui/datadog-tracing-lib) é um passo decisivo rumo à **observabilidade de nível avançado**. Ao prover contexto de negócio e técnico diretamente no trace distribuído, sua equipe ganha velocidade para encontrar bugs, resolver incidentes e orientar decisões de produto em tempo real. Lembre-se sempre de respeitar a privacidade dos usuários, filtrando dados sensíveis e adotando boas práticas de compliance.
 
 > *Pronto para dar o próximo passo na sua jornada de SRE? Comece hoje mesmo clonando o repositório e instrumentando seus serviços!*
+
+---
+
+*A biblioteca aqui é uma implementação de referência, minha e pública, que ilustra a abordagem — não é o código interno de nenhum empregador. Números ilustrativos.*
