@@ -16,9 +16,11 @@ interface Props {
   compact?: boolean;
   /** Show the closing "init" commit. */
   init?: boolean;
+  /** Heading level for post titles (2 under a page h1, 3 under an h2 section). */
+  level?: 2 | 3;
   label?: string;
 }
-const { lang, posts, withSeries = true, compact = false, init = true, label } = Astro.props;
+const { lang, posts, withSeries = true, compact = false, init = true, level = 3, label } = Astro.props;
 const tr = t(lang);
 const series = await getSeriesMap();
 const graph = blogGraph(posts, series, { withSeries });
@@ -41,6 +43,7 @@ const edges = init ? graph.edges : graph.edges.filter((e) => e.to < rows.length)
           minutes={row.post.minutes}
           tags={row.post.tags}
           badge={row.post.fallback ? tr("blog.onlyIn") : undefined}
+          level={level}
         />
       ) : row.kind === "merge" ? (
         <SmallCommit hash={row.hash}>

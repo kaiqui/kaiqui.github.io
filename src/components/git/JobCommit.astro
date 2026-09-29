@@ -12,8 +12,11 @@ interface Props {
   location?: string;
   bullets?: string[];
   stack?: string[];
+  /** Heading level: 2 under a page h1, 3 under an h2 section. */
+  level?: 2 | 3;
 }
-const { hash, refs, org, role, period, location, bullets = [], stack = [] } = Astro.props;
+const { hash, refs, org, role, period, location, bullets = [], stack = [], level = 2 } = Astro.props;
+const H = `h${level}` as const;
 ---
 
 <article>
@@ -21,7 +24,7 @@ const { hash, refs, org, role, period, location, bullets = [], stack = [] } = As
   <div class="mt-1.5 flex items-start gap-3">
     <OrgLogo id={org.id} name={org.name} size={32} />
     <div class="min-w-0">
-      <h3 class="text-[18px] leading-snug font-semibold tracking-tight">{role}</h3>
+      <H class="text-[18px] leading-snug font-semibold tracking-tight">{role}</H>
       <p class="font-mono text-[12.5px] text-mu">
         {org.name} · {period}{location && ` · ${location}`}
       </p>

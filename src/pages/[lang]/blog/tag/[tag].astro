@@ -26,6 +26,6 @@ const posts = all.filter((p) => p.tags.includes(tag));
   <div class="mx-auto grid max-w-[820px] gap-5 px-4 py-10 sm:px-8">
     <SectionHead as="h1" cmd={`git log --grep="#${tag}"`} title={tr("blog.tagTitle", { tag })} />
     <TagFilter lang={lang} tags={allTags(all).filter(([t, n]) => n > 1 || t === tag)} active={tag} />
-    <BlogGraph lang={lang} posts={posts} withSeries={false} init={false} />
+    <BlogGraph lang={lang} posts={posts} withSeries={false} init={false} level={2} />
   </div>
 </Base>

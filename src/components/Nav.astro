@@ -54,7 +54,8 @@ const links: Section[] = ["blog", "career", "projects", "about"];
         href={alternatePath(Astro.url, other, translations)}
         hreflang={other}
         data-lang-switch
-        aria-label={tr("lang.switch")}
+        aria-label={`${tr("lang.switch")}: PT/EN`}
+        title={tr("lang.switch")}
         class="px-1 no-underline hover:text-ink"
       >
         <span class:list={[lang === "pt" && "text-ink"]}>PT</span>/<span class:list={[lang === "en" && "text-ink"]}>EN</span>
