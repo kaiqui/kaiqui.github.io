@@ -90,4 +90,4 @@ Enriquecer spans no Datadog com a biblioteca [kaiqui/datadog-tracing-lib](https:
 
 ---
 
-*A biblioteca aqui é uma implementação de referência, minha e pública, que ilustra a abordagem — não é o código interno de nenhum empregador. Números ilustrativos.*
+*A biblioteca aqui é uma implementação de referência, minha e pública, que ilustra a abordagem — não é o código interno de nenhum empregador. Números aproximados.*

@@ -9,7 +9,7 @@ description:
     (a camada de segurança do app), onde participei da adoção do Datadog testando a
     ferramenta na migração do AppDynamics — não reproduz o código interno do banco.
     A ideia: abstrair a instrumentação e padronizar boas práticas. Números
-    ilustrativos: ~70% menos boilerplate de tracing e diagnóstico mais rápido ao
+    aproximados: ~70% menos boilerplate de tracing e diagnóstico mais rápido ao
     trazer tags de negócio para dentro do trace.
   en: >-
     A public Java library of my own, with the @DataDogTraceable annotation, that
@@ -18,7 +18,7 @@ description:
     (the app's security layer), where I took part in the Datadog rollout by testing
     the tool during the migration from AppDynamics — it does not reproduce the bank's
     internal code. The idea: abstract instrumentation and standardize best practices.
-    Illustrative figures: ~70% less tracing boilerplate and faster diagnosis by
+    Approximate figures: ~70% less tracing boilerplate and faster diagnosis by
     bringing business tags into the trace.
 language: Java
 color: "#b07219"

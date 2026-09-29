@@ -83,4 +83,4 @@ Quando a segurança escala para muitas empresas, o gargalo raramente é a ferram
 
 ---
 
-*Relato pessoal, em alto nível, da abordagem. Números ilustrativos; não reproduz código-fonte, dados ou detalhes internos de nenhum empregador.*
+*Relato pessoal, em alto nível, da abordagem. Números aproximados; não reproduz código-fonte, dados ou detalhes internos de nenhum empregador.*

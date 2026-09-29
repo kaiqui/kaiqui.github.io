@@ -82,4 +82,4 @@ Um modelo de regressão logística num arquivo `.pkl` fechou a maioria dos chama
 
 ---
 
-*Relato pessoal, em alto nível, da abordagem. Números ilustrativos; não reproduz código-fonte, dados ou detalhes internos de nenhum empregador.*
+*Relato pessoal, em alto nível, da abordagem. Números aproximados; não reproduz código-fonte, dados ou detalhes internos de nenhum empregador.*
