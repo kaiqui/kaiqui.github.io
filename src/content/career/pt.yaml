@@ -57,11 +57,12 @@ jobs:
     start: "2024-07"
     end: "2025-11"
     bullets:
-      - Desenvolveu e sustentou microsserviços backend com Java, Kotlin e Spring Boot em ambiente bancário de alta criticidade, revisando arquiteturas com foco em resiliência, segurança e observabilidade.
+      - Desenvolveu e sustentou microsserviços backend com Java, Kotlin e Spring Boot no time do Modo Protegido — a camada de segurança do app do Itaú — em ambiente bancário de alta criticidade.
       - Atuou com AWS (ECS, EKS, EC2, Lambda, SQS, SNS e DynamoDB), considerando disponibilidade, escalabilidade, segurança e eficiência operacional.
-      - Implementou observabilidade com Datadog e Splunk, SLOs e SLIs, e participou de investigações de incidentes, análises de causa raiz e planos de prevenção de recorrência.
+      - Participou da adoção do Datadog no time, testando e validando a ferramenta na migração a partir do AppDynamics; trabalhou com Splunk, SLOs e SLIs em investigações e análises de causa raiz.
       - Construiu pipelines CI/CD com GitHub Actions e provisionamento de infraestrutura com Terraform, apoiando desenhos técnicos e revisões de arquitetura.
     stack: [Java, Kotlin, Spring Boot, AWS, EKS, Datadog, Splunk, Terraform, GitHub Actions]
+    project: { id: datadog-tracing-lib, label: "kaiqui/datadog-tracing-lib" }
 
   - id: luizalabs
     org: { id: luizalabs, name: Luizalabs }

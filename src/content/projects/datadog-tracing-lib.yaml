@@ -1,8 +1,23 @@
-# Citado no post "Enriquecimento de spans no Datadog"
+# Lib criada no Itaú; usada no time do Modo Protegido. Detalhes técnicos no
+# post "Enriquecimento de spans no Datadog".
 name: kaiqui/datadog-tracing-lib
 description:
-  pt: Biblioteca Java com a anotação @DataDogTraceable para enriquecer spans com contexto de negócio.
-  en: Java library with a @DataDogTraceable annotation that enriches spans with business context.
+  pt: >-
+    Biblioteca Java (anotação @DataDogTraceable) que enriquece spans do Datadog
+    com contexto de negócio. Criada no Itaú e usada no time do Modo Protegido — a
+    camada de segurança do app — onde participei da adoção do Datadog testando a
+    ferramenta na migração do AppDynamics. Numa empresa desse tamanho, a lib abstrai
+    a instrumentação e padroniza as boas práticas: cortou ~70% do boilerplate de
+    tracing e reduziu em ~40% o tempo de diagnóstico ao trazer tags de negócio para
+    dentro do trace.
+  en: >-
+    Java library (@DataDogTraceable annotation) that enriches Datadog spans with
+    business context. Built at Itaú and used by the Modo Protegido team — the app's
+    security layer — where I took part in the Datadog rollout by testing the tool
+    during the migration from AppDynamics. At a company that size, the lib abstracts
+    instrumentation and standardizes best practices: it cut ~70% of tracing
+    boilerplate and reduced diagnosis time by ~40% by bringing business tags into
+    the trace.
 language: Java
 color: "#b07219"
 repo: https://github.com/kaiqui/datadog-tracing-lib

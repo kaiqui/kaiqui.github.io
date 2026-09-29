@@ -57,11 +57,12 @@ jobs:
     start: "2024-07"
     end: "2025-11"
     bullets:
-      - Built and maintained backend microservices in Java, Kotlin and Spring Boot in a high-criticality banking environment, reviewing architectures for resilience, security and observability.
+      - Built and maintained backend microservices in Java, Kotlin and Spring Boot on the Modo Protegido team — the Itaú app's security layer — in a high-criticality banking environment.
       - Worked with AWS (ECS, EKS, EC2, Lambda, SQS, SNS and DynamoDB) with availability, scalability, security and operational efficiency in mind.
-      - Implemented observability with Datadog and Splunk, SLOs and SLIs, and took part in incident investigations, root cause analyses and recurrence-prevention plans.
+      - Took part in the team's Datadog rollout, testing and validating the tool during the migration from AppDynamics; worked with Splunk, SLOs and SLIs in investigations and root cause analyses.
       - Built CI/CD pipelines with GitHub Actions and provisioned infrastructure with Terraform, supporting technical designs and architecture reviews.
     stack: [Java, Kotlin, Spring Boot, AWS, EKS, Datadog, Splunk, Terraform, GitHub Actions]
+    project: { id: datadog-tracing-lib, label: "kaiqui/datadog-tracing-lib" }
 
   - id: luizalabs
     org: { id: luizalabs, name: Luizalabs }
