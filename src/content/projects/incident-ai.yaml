@@ -1,0 +1,24 @@
+# Plataforma interna construída no Jeitto. Sem repositório público.
+name: Resposta a incidentes com IA multiagente
+description:
+  pt: >-
+    Plataforma de resposta a incidentes construída no Jeitto: um alerta entra
+    (Datadog, PagerDuty, Opsgenie ou uma menção no Slack) e um time multiagente
+    investiga com dados reais (Datadog, GitHub e Jira via MCP) num pipeline de
+    fases — triagem, investigação, auditoria e resolução — narrando tudo para um
+    humano no Slack, com aprovação explícita (HITL) para qualquer ação de escrita.
+    Tempo de triagem de ~30 min para ~3 min, hipótese inicial automática em poucos
+    minutos e MTTR reduzido em ~40%.
+  en: >-
+    An incident response platform built at Jeitto: an alert comes in (Datadog,
+    PagerDuty, Opsgenie or a Slack mention) and a multi-agent team investigates
+    with real data (Datadog, GitHub and Jira via MCP) through a phased pipeline —
+    triage, investigation, audit and resolution — narrating everything to a human
+    in Slack, with explicit approval (HITL) for any write action. Triage time from
+    ~30 min to ~3 min, an automatic first hypothesis within minutes and MTTR cut by
+    ~40%.
+language: Python · TypeScript
+color: "#3572A5"
+branch: privado
+featured: true
+order: 2

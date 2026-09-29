@@ -22,4 +22,4 @@ branch: privado
 # Sem repo público (projeto interno). O card liga a este post pelo translationKey.
 postKey: aspm-orquestrador-de-appsec
 featured: true
-order: 1
+order: 3

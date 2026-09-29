@@ -1,0 +1,25 @@
+# Plataforma interna construída no Jeitto. Sem repositório público.
+name: Governança de confiabilidade (RPM)
+description:
+  pt: >-
+    Plataforma de Reliability Posture Management para workloads Kubernetes,
+    construída no Jeitto: avalia os serviços contra 26+ regras em pilares de
+    resiliência, segurança, performance e custo, gera um scorecard e abre PRs
+    unitários de auto-remediação no GitHub com aprovação humana. Traz também um
+    assistente de IA conversacional que consulta GitHub e Datadog via MCP, com
+    aprovação humana por ação. Cobertura de conformidade de ~40% para ~90% em
+    centenas de workloads; a maioria dos desvios de baixo risco corrigida por PR
+    automático.
+  en: >-
+    A Reliability Posture Management platform for Kubernetes workloads, built at
+    Jeitto: it scores services against 26+ rules across resilience, security,
+    performance and cost pillars, produces a scorecard and opens unitary
+    auto-remediation PRs on GitHub with human approval. It also ships a
+    conversational AI assistant that queries GitHub and Datadog via MCP, with
+    per-action human approval. Compliance coverage from ~40% to ~90% across
+    hundreds of workloads; most low-risk drift fixed by automatic PRs.
+language: Go · TypeScript · Python
+color: "#00ADD8"
+branch: privado
+featured: true
+order: 1

@@ -50,6 +50,9 @@ jobs:
       - Led the observability migration from New Relic to Datadog, unifying metrics, logs and traces and cutting cost and tool fragmentation.
       - Helps define architecture, stack and technical standards for internal AI and platform initiatives alongside engineering, security, architecture, product and operations.
     stack: [Python, FastAPI, Go, Vertex AI, Gemini, MCP, RAG, GKE, Kopf, Terraform, Datadog, GitHub Actions]
+    projects:
+      - { id: rpm-kubernetes, label: "Reliability posture governance (RPM)" }
+      - { id: incident-ai, label: "Multi-agent AI incident response" }
 
   - id: itau
     org: { id: itau, name: Itaú Unibanco }
@@ -62,7 +65,7 @@ jobs:
       - Took part in the team's Datadog rollout, testing and validating the tool during the migration from AppDynamics; worked with Splunk, SLOs and SLIs in investigations and root cause analyses.
       - Built CI/CD pipelines with GitHub Actions and provisioned infrastructure with Terraform, supporting technical designs and architecture reviews.
     stack: [Java, Kotlin, Spring Boot, AWS, EKS, Datadog, Splunk, Terraform, GitHub Actions]
-    project: { id: datadog-tracing-lib, label: "kaiqui/datadog-tracing-lib" }
+    projects: [{ id: datadog-tracing-lib, label: "kaiqui/datadog-tracing-lib" }]
 
   - id: luizalabs
     org: { id: luizalabs, name: Luizalabs }
@@ -76,7 +79,7 @@ jobs:
       - Led the code-analysis tooling migration from Fortify to Snyk, cutting false positives and improving adoption by the development teams.
       - Built internal CLIs, SDKs and automation to increase adoption of security controls and improve developer experience.
     stack: [SAST, SCA, secret detection, DAST, IAST, RASP, Snyk, threat modeling, AWS]
-    project: { id: aspm-appsec, label: "ASPM · AppSec orchestrator" }
+    projects: [{ id: aspm-appsec, label: "ASPM · AppSec orchestrator" }]
 
   - id: pagbank
     org: { id: pagbank, name: PagBank PagSeguro }
@@ -102,7 +105,7 @@ jobs:
       - Automated operations with Shell Script and PL/SQL and machine learning models to forecast SLAs.
       - Ran observability with Grafana, Prometheus and ELK, monitoring infrastructure, RabbitMQ queues and an Oracle database; CI/CD pipelines with Jenkins.
     stack: [Java, Python, scikit-learn, AWS, Jenkins, Grafana, Prometheus, ELK, Oracle]
-    project: { id: rpa-n3, label: "RPA de chamados N3 · motor de ML" }
+    projects: [{ id: rpa-n3, label: "RPA de chamados N3 · motor de ML" }]
 
 education:
   - id: puc-rio

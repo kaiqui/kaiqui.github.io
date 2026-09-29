@@ -32,7 +32,7 @@ const { rows, edges } = careerGraph(career.jobs, career.education, (id) => short
           location={row.job.location}
           bullets={row.job.bullets}
           stack={row.job.stack}
-          project={row.job.project ? { label: row.job.project.label, href: `${path(lang, "projects")}#${row.job.project.id}` } : undefined}
+          projects={row.job.projects.map((pr) => ({ label: pr.label, href: `${path(lang, "projects")}#${pr.id}` }))}
         />
       ) : row.kind === "merge" ? (
         <SmallCommit hash={row.hash}>
