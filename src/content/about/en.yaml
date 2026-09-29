@@ -1,17 +1,33 @@
 bio:
-  - "‹paragraph 1: who you are, where you live, what you do day to day›"
-  - "‹paragraph 2: why you write and what you like to write about›"
+  - >-
+    I'm a software, platform and security engineer from São Paulo. It's been more
+    than six years across large-scale fintechs and retail — TIM, PagBank, Luizalabs,
+    Itaú and, currently, Jeitto. I started in SRE and backend development, moved
+    through AppSec and Red Team, and ended up at the intersection of it all: AI
+    applied to reliability and security. Day to day I build agents, platforms and
+    automation that help engineering teams operate better — from LLM-driven incident
+    investigation to Kubernetes workload governance.
+  - >-
+    I like technology for what it solves, not for the hype. Three things interest me
+    the most: observability and its real cost, the security of AI systems, and
+    automating repetitive work — building tools that amplify teams rather than
+    replace them. I write here and on Medium about what I run into along the way:
+    Datadog, Kubernetes, security and AI infrastructure, always with a real case and,
+    when I can, a number at the end.
 config:
   - [user.name, Kaique Lima]
   - [user.email, kaiqui82@gmail.com]
   - [user.location, "São Paulo, Brazil"]
   - [user.role, "AI Engineer @ Jeitto"]
   - [core.lang, "pt,en"]
+  - [core.editor, nvim]
   - [init.defaultbranch, main]
 now:
   updated: "2026-09"
   modified:
-    - "‹studying X›"
+    - "starting the Generative AI and LLMs specialization at PUC-Rio"
     - "writing part 4 of the observability cost series"
+    - "going deeper into AI systems security (OWASP LLM Top 10, MITRE ATLAS)"
   untracked:
-    - "specialization in Generative AI and LLMs at PUC-Rio (starts Oct 2026)"
+    - "building reliability and AI incident-investigation tooling"
+    - "studying inference efficiency: KV cache, quantization and compression"

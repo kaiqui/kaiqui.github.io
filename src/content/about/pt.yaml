@@ -1,17 +1,33 @@
 bio:
-  - "‹parágrafo 1: quem você é, onde mora, o que faz no dia a dia›"
-  - "‹parágrafo 2: por que escreve, sobre o que gosta de escrever›"
+  - >-
+    Sou engenheiro de software, plataforma e segurança, de São Paulo. Já são mais
+    de seis anos passando por fintechs e varejo de grande escala — TIM, PagBank,
+    Luizalabs, Itaú e, hoje, Jeitto. Comecei em SRE e desenvolvimento backend,
+    passei por AppSec e Red Team, e acabei no cruzamento dessas áreas: IA aplicada
+    à confiabilidade e à segurança. No dia a dia construo agentes, plataformas e
+    automações que ajudam times de engenharia a operar melhor — de investigação de
+    incidentes com LLMs a governança de workloads em Kubernetes.
+  - >-
+    Gosto de tecnologia pelo que ela resolve, não pela moda. Me interessam três
+    coisas em especial: observabilidade e o custo real dela, segurança de sistemas
+    de IA, e automação do trabalho repetitivo — construir ferramentas que ampliam a
+    capacidade dos times, não que os substituem. Escrevo aqui e no Medium sobre o
+    que encontro no caminho: Datadog, Kubernetes, segurança e infraestrutura de IA,
+    sempre com um caso real e, quando dá, um número no fim.
 config:
   - [user.name, Kaique Lima]
   - [user.email, kaiqui82@gmail.com]
   - [user.location, "São Paulo, SP"]
   - [user.role, "AI Engineer @ Jeitto"]
   - [core.lang, "pt,en"]
+  - [core.editor, nvim]
   - [init.defaultbranch, main]
 now:
   updated: "2026-09"
   modified:
-    - "‹estudando X›"
+    - "começando a especialização em IA Generativa e LLMs na PUC-Rio"
     - "escrevendo a parte 4 da série de custo de observabilidade"
+    - "me aprofundando em segurança de sistemas de IA (OWASP LLM Top 10, MITRE ATLAS)"
   untracked:
-    - "especialização em IA Generativa e LLMs na PUC-Rio (começa em out/2026)"
+    - "construindo ferramentas de confiabilidade e investigação de incidentes com IA"
+    - "estudando eficiência de inferência: KV cache, quantização e compressão"
