@@ -50,9 +50,6 @@ jobs:
       - Liderou a migração da observabilidade de New Relic para Datadog, unificando métricas, logs e traces e reduzindo custo e fragmentação de ferramentas.
       - Contribui na definição de arquitetura, stack e padrões técnicos para iniciativas internas de IA e plataforma, junto de desenvolvimento, segurança, arquitetura, produto e operações.
     stack: [Python, FastAPI, Go, Vertex AI, Gemini, MCP, RAG, GKE, Kopf, Terraform, Datadog, GitHub Actions]
-    projects:
-      - { id: rpm-kubernetes, label: "Governança de confiabilidade (RPM)" }
-      - { id: incident-ai, label: "Resposta a incidentes com IA multiagente" }
 
   - id: itau
     org: { id: itau, name: Itaú Unibanco }
