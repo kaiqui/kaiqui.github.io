@@ -213,7 +213,11 @@ Note que a lib **recebe o vetor pronto** — ela é agnóstica de quem gera 
 
 Validei o estimador com 2000 pares de vetores aleatórios de dimensão 256:
 
-MétricaValorErro médio \`cos\_estimado − cos\_realCompressão vs float3228.4xBytes por código (256 dims)36
+| Métrica | Valor |
+|---|---|
+| Erro médio `\|cos_estimado − cos_real\|` | ~0.06 |
+| Compressão vs float32 | 28.4x |
+| Bytes por código (256 dims) | 36 |
 
 Um erro de ~0.06 no cosseno é o preço de jogar fora tudo menos o sinal. Para **filtrar candidatos**, **cache semântico** (com um limiar tipo ≥ 0.92) e **retrieval grosso**, isso é mais que suficiente. Para rankeamento fino, você usa a quantização como primeiro estágio (barato) e re-rankeia o top-k com os vetores em alta precisão.
 

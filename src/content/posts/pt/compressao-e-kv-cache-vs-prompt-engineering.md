@@ -291,8 +291,8 @@ compressão provavelmente será tão importante quanto inteligência.
 
 ## Referências
 
--   [TurboQuant — Google Research Blog](https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/?utm_source=chatgpt.com)
--   [TurboQuant Paper (arXiv)](https://arxiv.org/abs/2504.19874?utm_source=chatgpt.com)
--   [Attention Is All You Need](https://arxiv.org/abs/1706.03762?utm_source=chatgpt.com)
--   [FlashAttention Paper](https://arxiv.org/abs/2205.14135?utm_source=chatgpt.com)
--   [vLLM Project](https://github.com/vllm-project/vllm?utm_source=chatgpt.com)
+-   [TurboQuant — Google Research Blog](https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/)
+-   [TurboQuant Paper (arXiv)](https://arxiv.org/abs/2504.19874)
+-   [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+-   [FlashAttention Paper](https://arxiv.org/abs/2205.14135)
+-   [vLLM Project](https://github.com/vllm-project/vllm)
