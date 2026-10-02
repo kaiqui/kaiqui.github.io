@@ -19,8 +19,10 @@ interface Props {
   /** Heading level for post titles (2 under a page h1, 3 under an h2 section). */
   level?: 2 | 3;
   label?: string;
+  /** Animate the graph in on load. */
+  animate?: boolean;
 }
-const { lang, posts, withSeries = true, compact = false, init = true, level = 3, label } = Astro.props;
+const { lang, posts, withSeries = true, compact = false, init = true, level = 3, label, animate = false } = Astro.props;
 const tr = t(lang);
 const series = await getSeriesMap();
 const graph = blogGraph(posts, series, { withSeries });
@@ -28,7 +30,7 @@ const rows = init ? graph.rows : graph.rows.filter((r) => r.kind !== "init");
 const edges = init ? graph.edges : graph.edges.filter((e) => e.to < rows.length);
 ---
 
-<CommitGraph rows={rows} edges={edges} label={label}>
+<CommitGraph rows={rows} edges={edges} label={label} animate={animate}>
   {
     (row: (typeof rows)[number]) =>
       row.kind === "post" ? (

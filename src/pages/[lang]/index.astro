@@ -57,7 +57,7 @@ const allPosts = await getPosts(lang);
 
     <section class="grid gap-3 pt-10">
       <SectionHead cmd="git log -4 --graph" title={tr("home.latest")} href={path(lang, "blog")} linkLabel={tr("all")} />
-      <BlogGraph lang={lang} posts={posts} withSeries={false} init={false} label={tr("home.latest")} />
+      <BlogGraph lang={lang} posts={posts} withSeries={false} init={false} label={tr("home.latest")} animate />
     </section>
 
     {

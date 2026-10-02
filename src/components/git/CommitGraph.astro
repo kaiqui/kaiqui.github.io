@@ -19,9 +19,11 @@ interface Props {
   rows: GraphRow[];
   edges?: GraphEdge[];
   label?: string;
+  /** Draw the lines and nodes in on load (staggered). Meant for the home only. */
+  animate?: boolean;
 }
 
-const { rows, edges = [], label } = Astro.props;
+const { rows, edges = [], label, animate = false } = Astro.props;
 const layout = layoutGraph(rows, edges);
 
 const LANE = 16;
@@ -38,14 +40,14 @@ const color = (lane: number) => `var(--lane-${Math.min(lane, 2)})`;
 const items = await Promise.all(rows.map((row, i) => Astro.slots.render("default", [row, i])));
 ---
 
-<ol class="cg" style={`--gw:${gw}px;--node-y:${NODE_Y}px;--conn:${CONN}px`} aria-label={label}>
+<ol class:list={["cg", animate && "cg-anim"]} style={`--gw:${gw}px;--node-y:${NODE_Y}px;--conn:${CONN}px`} aria-label={label}>
   {
     layout.rows.map((lr, i) => {
       const next = layout.rows[i + 1];
       const row = rows[i];
       const r = row.head ? 6 : row.small ? 3.5 : 5;
       return (
-        <li class="cg-row">
+        <li class="cg-row" style={animate ? `--d:${Math.min(i, 6) * 70}ms` : undefined}>
           <div class="cg-gutter" aria-hidden="true">
             {lr.top.map((l) => (
               <span class="cg-v cg-top" style={`left:${x(l) - 1}px;background:${color(l)}`} />
@@ -131,6 +133,42 @@ const items = await Promise.all(rows.map((row, i) => Astro.slots.render("default
   }
   .cg-head {
     background: var(--c);
+  }
+  .cg-node {
+    transition:
+      transform 0.15s ease-out,
+      box-shadow 0.15s ease-out;
+  }
+  .cg-row:hover .cg-node,
+  .cg-row:focus-within .cg-node {
+    transform: scale(1.35);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent);
+  }
+  /* Entrada: fill-mode "backwards" para não travar o transform do hover depois do fim. */
+  .cg-anim .cg-v {
+    transform-origin: top;
+    animation: cg-grow 0.45s ease-out backwards var(--d);
+  }
+  .cg-anim .cg-node {
+    animation: cg-pop 0.3s ease-out backwards var(--d);
+  }
+  .cg-anim .cg-conn {
+    animation: cg-fade 0.4s ease-out backwards var(--d);
+  }
+  @keyframes cg-grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes cg-pop {
+    from {
+      transform: scale(0);
+    }
+  }
+  @keyframes cg-fade {
+    from {
+      opacity: 0;
+    }
   }
   .cg-content {
     min-width: 0;
