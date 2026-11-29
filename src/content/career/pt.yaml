@@ -60,10 +60,10 @@ jobs:
     projects: [{ id: datadog-tracing-lib, label: "kaiqui/datadog-tracing-lib" }]
 
   - id: luizalabs
-    org: { id: luizalabs, name: Luizalabs }
+    org: { id: luizalabs, name: Luizalabs · via Sinqia }
     role: Application Security Engineer
-    start: "2024-02"
-    end: "2024-07"
+    start: "2023-07"
+    end: "2024-02"
     bullets:
       - "AppSec: threat modeling, revisão de código seguro e pentest em aplicações web, mobile, APIs e fluxos de negócio de e-commerce, com priorização de vulnerabilidades por risco."
       - "DevSecOps: integração de SAST, SCA, secret detection, DAST e IAST/RASP à pipeline de CI/CD, com gates de segurança e correção antes do deploy."
@@ -76,7 +76,7 @@ jobs:
   - id: pagbank
     org: { id: pagbank, name: PagBank PagSeguro }
     role: Application Security Engineer
-    start: "2022-05"
+    start: "2023-02"
     end: "2023-07"
     bullets:
       - "AppSec: SDLC seguro para APIs, web e mobile em ambiente financeiro, com revisão de código, análise de vulnerabilidades e recomendações de correção."
@@ -85,12 +85,44 @@ jobs:
       - Aplicou frameworks de segurança (OWASP Top 10/SAMM, NIST SSDF, CIS Controls e MITRE ATT&CK) e apoiou conformidade com PCI DSS, LGPD, ISO 27001 e SOX.
     stack: [SAST, DAST, SCA, Jenkins, Terraform, CloudFormation, WAF, PCI DSS]
 
+  - id: pagbank-sre
+    org: { id: pagbank, name: PagBank PagSeguro }
+    role: Site Reliability Engineer (SRE)
+    start: "2022-05"
+    end: "2023-02"
+    groups:
+      - title: Práticas de SRE/DevOps
+        items:
+          - Implementei práticas que promovem a colaboração entre desenvolvimento e operações de TI, com foco na entrega ágil e confiável de software, mantendo a estabilidade e escalabilidade dos sistemas em produção.
+      - title: Ferramentas e Tecnologias
+        items:
+          - Tenho experiência com Terraform, Ansible, Jenkins, Kubernetes, Docker, JFrog e AWS, além de outras ferramentas relacionadas.
+      - title: Infraestrutura como Código (IaC) com Terraform
+        items:
+          - Desenvolvi infraestruturas automatizadas utilizando Terraform, aplicando módulos personalizados para garantir reutilização e padronização do código.
+      - title: Automação com Ansible
+        items:
+          - Automatizei a configuração de servidores e ambientes, assegurando um gerenciamento versionado e eficiente das configurações.
+      - title: Integração e Entrega Contínua (CI/CD) com Jenkins
+        items:
+          - Configurei pipelines de CI/CD para agilizar a entrega de novas funcionalidades e correções de bugs.
+      - title: Implantação em Contêineres com Kubernetes e Docker
+        items:
+          - Implementei soluções com Kubernetes e Docker para garantir portabilidade e escalabilidade horizontal.
+      - title: Gerenciamento de Artefatos com JFrog
+        items:
+          - Simplifiquei o processo de distribuição de pacotes e assegurei a integridade e controle de versões dos artefatos.
+      - title: Programação e Automação
+        items:
+          - Desenvolvi ferramentas e scripts em Python e Shell Scripting para automatizar tarefas, otimizando processos de desenvolvimento e operações.
+    stack: [Terraform, Ansible, Jenkins, Kubernetes, Docker, JFrog, AWS, Python, Shell Script]
+
   - id: tim
     org: { id: tim, name: TIM Brasil · via Engineering Brasil }
     role: Software Engineer
-    start: "2020-12"
+    start: "2020-01"
     end: "2022-05"
-    intro: Desenvolvimento backend de sistemas críticos de telecom (CRM, tarifação e faturamento), em squads ágeis (Scrum e Kanban).
+    intro: Desenvolvimento backend no time de OMS (Order Management System), sistema crítico de telecom, em squads ágeis (Scrum e Kanban).
     groups:
       - title: Desenvolvimento backend
         items:

@@ -107,11 +107,15 @@ const eduStatus = (e: (typeof career.education)[number]) =>
             {job.groups.map((g) => (
               <div class="group-block">
                 <h4 class="text-[14.5px] font-semibold text-ink2">{g.title}</h4>
-                <ul class="bullets">
-                  {g.items.map((it) => (
-                    <li>{it}</li>
-                  ))}
-                </ul>
+                {g.items.length === 1 ? (
+                  <p class="max-w-[70ch] text-[15.5px] leading-relaxed text-ink">{g.items[0]}</p>
+                ) : (
+                  <ul class="bullets">
+                    {g.items.map((it) => (
+                      <li>{it}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
             {job.bullets.length > 0 && <ul class="bullets">

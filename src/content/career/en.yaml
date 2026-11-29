@@ -60,10 +60,10 @@ jobs:
     projects: [{ id: datadog-tracing-lib, label: "kaiqui/datadog-tracing-lib" }]
 
   - id: luizalabs
-    org: { id: luizalabs, name: Luizalabs }
+    org: { id: luizalabs, name: Luizalabs · via Sinqia }
     role: Application Security Engineer
-    start: "2024-02"
-    end: "2024-07"
+    start: "2023-07"
+    end: "2024-02"
     bullets:
       - "AppSec: threat modeling, secure code review and pentesting on web and mobile apps, APIs and e-commerce business flows, with risk-based vulnerability prioritization."
       - "DevSecOps: integrated SAST, SCA, secret detection, DAST and IAST/RASP into the CI/CD pipeline, with security gates and remediation before deploy."
@@ -76,7 +76,7 @@ jobs:
   - id: pagbank
     org: { id: pagbank, name: PagBank PagSeguro }
     role: Application Security Engineer
-    start: "2022-05"
+    start: "2023-02"
     end: "2023-07"
     bullets:
       - "AppSec: secure SDLC for APIs, web and mobile in a financial environment, with code review, vulnerability analysis and remediation guidance."
@@ -85,12 +85,44 @@ jobs:
       - Applied security frameworks (OWASP Top 10/SAMM, NIST SSDF, CIS Controls and MITRE ATT&CK) and supported PCI DSS, LGPD, ISO 27001 and SOX compliance.
     stack: [SAST, DAST, SCA, Jenkins, Terraform, CloudFormation, WAF, PCI DSS]
 
+  - id: pagbank-sre
+    org: { id: pagbank, name: PagBank PagSeguro }
+    role: Site Reliability Engineer (SRE)
+    start: "2022-05"
+    end: "2023-02"
+    groups:
+      - title: SRE/DevOps practices
+        items:
+          - Put in place practices that bring development and IT operations together, focused on fast and reliable software delivery while keeping production systems stable and scalable.
+      - title: Tools and technologies
+        items:
+          - Experience with Terraform, Ansible, Jenkins, Kubernetes, Docker, JFrog and AWS, among other related tools.
+      - title: Infrastructure as Code (IaC) with Terraform
+        items:
+          - Built automated infrastructure with Terraform, using custom modules for reusable, standardized code.
+      - title: Automation with Ansible
+        items:
+          - Automated server and environment configuration, with versioned and efficient configuration management.
+      - title: Continuous Integration and Delivery (CI/CD) with Jenkins
+        items:
+          - Set up CI/CD pipelines to speed up the delivery of new features and bug fixes.
+      - title: Container deployment with Kubernetes and Docker
+        items:
+          - Delivered solutions on Kubernetes and Docker for portability and horizontal scaling.
+      - title: Artifact management with JFrog
+        items:
+          - Simplified package distribution and ensured artifact integrity and version control.
+      - title: Programming and automation
+        items:
+          - Built tools and scripts in Python and Shell Scripting to automate tasks, streamlining development and operations.
+    stack: [Terraform, Ansible, Jenkins, Kubernetes, Docker, JFrog, AWS, Python, Shell Script]
+
   - id: tim
     org: { id: tim, name: TIM Brasil · via Engineering Brasil }
     role: Software Engineer
-    start: "2020-12"
+    start: "2020-01"
     end: "2022-05"
-    intro: Backend development of critical telecom systems (CRM, rating and billing) in agile squads (Scrum and Kanban).
+    intro: Backend development on the OMS (Order Management System) team, a critical telecom system, in agile squads (Scrum and Kanban).
     groups:
       - title: Backend development
         items:

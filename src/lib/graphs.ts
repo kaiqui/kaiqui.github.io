@@ -145,7 +145,7 @@ export function careerGraph<J extends JobLike, E extends EduLike>(
     if (e.job) {
       const current = e.job.end === null && !headSet;
       const refs: Ref[] = current ? [{ type: "head", branch: "carreira" }] : [];
-      refs.push({ type: "tag", name: e.job.org.id });
+      refs.push({ type: "tag", name: e.job.id });
       rows.push({ kind: "job", lane: 0, head: current, hash: hash(e.job.id), refs, job: e.job });
       if (current) headSet = true;
     } else if (e.edu) {
@@ -233,7 +233,7 @@ export function homeLog<P extends PostLike, J extends JobLike, E extends EduLike
       }
       rows.push({ kind: "post", lane: sid ? 1 : 0, hash: e.post.hash, refs: [], post: e.post });
     } else if (e.job) {
-      rows.push({ kind: "job", lane: 0, hash: hash(e.job.id), refs: [{ type: "tag", name: e.job.org.id }], job: e.job });
+      rows.push({ kind: "job", lane: 0, hash: hash(e.job.id), refs: [{ type: "tag", name: e.job.id }], job: e.job });
     } else if (e.edu) {
       const open = e.edu.status !== "done";
       rows.push({ kind: "edu", lane: 2, small: true, detached: true, hash: hash(e.edu.id), refs: open ? [{ type: "branch", name: `formacao/${e.edu.org.id}` }] : [], edu: e.edu });
