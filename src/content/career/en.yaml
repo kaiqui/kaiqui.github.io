@@ -1,11 +1,14 @@
 # English version of pt.yaml (translated; review before launch)
-headline: AI Engineer · AI Platform, SRE & AI Security
+headline: AI Engineer · Secure AI agents in production
 summary: >-
-  Software, platform and security engineer who builds AI agents, APIs and automation for critical
-  financial and e-commerce environments. I integrate LLMs with Datadog, Kubernetes, GitHub and Slack
-  under identity, authorization, traceability and human-oversight controls, combining Python,
-  Google Vertex AI, observability, infrastructure as code and reliability engineering to take AI
-  solutions from prototype to production.
+  AI Engineer with 7 years across software engineering, SRE and application security in
+  fintech, banking and telecom (Jeitto, Itaú, PagBank, Luizalabs, TIM). At Jeitto I build AI
+  agents that reach production and secure them from the design up: threat modeling of
+  architectures with LLMs, RAG and MCP, least privilege for the tools agents use, and human
+  approval for sensitive actions. One of these systems investigates incidents with real data
+  from Datadog, GitHub and Jira, cutting triage from ~30 min to ~3 min and MTTR by ~40%. Before
+  AI, I worked in AppSec and DevSecOps at PagBank and Luizalabs and in SRE on critical systems,
+  the foundation I now use to build trustworthy AI.
 location: São Paulo, Brazil
 contacts:
   email: kaiqui82@gmail.com

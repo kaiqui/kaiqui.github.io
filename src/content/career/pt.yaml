@@ -1,11 +1,14 @@
 # Fonte: Kaique_Lima_AI_Platform_Infrastructure.pdf + Kaique_Lima_AI_Security.pdf (unificados)
-headline: AI Engineer · AI Platform, SRE & AI Security
+headline: AI Engineer · Agentes de IA seguros em produção
 summary: >-
-  Engenheiro de software, plataforma e segurança com experiência na construção de agentes de IA,
-  APIs e automações para ambientes financeiros críticos e de e-commerce. Integro LLMs a Datadog,
-  Kubernetes, GitHub e Slack com controles de identidade, autorização, rastreabilidade e supervisão
-  humana, combinando Python, Google Vertex AI, observabilidade, infraestrutura como código e
-  engenharia de confiabilidade para levar soluções de IA do protótipo à produção.
+  AI Engineer com 7 anos em engenharia de software, SRE e segurança de aplicações, em fintechs,
+  bancos e telecom (Jeitto, Itaú, PagBank, Luizalabs, TIM). Na Jeitto, desenvolvo agentes de IA
+  que chegam à produção e cuido da segurança deles desde o desenho: threat modeling de
+  arquiteturas com LLMs, RAG e MCP, permissão mínima para as ferramentas que os agentes usam e
+  aprovação humana nas ações sensíveis. Um desses sistemas investiga incidentes com dados reais
+  do Datadog, GitHub e Jira e reduziu a triagem de ~30 min para ~3 min e o MTTR em ~40%. Antes da
+  IA, trabalhei com AppSec e DevSecOps no PagBank e na Luizalabs e com SRE em sistemas críticos.
+  É essa base que uso hoje para construir IA confiável.
 location: São Paulo, SP
 contacts:
   email: kaiqui82@gmail.com
