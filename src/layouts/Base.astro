@@ -3,6 +3,7 @@ import "@/styles/global.css";
 import Nav from "@/components/Nav.astro";
 import Footer from "@/components/Footer.astro";
 import Shortcuts from "@/components/Shortcuts.astro";
+import TabBar from "@/components/TabBar.astro";
 import CommandPalette from "@/components/CommandPalette.tsx";
 import type { Lang } from "@/i18n/ui";
 import { alternatePath, t } from "@/i18n/utils";
@@ -38,7 +39,7 @@ const ogImage = new URL(ogImagePath(Astro.url.pathname, lang), Astro.site);
 <html lang={lang === "pt" ? "pt-BR" : "en"}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
@@ -80,7 +81,7 @@ const ogImage = new URL(ogImagePath(Astro.url.pathname, lang), Astro.site);
       })();
     </script>
   </head>
-  <body class="min-h-screen">
+  <body class="min-h-screen pb-[calc(84px+env(safe-area-inset-bottom,0px))] sm:pb-0">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-surf focus:px-3 focus:py-2">
       {tr("skip")}
     </a>
@@ -89,6 +90,7 @@ const ogImage = new URL(ogImagePath(Astro.url.pathname, lang), Astro.site);
       <slot />
     </main>
     <Footer lang={lang} />
+    <TabBar lang={lang} />
     <CommandPalette
       client:idle
       lang={lang}

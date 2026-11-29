@@ -14,14 +14,15 @@ const other: Lang = lang === "pt" ? "en" : "pt";
 const links: Section[] = ["blog", "career", "projects", "about"];
 ---
 
+<header class="site-nav" data-nav>
 <div class="mx-auto max-w-[1120px] px-4 sm:px-8">
-  <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-line py-4" aria-label="Principal">
+  <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 py-3 sm:py-4" aria-label="Principal">
     <a href={path(lang)} class="flex items-baseline gap-2.5 font-mono text-base font-extrabold tracking-tight text-ink no-underline">
       kailima
       <span class="rounded-full border border-line px-2 text-[11.5px] font-medium text-git-branch">⎇ {branchFor(current)}</span>
     </a>
 
-    <ul class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[13.5px]">
+    <ul class="hidden flex-wrap gap-x-4 gap-y-1 font-mono text-[13.5px] sm:flex">
       {links.map((s) => {
         const on = current === s;
         return (
@@ -41,7 +42,7 @@ const links: Section[] = ["blog", "career", "projects", "about"];
       })}
     </ul>
 
-    <div class="flex items-center gap-2.5 font-mono text-[12.5px] text-mu sm:ml-auto">
+    <div class="ml-auto flex items-center gap-2.5 font-mono text-[12.5px] text-mu">
       <button
         type="button"
         data-open-search
@@ -64,8 +65,16 @@ const links: Section[] = ["blog", "career", "projects", "about"];
     </div>
   </nav>
 </div>
+</header>
 
 <script>
+  // Transparent over the page top; turns into a glass bar once content scrolls under it.
+  const nav = document.querySelector<HTMLElement>("[data-nav]");
+  if (nav) {
+    const update = () => nav.toggleAttribute("data-scrolled", scrollY > 8);
+    addEventListener("scroll", update, { passive: true });
+    update();
+  }
   document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((btn) =>
     btn.addEventListener("click", () => {
       const dark = document.documentElement.classList.toggle("dark");
@@ -75,3 +84,29 @@ const links: Section[] = ["blog", "career", "projects", "about"];
     }),
   );
 </script>
+
+<style>
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    padding-top: env(safe-area-inset-top, 0px);
+    border-bottom: 1px solid var(--line);
+    transition:
+      background 0.25s,
+      border-color 0.25s,
+      box-shadow 0.25s;
+  }
+  .site-nav[data-scrolled] {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(22px) saturate(1.8);
+    backdrop-filter: blur(22px) saturate(1.8);
+    border-bottom-color: var(--glass-edge);
+    box-shadow: 0 8px 24px -16px var(--glass-shadow);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .site-nav[data-scrolled] {
+      background: var(--bg);
+    }
+  }
+</style>

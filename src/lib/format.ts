@@ -24,3 +24,14 @@ export function formatYearMonth(ym: string | null, lang: Lang): string {
     .replace(".", "");
   return lang === "pt" ? `${month}/${y}` : `${month} ${y}`;
 }
+
+/** Months between "2024-07" and "2025-11" (or now when end is null) as "1a 4m" | "1y 4m". */
+export function formatDuration(start: string, end: string | null, lang: Lang, now = new Date()): string {
+  const [sy, sm] = start.split("-").map(Number);
+  const [ey, em] = end ? end.split("-").map(Number) : [now.getUTCFullYear(), now.getUTCMonth() + 1];
+  const months = Math.max(1, (ey - sy) * 12 + (em - sm));
+  const y = Math.floor(months / 12);
+  const m = months % 12;
+  const yl = lang === "pt" ? "a" : "y";
+  return [y && `${y}${yl}`, m && `${m}m`].filter(Boolean).join(" ");
+}

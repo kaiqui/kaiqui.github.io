@@ -1,0 +1,118 @@
+---
+/**
+ * Floating glass tab bar for phones (hidden from `sm` up, where the top nav
+ * shows the links). Shrinks to icons while scrolling down, like iOS.
+ */
+import type { Lang, Section } from "@/i18n/ui";
+import { getSection, path, t } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+const current = getSection(Astro.url);
+
+const icons = {
+  home: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+  blog: '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+  projects: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+  career: '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-12 7"/>',
+  about: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/>',
+};
+const items: { id: "home" | Section; href: string; label: string }[] = [
+  { id: "home", href: path(lang), label: tr("nav.home") },
+  { id: "blog", href: path(lang, "blog"), label: tr("nav.blog") },
+  { id: "projects", href: path(lang, "projects"), label: tr("nav.projects") },
+  { id: "career", href: path(lang, "career"), label: tr("nav.career") },
+  { id: "about", href: path(lang, "about"), label: tr("nav.about") },
+];
+const active = current ?? "home";
+---
+
+<nav class="tabbar glass" aria-label={tr("nav.tabs")} data-tabbar>
+  {
+    items.map((it) => (
+      <a href={it.href} aria-current={it.id === active ? "page" : undefined} class:list={["tab", it.id === active && "tab-on"]}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[it.id]} />
+        <span>{it.label}</span>
+      </a>
+    ))
+  }
+</nav>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-tabbar]");
+  if (bar) {
+    let last = scrollY;
+    let ticking = false;
+    addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const y = scrollY;
+          if (Math.abs(y - last) > 6) {
+            bar.toggleAttribute("data-min", y > last && y > 120);
+            last = y;
+          }
+          ticking = false;
+        });
+      },
+      { passive: true },
+    );
+  }
+</script>
+
+<style>
+  .tabbar {
+    position: fixed;
+    left: 50%;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 40;
+    display: flex;
+    gap: 2px;
+    padding: 5px;
+    border-radius: 999px;
+    transition: padding 0.3s cubic-bezier(0.3, 0.9, 0.3, 1);
+  }
+  @media (min-width: 40rem) {
+    .tabbar {
+      display: none;
+    }
+  }
+  .tab {
+    display: grid;
+    justify-items: center;
+    gap: 1px;
+    min-width: 58px;
+    padding: 6px 8px;
+    border-radius: 999px;
+    color: var(--ink2);
+    text-decoration: none;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: capitalize;
+    transition:
+      background 0.2s,
+      min-width 0.3s cubic-bezier(0.3, 0.9, 0.3, 1),
+      padding 0.3s;
+  }
+  .tab svg {
+    width: 22px;
+    height: 22px;
+  }
+  .tab-on {
+    color: var(--acc);
+    background: color-mix(in srgb, var(--acc) 16%, transparent);
+  }
+  .tabbar[data-min] .tab {
+    min-width: 44px;
+    padding: 8px;
+  }
+  .tabbar[data-min] .tab span {
+    display: none;
+  }
+</style>

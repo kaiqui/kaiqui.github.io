@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blogGraph, careerGraph } from "./graphs";
+import { blogGraph, careerGraph, homeLog } from "./graphs";
 import { layoutGraph } from "./git-graph";
 
 const post = (key: string, date: string, series?: { id: string; part: number }) => ({
@@ -90,5 +90,48 @@ describe("careerGraph", () => {
     expect(head).toHaveLength(1);
     expect(head[0].kind === "job" && head[0].job.id).toBe("jeitto");
     expect(head[0].refs).toEqual([{ type: "head", branch: "carreira" }, { type: "tag", name: "jeitto" }]);
+  });
+});
+
+describe("homeLog", () => {
+  const posts = [
+    post("a", "2026-06-30"),
+    post("s2", "2026-05-22", { id: "dd", part: 2 }),
+    post("b", "2026-05-20"),
+    post("s1", "2026-05-16", { id: "dd", part: 1 }),
+    post("c", "2024-03-01"),
+  ];
+  const jobs = [
+    { id: "now", org: { id: "now", name: "Now" }, start: "2025-11", end: null },
+    { id: "old", org: { id: "old", name: "Old" }, start: "2023-01", end: "2025-11" },
+  ];
+  const edu = [
+    { id: "puc", org: { id: "puc", name: "PUC" }, status: "planned" as const, date: "2026-10" },
+    { id: "fiap", org: { id: "fiap", name: "FIAP" }, status: "done" as const, date: "2024" },
+  ];
+  const id = (r: { kind: string; lane: number; post?: { key: string }; job?: { id: string }; edu?: { id: string } }) =>
+    `${r.post?.key ?? r.job?.id ?? r.edu?.id ?? r.kind}@${r.lane}`;
+
+  it("merges posts, jobs and education newest first, with an open series on top", () => {
+    const { rows, edges } = homeLog(posts, { dd: { branch: "serie/dd", plannedParts: 3 } }, jobs, edu, (s) => s);
+    expect(rows.map(id)).toEqual(["wip@1", "puc@2", "a@0", "s2@1", "b@0", "s1@1", "now@0", "fiap@2", "c@0", "old@0", "init@0"]);
+    expect(rows[0]).toMatchObject({ kind: "wip", part: 3, planned: 3 });
+    expect(rows[2].head).toBe(true);
+    expect(edges).toEqual([
+      { from: 1, to: 2, toLane: 0 },
+      { from: 5, to: 6, toLane: 0 },
+      { from: 7, to: 8, toLane: 0 },
+    ]);
+    expect(() => layoutGraph(rows, edges)).not.toThrow();
+  });
+
+  it("merges a finished series into main instead of leaving it open", () => {
+    const { rows, edges } = homeLog(posts, { dd: { branch: "serie/dd", plannedParts: 2 } }, [], [], (s) => s);
+    expect(rows.map(id)).toEqual(["a@0", "merge@0", "s2@1", "b@0", "s1@1", "c@0", "init@0"]);
+    expect(edges).toEqual([
+      { from: 1, to: 2, toLane: 1 },
+      { from: 4, to: 5, toLane: 0 },
+    ]);
+    expect(() => layoutGraph(rows, edges)).not.toThrow();
   });
 });
