@@ -1,6 +1,7 @@
 ---
 import type { Lang, Section } from "@/i18n/ui";
 import { alternatePath, branchFor, getSection, path, t } from "@/i18n/utils";
+import { GLASS_BLUR } from "@/lib/glass";
 
 interface Props {
   lang: Lang;
@@ -14,7 +15,7 @@ const other: Lang = lang === "pt" ? "en" : "pt";
 const links: Section[] = ["blog", "career", "resume", "projects", "about"];
 ---
 
-<header class="site-nav" data-nav>
+<header class="site-nav" data-nav data-blur={GLASS_BLUR}>
 <div class="mx-auto max-w-[1120px] px-4 sm:px-8">
   <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 py-3 sm:py-4" aria-label="Principal">
     <a href={path(lang)} class="flex items-baseline gap-2.5 font-mono text-base font-extrabold tracking-tight text-ink no-underline">
@@ -74,7 +75,12 @@ const links: Section[] = ["blog", "career", "resume", "projects", "about"];
   // Transparent over the page top; turns into a glass bar once content scrolls under it.
   const nav = document.querySelector<HTMLElement>("[data-nav]");
   if (nav) {
-    const update = () => nav.toggleAttribute("data-scrolled", scrollY > 8);
+    const blur = nav.dataset.blur ?? "";
+    const update = () => {
+      const on = scrollY > 8;
+      nav.classList.toggle("glass-bar", on);
+      nav.style.cssText = on ? blur : "";
+    };
     addEventListener("scroll", update, { passive: true });
     update();
   }
@@ -100,16 +106,7 @@ const links: Section[] = ["blog", "career", "resume", "projects", "about"];
       border-color 0.25s,
       box-shadow 0.25s;
   }
-  .site-nav[data-scrolled] {
-    background: var(--glass-bg);
-    -webkit-backdrop-filter: blur(22px) saturate(1.8);
-    backdrop-filter: blur(22px) saturate(1.8);
+  .site-nav.glass-bar {
     border-bottom-color: var(--glass-edge);
-    box-shadow: 0 8px 24px -16px var(--glass-shadow);
-  }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .site-nav[data-scrolled] {
-      background: var(--bg);
-    }
   }
 </style>

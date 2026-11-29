@@ -36,7 +36,8 @@
   --lane-1: var(--acc2);
   --lane-2: #46652a;
   /* floating glass (nav, tab bar) */
-  --glass-bg: color-mix(in srgb, #f4f5f9 62%, transparent);
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-tint: rgba(38, 83, 159, 0.08);
   --glass-edge: rgba(255, 255, 255, 0.75);
   --glass-hi: rgba(255, 255, 255, 0.95);
   --glass-shadow: rgba(52, 59, 88, 0.22);
@@ -81,7 +82,8 @@
   --git-remote: #f7768e;
   --git-tag: #e0af68;
   --lane-2: #9ece6a;
-  --glass-bg: color-mix(in srgb, #24283b 55%, transparent);
+  --glass-bg: rgba(40, 44, 66, 0.52);
+  --glass-tint: rgba(122, 162, 247, 0.1);
   --glass-edge: rgba(255, 255, 255, 0.1);
   --glass-hi: rgba(255, 255, 255, 0.14);
   --glass-shadow: rgba(0, 0, 0, 0.5);
@@ -170,18 +172,34 @@
   }
 }
 
-/* Floating glass, only for chrome that sits over content (nav, tab bar). */
+/*
+ * Floating glass, only for chrome that sits over content (nav, tab bar).
+ * The blur itself is set inline on each element (see GLASS_BLUR in lib/glass.ts):
+ * the CSS pipeline drops -webkit-backdrop-filter, which Safari on iOS ≤ 17 needs.
+ */
 .glass {
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(22px) saturate(1.8);
-  backdrop-filter: blur(22px) saturate(1.8);
+  background:
+    linear-gradient(180deg, var(--glass-tint), transparent 60%),
+    var(--glass-bg);
   border: 1px solid var(--glass-edge);
   box-shadow:
     inset 0 1px 0 var(--glass-hi),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08),
     0 12px 32px -12px var(--glass-shadow);
 }
+/* full-width variant for the top bar: no side borders or radius */
+.glass-bar {
+  background:
+    linear-gradient(180deg, var(--glass-tint), transparent 80%),
+    var(--glass-bg);
+  border-bottom: 1px solid var(--glass-edge);
+  box-shadow:
+    inset 0 -1px 0 rgba(0, 0, 0, 0.06),
+    0 8px 24px -16px var(--glass-shadow);
+}
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass {
+  .glass,
+  .glass-bar {
     background: var(--surf);
   }
 }

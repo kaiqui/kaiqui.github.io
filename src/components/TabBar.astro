@@ -5,6 +5,7 @@
  */
 import type { Lang, Section } from "@/i18n/ui";
 import { getSection, path, t } from "@/i18n/utils";
+import { GLASS_BLUR } from "@/lib/glass";
 
 interface Props {
   lang: Lang;
@@ -31,7 +32,7 @@ const items: { id: "home" | Exclude<Section, "resume">; href: string; label: str
 const active = current === "resume" ? "career" : (current ?? "home");
 ---
 
-<nav class="tabbar glass" aria-label={tr("nav.tabs")} data-tabbar>
+<nav class="tabbar glass" style={GLASS_BLUR} aria-label={tr("nav.tabs")} data-tabbar>
   {
     items.map((it) => (
       <a href={it.href} data-umami-event="aba" data-umami-event-destino={it.id} aria-current={it.id === active ? "page" : undefined} class:list={["tab", it.id === active && "tab-on"]}>
@@ -107,7 +108,7 @@ const active = current === "resume" ? "career" : (current ?? "home");
   }
   .tab-on {
     color: var(--acc);
-    background: color-mix(in srgb, var(--acc) 16%, transparent);
+    background: color-mix(in srgb, var(--acc) 18%, transparent);
   }
   .tabbar[data-min] .tab {
     min-width: 44px;
