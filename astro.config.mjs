@@ -11,8 +11,8 @@ import { tokyoNight } from "./src/lib/shiki-tokyo-night.ts";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://kailima.me",
-  trailingSlash: "never",
+  site: "https://kaiqui.github.io",
+  trailingSlash: "always",
   i18n: {
     locales: ["pt", "en"],
     defaultLocale: "pt",

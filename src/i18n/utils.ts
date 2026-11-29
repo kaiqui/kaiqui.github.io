@@ -15,10 +15,10 @@ export function t(lang: Lang) {
     (ui[lang][key] ?? ui[defaultLang][key]).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 }
 
-/** "/pt/carreira", "/en/blog/some-post", "/pt" */
+/** "/pt/carreira/", "/en/blog/some-post/", "/pt/" (pages always end in "/", see trailingSlash in astro.config) */
 export function path(lang: Lang, section?: Section, ...rest: string[]): string {
   const parts = [lang, section ? sections[section][lang] : undefined, ...rest].filter(Boolean);
-  return "/" + parts.join("/");
+  return "/" + parts.join("/") + "/";
 }
 
 /** Which section a URL belongs to (used for the ⎇ branch chip and the active nav item). */

@@ -1,5 +1,5 @@
 /** schema.org data for search engines (rendered as JSON-LD by Base.astro). */
-const SITE = "https://kailima.me";
+const SITE = import.meta.env.SITE.replace(/\/$/, "");
 
 export function person(opts: { jobTitle: string; email: string; sameAs: string[]; worksFor?: string; lang: "pt" | "en" }) {
   return {
@@ -7,7 +7,7 @@ export function person(opts: { jobTitle: string; email: string; sameAs: string[]
     "@type": "Person",
     "@id": `${SITE}/#person`,
     name: "Kaique Lima",
-    url: `${SITE}/${opts.lang}`,
+    url: `${SITE}/${opts.lang}/`,
     jobTitle: opts.jobTitle,
     email: `mailto:${opts.email}`,
     address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressRegion: "SP", addressCountry: "BR" },

@@ -1,16 +1,28 @@
 ---
-// vercel.json redirects "/" by Accept-Language; this is the fallback for other hosts.
+// GitHub Pages can't redirect by Accept-Language, so "/" picks the language in the browser.
+// Without JS, the meta refresh sends everyone to Portuguese.
+const pt = new URL("/pt/", Astro.site);
 ---
 
 <!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="refresh" content="0; url=/pt" />
-    <link rel="canonical" href="https://kailima.me/pt" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (() => {
+        const langs = navigator.languages?.length ? navigator.languages : [navigator.language || ""];
+        const en = langs.findIndex((l) => /^en\b/i.test(l));
+        const pt = langs.findIndex((l) => /^pt\b/i.test(l));
+        location.replace(en !== -1 && (pt === -1 || en < pt) ? "/en/" : "/pt/");
+      })();
+    </script>
+    <meta http-equiv="refresh" content="0; url=/pt/" />
+    <link rel="canonical" href={pt} />
+    <meta name="robots" content="noindex" />
     <title>Kaique Lima</title>
   </head>
   <body>
-    <a href="/pt">kailima.me/pt</a>
+    <a href="/pt/">Português</a> · <a href="/en/">English</a>
   </body>
 </html>

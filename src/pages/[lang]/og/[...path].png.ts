@@ -6,6 +6,8 @@ import { gitDate } from "@/lib/format";
 import { longHash } from "@/lib/hash";
 import { renderOg, type OgInput } from "@/lib/og";
 
+const HOST = new URL(import.meta.env.SITE).host;
+
 /**
  * /pt/og/index.png, /pt/og/carreira.png, /pt/og/blog/<slug>.png …
  * Base.astro points og:image at the matching file (see lib/og-path.ts).
@@ -30,7 +32,7 @@ export const getStaticPaths = (async () => {
         hash: longHash("og", lang, path).slice(0, 12),
         branch: section ? sections[section].branch : "main",
         head: true,
-        footer: `kailima.me/${lang}`,
+        footer: `${HOST}/${lang}`,
       };
       paths.push({ params: { lang, path }, props: { og } });
     }
@@ -44,7 +46,7 @@ export const getStaticPaths = (async () => {
         date: gitDate(p.date),
         words: p.words,
         tags: p.tags,
-        footer: "kailima.me",
+        footer: HOST,
       };
       paths.push({ params: { lang, path: `blog/${p.slug}` }, props: { og } });
     }

@@ -7,7 +7,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const tr = t(lang);
-const sha = (process.env.VERCEL_GIT_COMMIT_SHA ?? "0000000").slice(0, 7);
+const sha = (process.env.GITHUB_SHA ?? process.env.VERCEL_GIT_COMMIT_SHA ?? "0000000").slice(0, 7);
 const built = new Intl.DateTimeFormat(lang === "pt" ? "pt-BR" : "en", { dateStyle: "medium" }).format(new Date());
 ---
 
