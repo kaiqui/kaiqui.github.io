@@ -3,8 +3,8 @@ name: Governança de confiabilidade (RPM)
 description:
   pt: >-
     Plataforma de Reliability Posture Management para workloads Kubernetes,
-    construída numa fintech: avalia os serviços contra 26+ regras em pilares de
-    resiliência, segurança, performance e custo, gera um scorecard e abre PRs
+    construída numa fintech: avalia os serviços em quatro pilares (resiliência,
+    segurança, performance e custo), gera um scorecard e abre PRs
     unitários de auto-remediação no GitHub com aprovação humana. Traz também um
     assistente de IA conversacional que consulta GitHub e Datadog via MCP, com
     aprovação humana por ação. Cobertura de conformidade de ~40% para ~90% em
@@ -12,8 +12,8 @@ description:
     automático.
   en: >-
     A Reliability Posture Management platform for Kubernetes workloads, built at
-    a fintech: it scores services against 26+ rules across resilience, security,
-    performance and cost pillars, produces a scorecard and opens unitary
+    a fintech: it scores services across four pillars (resilience, security,
+    performance and cost), produces a scorecard and opens unitary
     auto-remediation PRs on GitHub with human approval. It also ships a
     conversational AI assistant that queries GitHub and Datadog via MCP, with
     per-action human approval. Compliance coverage from ~40% to ~90% across
