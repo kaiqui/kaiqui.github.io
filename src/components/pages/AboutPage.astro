@@ -6,6 +6,7 @@ import type { Lang } from "@/i18n/ui";
 import { path, t } from "@/i18n/utils";
 import { getAbout, getCareer } from "@/lib/content";
 import { formatYearMonth } from "@/lib/format";
+import { shortHash } from "@/lib/hash";
 
 interface Props {
   lang: Lang;
@@ -18,10 +19,20 @@ const careerLink = `<a href="${path(lang, "career")}" class="text-acc underline 
 ---
 
 <div class="mx-auto grid max-w-[1120px] gap-5 px-4 py-10 sm:px-8">
-  <SectionHead as="h1" cmd="cat sobre.md" title={tr("about.title")} />
-  <div class="grid gap-4">
-    {about.bio.map((p) => <p class="max-w-[62ch] text-[17px] leading-relaxed text-ink2">{p}</p>)}
-    <p class="max-w-[62ch] text-[17px] leading-relaxed text-ink2" set:html={tr("about.careerLink", { link: careerLink })} />
+  <div class="grid gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-8">
+    <figure class="avatar m-0 grid w-fit content-start gap-1.5 self-start">
+      <div class="avatar-frame">
+        <img src="/kaique-pixel.png" width="48" height="48" alt={tr("about.avatarAlt")} />
+      </div>
+      <figcaption class="font-mono text-[11.5px] text-mu"><span class="text-git-hash">{shortHash("avatar", "kaique-pixel")}</span> kaique.png · 48×48</figcaption>
+    </figure>
+    <div class="grid content-start gap-5">
+      <SectionHead as="h1" cmd="cat sobre.md" title={tr("about.title")} />
+      <div class="grid gap-4">
+        {about.bio.map((p) => <p class="max-w-[62ch] text-[17px] leading-relaxed text-ink2">{p}</p>)}
+        <p class="max-w-[62ch] text-[17px] leading-relaxed text-ink2" set:html={tr("about.careerLink", { link: careerLink })} />
+      </div>
+    </div>
   </div>
 
   <section class="grid gap-3 pt-4">
@@ -53,3 +64,39 @@ Untracked files:
     </dl>
   </section>
 </div>
+
+<style>
+  .avatar-frame {
+    padding: 6px;
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+    background: var(--sunk);
+    box-shadow: 4px 4px 0 var(--line);
+  }
+  /* whole-pixel scales only (3x, 4x) so every sprite pixel stays square */
+  .avatar img {
+    display: block;
+    width: 144px;
+    height: 144px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    animation: idle 1.2s steps(1) infinite;
+  }
+  @media (min-width: 40rem) {
+    .avatar img {
+      width: 192px;
+      height: 192px;
+    }
+  }
+  /* idle "breathing" of an old-game character: 2px up, 2px down */
+  @keyframes idle {
+    50% {
+      transform: translateY(-2px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .avatar img {
+      animation: none;
+    }
+  }
+</style>
