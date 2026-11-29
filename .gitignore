@@ -27,3 +27,6 @@ pnpm-debug.log*
 .vercel/
 .vercel
 .env*
+
+# documentos pessoais na raiz (perfil, CVs) não vão para o repositório público
+/*.pdf

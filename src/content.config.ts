@@ -63,7 +63,6 @@ const career = defineCollection({
     summary: z.string(),
     location: z.string(),
     contacts: z.object({ email: z.string(), linkedin: z.string(), github: z.string().optional() }),
-    cv: z.array(z.object({ label: z.string(), file: z.string() })),
     skills: z.array(z.object({ group: z.string(), items: z.array(z.string()) })),
     jobs: z.array(
       z.object({

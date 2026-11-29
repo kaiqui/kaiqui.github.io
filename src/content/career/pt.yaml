@@ -11,11 +11,6 @@ contacts:
   email: kaiqui82@gmail.com
   linkedin: linkedin.com/in/kaiqui
   github: github.com/kaiqui
-cv:
-  - label: CV · AI Platform
-    file: /cv/kaique-lima-cv-ai-platform.pdf
-  - label: CV · AI Security
-    file: /cv/kaique-lima-cv-ai-security.pdf
 
 skills:
   - group: AI Platform
