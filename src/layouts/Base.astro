@@ -42,7 +42,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self' data:",
-  `connect-src 'self'${umamiId ? ` ${UMAMI} https://api-gateway.umami.dev` : ""}`,
+  // the script loads from cloud.umami.is but posts events to gateway.umami.is
+  `connect-src 'self'${umamiId ? ` ${UMAMI} https://gateway.umami.is` : ""}`,
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
