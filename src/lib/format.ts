@@ -25,13 +25,22 @@ export function formatYearMonth(ym: string | null, lang: Lang): string {
   return lang === "pt" ? `${month}/${y}` : `${month} ${y}`;
 }
 
-/** Months between "2024-07" and "2025-11" (or now when end is null) as "1a 4m" | "1y 4m". */
-export function formatDuration(start: string, end: string | null, lang: Lang, now = new Date()): string {
+/**
+ * Months between "2024-07" and "2025-11" (or now when end is null).
+ * Short: "1a 4m" | "1y 4m". Long: "1 ano e 4 meses" | "1 year, 4 months".
+ */
+export function formatDuration(start: string, end: string | null, lang: Lang, now = new Date(), long = false): string {
   const [sy, sm] = start.split("-").map(Number);
   const [ey, em] = end ? end.split("-").map(Number) : [now.getUTCFullYear(), now.getUTCMonth() + 1];
   const months = Math.max(1, (ey - sy) * 12 + (em - sm));
   const y = Math.floor(months / 12);
   const m = months % 12;
+  if (long) {
+    const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+    const yy = y ? (lang === "pt" ? pl(y, "ano", "anos") : pl(y, "year", "years")) : "";
+    const mm = m ? (lang === "pt" ? pl(m, "mês", "meses") : pl(m, "month", "months")) : "";
+    return [yy, mm].filter(Boolean).join(lang === "pt" ? " e " : ", ");
+  }
   const yl = lang === "pt" ? "a" : "y";
   return [y && `${y}${yl}`, m && `${m}m`].filter(Boolean).join(" ");
 }

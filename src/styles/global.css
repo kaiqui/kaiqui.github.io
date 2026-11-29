@@ -186,6 +186,40 @@
   }
 }
 
+/* Print: light palette and only the page content (used by the résumé's "Save as PDF"). */
+@media print {
+  :root,
+  .dark {
+    --bg: #ffffff;
+    --surf: #ffffff;
+    --sunk: #f4f4f6;
+    --ink: #15171f;
+    --ink2: #333849;
+    --mu: #5a6074;
+    --line: #d3d6e0;
+    --acc: #26539f;
+    --on-acc: #ffffff;
+    color-scheme: light;
+  }
+  body {
+    background: #fff !important;
+    padding: 0 !important;
+  }
+  .site-nav,
+  .tabbar,
+  .site-footer,
+  [data-command-palette] {
+    display: none !important;
+  }
+  a {
+    color: inherit !important;
+  }
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+}
+
 /* "$ git …" caption */
 .cmd {
   font-family: var(--font-mono);

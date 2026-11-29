@@ -41,12 +41,19 @@ const role = career.headline.split(" · ")[0];
       <CommitLine hash={headHash} refs={[{ type: "head", branch: "main" }, { type: "remote", name: "origin/main" }]} />
       <h1 class="font-mono text-[clamp(36px,6vw,52px)] leading-[1.05] font-extrabold tracking-tight">Kaique</h1>
       <p class="text-[16px] text-ink2">{role} · {career.location}</p>
+      <a
+        href={path(lang, "resume")}
+        class="mt-2 inline-flex w-fit items-center gap-2 rounded-full bg-acc px-4 py-2 text-[15px] font-semibold text-on-acc no-underline hover:opacity-90"
+        data-umami-event="home-curriculo"
+      >
+        {tr("home.resume")} <span aria-hidden="true">→</span>
+      </a>
       <ul class="mt-1 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[13px]">
-        <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href={`https://${career.contacts.github}`} rel="me noopener">github</a></li>
-        <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href={`https://${career.contacts.linkedin}`} rel="me noopener">linkedin</a></li>
-        <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href="https://medium.com/@kailima" rel="me noopener">medium</a></li>
-        <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href={`/${lang}/rss.xml`}>rss</a></li>
-        <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href={`mailto:${career.contacts.email}`}>{career.contacts.email}</a></li>
+        <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href={`https://${career.contacts.github}`} rel="me noopener" data-umami-event="home-link" data-umami-event-destino="github">github</a></li>
+        <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href={`https://${career.contacts.linkedin}`} rel="me noopener" data-umami-event="home-link" data-umami-event-destino="linkedin">linkedin</a></li>
+        <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href="https://medium.com/@kailima" rel="me noopener" data-umami-event="home-link" data-umami-event-destino="medium">medium</a></li>
+        <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href={`/${lang}/rss.xml`} data-umami-event="home-link" data-umami-event-destino="rss">rss</a></li>
+        <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href={`mailto:${career.contacts.email}`} data-umami-event="home-link" data-umami-event-destino="email">{career.contacts.email}</a></li>
       </ul>
     </section>
 

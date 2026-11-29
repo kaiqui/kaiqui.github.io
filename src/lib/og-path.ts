@@ -7,6 +7,6 @@ export function ogImagePath(pathname: string, lang: "pt" | "en"): string {
   const rest = pathname.replace(/^\/(pt|en)\/?/, "").replace(/\/$/, "");
   if (!rest) return `/${lang}/og/index.png`;
   if (rest.startsWith("blog/tag/")) return `/${lang}/og/blog.png`;
-  if (/^(blog|carreira|career|projetos|projects|sobre|about)(\/[^/]+)?$/.test(rest)) return `/${lang}/og/${rest}.png`;
+  if (/^(blog|carreira|career|curriculo|resume|projetos|projects|sobre|about)(\/[^/]+)?$/.test(rest)) return `/${lang}/og/${rest}.png`;
   return `/${lang}/og/index.png`;
 }

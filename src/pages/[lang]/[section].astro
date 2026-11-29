@@ -7,26 +7,28 @@ import Base from "@/layouts/Base.astro";
 import CareerPage from "@/components/pages/CareerPage.astro";
 import ProjectsPage from "@/components/pages/ProjectsPage.astro";
 import AboutPage from "@/components/pages/AboutPage.astro";
+import ResumePage from "@/components/pages/ResumePage.astro";
 import { langs, sections, type Lang } from "@/i18n/ui";
 import { t } from "@/i18n/utils";
 import { getCareer } from "@/lib/content";
 import { person } from "@/lib/jsonld";
 
-type Page = "career" | "projects" | "about";
+type Page = "career" | "resume" | "projects" | "about";
 
 export function getStaticPaths() {
   // getStaticPaths runs in isolation: it can't see other frontmatter variables
-  const pages: Page[] = ["career", "projects", "about"];
+  const pages: Page[] = ["career", "resume", "projects", "about"];
   return langs.flatMap((lang) => pages.map((page) => ({ params: { lang, section: sections[page][lang] }, props: { page } })));
 }
 
 const { page } = Astro.props as { page: Page };
 const lang = Astro.params.lang as Lang;
 const tr = t(lang);
-const title = { career: tr("career.title"), projects: tr("projects.title"), about: tr("about.title") }[page];
+const title = { career: tr("career.title"), resume: tr("resume.title"), projects: tr("projects.title"), about: tr("about.title") }[page];
 const career = await getCareer(lang);
 const description = {
   career: `${career.headline}. ${career.summary.split(". ")[0]}.`,
+  resume: `${career.headline} · ${career.location}`,
   projects: tr("projects.lede"),
   about: `Kaique Lima · ${career.headline} · ${career.location}`,
 }[page];
@@ -46,6 +48,7 @@ const jsonLd =
 
 <Base lang={lang} title={title} description={description} jsonLd={jsonLd}>
   {page === "career" && <CareerPage lang={lang} />}
+  {page === "resume" && <ResumePage lang={lang} />}
   {page === "projects" && <ProjectsPage lang={lang} />}
   {page === "about" && <AboutPage lang={lang} />}
 </Base>

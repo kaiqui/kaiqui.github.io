@@ -8,12 +8,14 @@ interface Props {
 const { lang } = Astro.props;
 const tr = t(lang);
 const sha = (process.env.GITHUB_SHA ?? process.env.VERCEL_GIT_COMMIT_SHA ?? "0000000").slice(0, 7);
+const analytics = import.meta.env.PROD && !!import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
 const built = new Intl.DateTimeFormat(lang === "pt" ? "pt-BR" : "en", { dateStyle: "medium" }).format(new Date());
 ---
 
-<div class="mx-auto max-w-[1120px] px-4 sm:px-8">
+<div class="site-footer mx-auto max-w-[1120px] px-4 sm:px-8">
   <footer class="mt-10 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-5 pb-7 font-mono text-xs text-mu">
     <span>© {new Date().getFullYear()} Kaique Lima</span>
+    {analytics && <span>{tr("footer.analytics")}</span>}
     <span>{tr("footer.build")} <span class="text-git-hash">{sha}</span> · {built}</span>
     <span class="flex flex-wrap gap-4 sm:ml-auto">
       <span><kbd class="rounded border border-line px-1.5 text-ink2">c</kbd> {tr("footer.shortcutCareer")}</span>

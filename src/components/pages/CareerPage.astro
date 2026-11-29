@@ -3,7 +3,7 @@ import CareerGraph from "@/components/CareerGraph.astro";
 import SectionHead from "@/components/git/SectionHead.astro";
 import CopyButton from "@/components/CopyButton.astro";
 import type { Lang } from "@/i18n/ui";
-import { t } from "@/i18n/utils";
+import { path, t } from "@/i18n/utils";
 import { getCareer } from "@/lib/content";
 
 interface Props {
@@ -16,6 +16,14 @@ const career = await getCareer(lang);
 
 <div class="mx-auto grid max-w-[1120px] gap-5 px-4 py-10 sm:px-8">
   <SectionHead as="h1" cmd="git log --graph carreira" title={tr("career.title")} />
+  <a
+    href={path(lang, "resume")}
+    class="flex w-fit flex-wrap items-center gap-x-2 rounded-lg border border-line bg-surf px-3.5 py-2.5 text-[15px] text-ink no-underline hover:border-acc"
+    data-umami-event="carreira-curriculo"
+  >
+    <span class="font-semibold text-acc">{tr("resume.title")} →</span>
+    <span class="text-ink2">{tr("resume.pointer")}</span>
+  </a>
   <p class="font-mono text-sm font-bold text-acc">{career.headline}</p>
   <p class="max-w-[64ch] text-[17px] leading-relaxed text-ink2">{career.summary}</p>
 

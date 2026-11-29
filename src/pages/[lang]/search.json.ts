@@ -14,8 +14,9 @@ export const GET: APIRoute = async ({ params }) => {
   const tr = t(lang);
   const posts = await getPosts(lang);
   const index: SearchIndex = {
-    // Career always comes first: it's the page recruiters look for.
+    // Résumé and career come first: they're what recruiters look for.
     pages: [
+      { title: tr("resume.title"), href: path(lang, "resume"), shortcut: "r" },
       { title: tr("career.title"), href: path(lang, "career"), shortcut: "c" },
       { title: tr("blog.title"), href: path(lang, "blog") },
       { title: tr("projects.title"), href: path(lang, "projects") },

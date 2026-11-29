@@ -33,6 +33,21 @@ const hreflang = (l: Lang) => (l === "pt" ? "pt-BR" : "en");
 // x-default points at the Portuguese version when both exist
 const xDefault = alternate ? (lang === "pt" ? canonical : alternate) : undefined;
 const ogImage = new URL(ogImagePath(Astro.url.pathname, lang), Astro.site);
+// Umami Cloud (cookieless page views + data-umami-event clicks). Off in dev and when the id isn't set.
+const umamiId = import.meta.env.PROD ? import.meta.env.PUBLIC_UMAMI_WEBSITE_ID : undefined;
+const UMAMI = "https://cloud.umami.is";
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${umamiId ? ` ${UMAMI}` : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self' data:",
+  `connect-src 'self'${umamiId ? ` ${UMAMI} https://api-gateway.umami.dev` : ""}`,
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
 ---
 
 <!doctype html>
@@ -44,10 +59,7 @@ const ogImage = new URL(ogImagePath(Astro.url.pathname, lang), Astro.site);
       /* GitHub Pages can't send headers, so the CSP goes in a meta tag (frame-ancestors only works as a header).
          Production only: the dev server needs websockets and inline Vite scripts. */
       import.meta.env.PROD && (
-        <meta
-          http-equiv="Content-Security-Policy"
-          content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
-        />
+        <meta http-equiv="Content-Security-Policy" content={csp} />
       )
     }
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -80,6 +92,7 @@ const ogImage = new URL(ogImagePath(Astro.url.pathname, lang), Astro.site);
       /* Escape "<" so a value containing "</script>" can't break out of the tag. */
       jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />)
     }
+    {umamiId && <script is:inline defer src={`${UMAMI}/script.js`} data-website-id={umamiId} data-domains={Astro.site?.host} />}
     <slot name="head" />
     <script is:inline>
       (() => {

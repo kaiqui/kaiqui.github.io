@@ -13,27 +13,28 @@ const { lang } = Astro.props;
 const tr = t(lang);
 const current = getSection(Astro.url);
 
-const icons = {
+const icons: Record<string, string> = {
   home: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
   blog: '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h4"/>',
   projects: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
   career: '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-12 7"/>',
   about: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/>',
 };
-const items: { id: "home" | Section; href: string; label: string }[] = [
+const items: { id: "home" | Exclude<Section, "resume">; href: string; label: string }[] = [
   { id: "home", href: path(lang), label: tr("nav.home") },
   { id: "blog", href: path(lang, "blog"), label: tr("nav.blog") },
   { id: "projects", href: path(lang, "projects"), label: tr("nav.projects") },
   { id: "career", href: path(lang, "career"), label: tr("nav.career") },
   { id: "about", href: path(lang, "about"), label: tr("nav.about") },
 ];
-const active = current ?? "home";
+// the résumé lives under the career tab
+const active = current === "resume" ? "career" : (current ?? "home");
 ---
 
 <nav class="tabbar glass" aria-label={tr("nav.tabs")} data-tabbar>
   {
     items.map((it) => (
-      <a href={it.href} aria-current={it.id === active ? "page" : undefined} class:list={["tab", it.id === active && "tab-on"]}>
+      <a href={it.href} data-umami-event="aba" data-umami-event-destino={it.id} aria-current={it.id === active ? "page" : undefined} class:list={["tab", it.id === active && "tab-on"]}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[it.id]} />
         <span>{it.label}</span>
       </a>

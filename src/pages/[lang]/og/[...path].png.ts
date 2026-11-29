@@ -22,6 +22,7 @@ export const getStaticPaths = (async () => {
       ["index", undefined, "Kaique Lima", career.headline],
       [sections.blog[lang], "blog", tr("blog.title"), `Kaique Lima · ${career.headline}`],
       [sections.career[lang], "career", tr("career.title"), career.headline],
+      [sections.resume[lang], "resume", "Kaique Lima", `${tr("resume.title")} · ${career.headline}`],
       [sections.projects[lang], "projects", tr("projects.title"), tr("projects.lede")],
       [sections.about[lang], "about", tr("about.title"), `Kaique Lima · ${career.location}`],
     ];
