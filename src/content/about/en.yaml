@@ -25,7 +25,6 @@ config:
 now:
   updated: "2026-09"
   modified:
-    - "starting the Generative AI and LLMs specialization at PUC-Rio"
     - "writing part 4 of the observability cost series"
     - "going deeper into AI systems security (OWASP LLM Top 10, MITRE ATLAS)"
   untracked:

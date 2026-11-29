@@ -87,25 +87,33 @@ jobs:
 
   - id: tim
     org: { id: tim, name: TIM Brasil · via Engineering Brasil }
-    role: Site Reliability Engineer and Software Engineer
+    role: Software Engineer
     start: "2020-12"
     end: "2022-05"
-    bullets:
-      - Worked as an SRE and DevOps engineer on critical telecom systems, with incident management, root cause analysis and continuous improvement, across on-premise (Unix/Windows) and AWS environments.
-      - Built backend services in Java and Python (microservices, WebLogic, REST and SOAP APIs) for systems such as the Siebel CRM, rating and billing.
-      - Built an N3 support RPA with a machine learning engine (logistic regression) that decided actions and closed most tickets automatically.
-      - Automated operations with Shell Script and PL/SQL and machine learning models to forecast SLAs.
-      - Ran observability with Grafana, Prometheus and ELK, monitoring infrastructure, RabbitMQ queues and an Oracle database; CI/CD pipelines with Jenkins.
-    stack: [Java, Python, scikit-learn, AWS, Jenkins, Grafana, Prometheus, ELK, Oracle]
-    projects: [{ id: rpa-n3, label: "RPA de chamados N3 · motor de ML" }]
+    intro: Backend development of critical telecom systems (CRM, rating and billing) in agile squads (Scrum and Kanban).
+    groups:
+      - title: Backend development
+        items:
+          - Java and Python on high-criticality systems with a microservices architecture
+          - Integration through REST and SOAP APIs (XML/JSON) and messaging with RabbitMQ
+          - Weblogic application servers and Oracle database
+      - title: CI/CD and automation
+        items:
+          - "Automated Jenkins pipelines: build, automated tests and continuous deployment of backend applications"
+          - Automation of release and versioning processes
+          - Shell Script and PL/SQL scripts to reduce operational failures
+      - title: Quality and observability
+        items:
+          - Incident management, root cause analysis and continuous improvement
+          - Monitoring and troubleshooting of distributed applications with Grafana, Prometheus and ELK Stack
+          - On-premise (Unix/Windows) and AWS environments
+      - title: Collaboration
+        items:
+          - Technical documentation of processes and incidents in a wiki
+          - Close work with the CRM, network and billing teams
+    stack: [Java, Python, Microservices, AWS, CI/CD, Jenkins, REST APIs, Grafana, Prometheus, ELK Stack]
 
 education:
-  - id: puc-rio
-    org: { id: puc-rio, name: PUC-Rio }
-    title: Specialization in Generative AI and Large Language Models
-    status: planned
-    date: "2026-10"
-    note: starts Oct 2026 · 360 hours
   - id: fiap
     org: { id: fiap, name: FIAP }
     title: Postgraduate degree in Offensive Cybersecurity – Red Team

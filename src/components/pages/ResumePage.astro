@@ -103,11 +103,22 @@ const eduStatus = (e: (typeof career.education)[number]) =>
                 </p>
               </div>
             </div>
-            <ul class="bullets">
+            {job.intro && <p class="max-w-[70ch] text-[15.5px] leading-relaxed text-ink">{job.intro}</p>}
+            {job.groups.map((g) => (
+              <div class="group-block">
+                <h4 class="text-[14.5px] font-semibold text-ink2">{g.title}</h4>
+                <ul class="bullets">
+                  {g.items.map((it) => (
+                    <li>{it}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            {job.bullets.length > 0 && <ul class="bullets">
               {job.bullets.slice(0, SHOWN).map((b) => (
                 <li>{b}</li>
               ))}
-            </ul>
+            </ul>}
             {job.bullets.length > SHOWN && (
               <details class="more">
                 <summary class="no-print">{tr("resume.more", { n: job.bullets.length - SHOWN })}</summary>
@@ -234,6 +245,13 @@ const eduStatus = (e: (typeof career.education)[number]) =>
   }
   .bullets li::marker {
     color: var(--mu);
+  }
+  .group-block {
+    display: grid;
+    gap: 4px;
+  }
+  .group-block h4 {
+    break-after: avoid;
   }
   .more summary {
     cursor: pointer;

@@ -11,13 +11,15 @@ interface Props {
   period: string;
   location?: string;
   bullets?: string[];
+  intro?: string;
+  groups?: { title: string; items: string[] }[];
   stack?: string[];
   /** Links to project cards instead of describing them in the bullets. */
   projects?: { label: string; href: string }[];
   /** Heading level: 2 under a page h1, 3 under an h2 section. */
   level?: 2 | 3;
 }
-const { hash, refs, org, role, period, location, bullets = [], stack = [], projects = [], level = 2 } = Astro.props;
+const { hash, refs, org, role, period, location, bullets = [], intro, groups = [], stack = [], projects = [], level = 2 } = Astro.props;
 const H = `h${level}` as const;
 ---
 
@@ -32,6 +34,19 @@ const H = `h${level}` as const;
       </p>
     </div>
   </div>
+  {intro && <p class="mt-2 max-w-[70ch] text-[15px] text-ink2">{intro}</p>}
+  {
+    groups.map((g) => (
+      <div class="mt-2.5">
+        <p class="font-mono text-[12.5px] font-bold text-ink">{g.title}</p>
+        <ul class="mt-1 grid list-disc gap-1 pl-5 text-[15px] text-ink2 marker:text-mu">
+          {g.items.map((it) => (
+            <li>{it}</li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
   {
     bullets.length > 0 && (
       <ul class="mt-2 grid list-disc gap-1 pl-5 text-[15px] text-ink2 marker:text-mu">

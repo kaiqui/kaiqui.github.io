@@ -31,6 +31,8 @@ const { rows, edges } = careerGraph(career.jobs, career.education, (id) => short
           period={`${formatYearMonth(row.job.start, lang)} – ${formatYearMonth(row.job.end, lang)}`}
           location={row.job.location}
           bullets={row.job.bullets}
+          intro={row.job.intro}
+          groups={row.job.groups}
           stack={row.job.stack}
           projects={row.job.projects.map((pr) => ({ label: pr.label, href: `${path(lang, "projects")}#${pr.id}` }))}
         />

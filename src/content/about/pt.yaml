@@ -25,7 +25,6 @@ config:
 now:
   updated: "2026-09"
   modified:
-    - "começando a especialização em IA Generativa e LLMs na PUC-Rio"
     - "escrevendo a parte 4 da série de custo de observabilidade"
     - "me aprofundando em segurança de sistemas de IA (OWASP LLM Top 10, MITRE ATLAS)"
   untracked:

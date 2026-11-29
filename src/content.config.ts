@@ -72,7 +72,10 @@ const career = defineCollection({
         start: yearMonth,
         end: yearMonth.nullable(),
         location: z.string().optional(),
-        bullets: z.array(z.string()),
+        bullets: z.array(z.string()).default([]),
+        /** Opening sentence, for jobs described by grouped items instead of plain bullets. */
+        intro: z.string().optional(),
+        groups: z.array(z.object({ title: z.string(), items: z.array(z.string()) })).default([]),
         stack: z.array(z.string()).default([]),
         /** Links to project cards (by their collection id) instead of describing them in full. */
         projects: z.array(z.object({ id: z.string(), label: z.string() })).default([]),
