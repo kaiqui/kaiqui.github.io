@@ -34,7 +34,7 @@ skills:
 jobs:
   - id: jeitto
     org: { id: jeitto, name: Jeitto }
-    role: AI Engineer · AI Platform, SRE & AI Security
+    role: AI Engineer
     start: "2025-11"
     end: null
     intro: I build AI agents and LLM applications and take them to production (Python, Vertex AI/Gemini and OpenAI), with security and observability from the design up.
