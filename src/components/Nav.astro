@@ -12,7 +12,7 @@ const { lang, translations } = Astro.props;
 const tr = t(lang);
 const current = getSection(Astro.url);
 const other: Lang = lang === "pt" ? "en" : "pt";
-const links: Section[] = ["blog", "career", "resume", "projects", "about"];
+const links: Section[] = ["blog", "career", "projects", "about"];
 ---
 
 <header class="site-nav" data-nav data-blur={GLASS_BLUR}>

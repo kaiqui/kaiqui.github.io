@@ -13,6 +13,11 @@ import { tokyoNight } from "./src/lib/shiki-tokyo-night.ts";
 export default defineConfig({
   site: "https://kaiqui.github.io",
   trailingSlash: "always",
+  // the résumé page was merged into career
+  redirects: {
+    "/pt/curriculo": "/pt/carreira/",
+    "/en/resume": "/en/career/",
+  },
   i18n: {
     locales: ["pt", "en"],
     defaultLocale: "pt",

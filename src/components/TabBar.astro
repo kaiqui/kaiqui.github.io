@@ -21,15 +21,14 @@ const icons: Record<string, string> = {
   career: '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-12 7"/>',
   about: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/>',
 };
-const items: { id: "home" | Exclude<Section, "resume">; href: string; label: string }[] = [
+const items: { id: "home" | Section; href: string; label: string }[] = [
   { id: "home", href: path(lang), label: tr("nav.home") },
   { id: "blog", href: path(lang, "blog"), label: tr("nav.blog") },
   { id: "projects", href: path(lang, "projects"), label: tr("nav.projects") },
   { id: "career", href: path(lang, "career"), label: tr("nav.career") },
   { id: "about", href: path(lang, "about"), label: tr("nav.about") },
 ];
-// the résumé lives under the career tab
-const active = current === "resume" ? "career" : (current ?? "home");
+const active = current ?? "home";
 ---
 
 <nav class="tabbar glass" style={GLASS_BLUR} aria-label={tr("nav.tabs")} data-tabbar>
