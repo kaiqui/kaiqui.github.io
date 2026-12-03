@@ -17,6 +17,9 @@ description:
     in Slack, with explicit approval (HITL) for any write action. Triage time from
     ~30 min to ~3 min, an automatic first hypothesis within minutes and MTTR cut by
     ~40%.
+highlight:
+  pt: Triagem de incidentes de ~30 para ~3 minutos
+  en: Incident triage from ~30 to ~3 minutes
 language: Python · TypeScript
 color: "#3572A5"
 branch: privado

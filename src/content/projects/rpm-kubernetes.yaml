@@ -18,6 +18,9 @@ description:
     conversational AI assistant that queries GitHub and Datadog via MCP, with
     per-action human approval. Compliance coverage from ~40% to ~90% across
     hundreds of workloads; most low-risk drift fixed by automatic PRs.
+highlight:
+  pt: Conformidade de ~40% para ~90% em centenas de workloads
+  en: Compliance from ~40% to ~90% across hundreds of workloads
 language: Go · TypeScript · Python
 color: "#00ADD8"
 branch: privado

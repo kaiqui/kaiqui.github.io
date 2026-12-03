@@ -52,6 +52,8 @@ const projects = defineCollection({
     postKey: z.string().optional(),
     order: z.number().default(0),
     placeholder: z.boolean().default(false),
+    /** One-line result shown on the home. */
+    highlight: i18nText.optional(),
   }),
 });
 

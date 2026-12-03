@@ -1,13 +1,13 @@
 ---
+/**
+ * Home as a plain index: who I am in one paragraph, then three short sections
+ * (Now, Writing, Projects). No git decoration here; the rest of the site keeps it.
+ */
 import Base from "@/layouts/Base.astro";
-import HomeLog from "@/components/HomeLog.astro";
-import CommitLine from "@/components/git/CommitLine.astro";
-import SectionHead from "@/components/git/SectionHead.astro";
-import RepoCard from "@/components/git/RepoCard.astro";
 import { langs, type Lang } from "@/i18n/ui";
 import { path, t } from "@/i18n/utils";
 import { getCareer, getPosts, getProjects } from "@/lib/content";
-import { shortHash } from "@/lib/hash";
+import { formatDate, formatYearMonth } from "@/lib/format";
 import { person } from "@/lib/jsonld";
 
 export function getStaticPaths() {
@@ -16,10 +16,15 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const tr = t(lang);
 const career = await getCareer(lang);
+const posts = (await getPosts(lang)).slice(0, 4);
 const projects = (await getProjects()).filter((p) => p.featured).slice(0, 2);
-const allPosts = await getPosts(lang);
-const headHash = allPosts.find((p) => !p.series)?.hash ?? "0000000";
-const role = career.headline.split(" · ")[0];
+const current = career.jobs.find((j) => j.end === null);
+const links = [
+  ["github", `https://${career.contacts.github}`],
+  ["linkedin", `https://${career.contacts.linkedin}`],
+  ["medium", "https://medium.com/@kailima"],
+  ["rss", `/${lang}/rss.xml`],
+] as const;
 ---
 
 <Base
@@ -30,62 +35,100 @@ const role = career.headline.split(" · ")[0];
     person({
       jobTitle: career.headline,
       email: career.contacts.email,
-      worksFor: career.jobs.find((j) => j.end === null)?.org.name,
+      worksFor: current?.org.name,
       sameAs: [`https://${career.contacts.linkedin}`, career.contacts.github && `https://${career.contacts.github}`, "https://medium.com/@kailima"].filter(Boolean) as string[],
       lang,
     }),
   ]}
 >
-  <div class="mx-auto max-w-[1120px] px-4 sm:px-8">
-    <section class="grid gap-2 pt-[clamp(28px,6vw,56px)] pb-8">
-      <CommitLine hash={headHash} refs={[{ type: "head", branch: "main" }, { type: "remote", name: "origin/main" }]} />
-      <h1 class="font-mono text-[clamp(36px,6vw,52px)] leading-[1.05] font-extrabold tracking-tight">Kaique</h1>
-      <p class="text-[16px] text-ink2">{role} · {career.location}</p>
-      <a
-        href={path(lang, "career")}
-        class="mt-2 inline-flex w-fit items-center gap-2 rounded-full bg-acc px-4 py-2 text-[15px] font-semibold text-on-acc no-underline hover:opacity-90"
-        data-umami-event="home-curriculo"
-      >
-        {tr("home.resume")} <span aria-hidden="true">→</span>
-      </a>
-      <ul class="mt-1 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[13px]">
-        <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href={`https://${career.contacts.github}`} rel="me noopener" data-umami-event="home-link" data-umami-event-destino="github">github</a></li>
-        <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href={`https://${career.contacts.linkedin}`} rel="me noopener" data-umami-event="home-link" data-umami-event-destino="linkedin">linkedin</a></li>
-        <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href="https://medium.com/@kailima" rel="me noopener" data-umami-event="home-link" data-umami-event-destino="medium">medium</a></li>
-        <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href={`/${lang}/rss.xml`} data-umami-event="home-link" data-umami-event-destino="rss">rss</a></li>
-        <li><a class="border-b border-line text-ink2 no-underline hover:text-acc" href={`mailto:${career.contacts.email}`} data-umami-event="home-link" data-umami-event-destino="email">{career.contacts.email}</a></li>
+  <div class="home mx-auto grid max-w-[760px] gap-10 px-4 pt-[clamp(32px,7vw,64px)] pb-12 sm:px-8">
+    <section class="grid gap-3">
+      <h1 class="font-mono text-[clamp(34px,6vw,48px)] leading-[1.05] font-extrabold tracking-tight">Kaique Lima</h1>
+      <p class="text-[17px] text-ink2">{career.headline}</p>
+      <p class="max-w-[62ch] text-[17px] leading-relaxed text-ink2">{tr("home.lede")}</p>
+      <ul class="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[13px]">
+        {
+          links.map(([label, href]) => (
+            <li>
+              <a class="border-b border-line text-ink2 no-underline hover:text-acc" href={href} rel={href.startsWith("http") ? "me noopener" : undefined} data-umami-event="home-link" data-umami-event-destino={label}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </section>
 
-    <section class="pb-4">
-      <h2 class="sr-only">{tr("home.log")}</h2>
-      <HomeLog lang={lang} />
+    {
+      current && (
+        <section>
+          <h2 class="label">{tr("home.now")}</h2>
+          <a href={path(lang, "career")} class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-b border-line py-3 no-underline" data-umami-event="home-curriculo">
+            <span class="font-semibold text-ink">{tr("home.nowRole", { role: current.role.split(" · ")[0], org: current.org.name })}</span>
+            <span class="text-[14px] text-mu">{tr("home.since", { date: formatYearMonth(current.start, lang) })}</span>
+          </a>
+        </section>
+      )
+    }
+
+    <section>
+      <h2 class="label">{tr("home.writing")}</h2>
+      <ul>
+        {
+          posts.map((p) => (
+            <li class="row">
+              <span class="block text-[13px] text-mu">
+                {formatDate(p.date, lang)}
+                {p.fallback && <span class="ml-1.5 rounded border border-line px-1 font-mono text-[11px]">{tr("blog.onlyIn")}</span>}
+              </span>
+              <a href={p.href} class="text-[16.5px] leading-snug font-semibold text-ink no-underline hover:text-acc">{p.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={path(lang, "blog")} class="more">{tr("home.allPosts")} →</a>
     </section>
 
     {
       projects.length > 0 && (
-        <section class="grid gap-3 pt-8">
-          <SectionHead cmd="git remote -v" title={tr("home.projects")} href={path(lang, "projects")} linkLabel={tr("all")} />
-          <div class="grid gap-3 sm:grid-cols-2">
-            {projects.map((p) => {
-              const post = allPosts.find((x) => x.key === p.postKey);
-              return (
-                <RepoCard
-                  name={p.name}
-                  description={p.description[lang]}
-                  language={p.language}
-                  color={p.color}
-                  branch={p.branch}
-                  hash={shortHash("project", p.name)}
-                  repo={p.repo}
-                  codeLabel={tr("projects.code")}
-                  post={post ? { href: post.href, label: tr("projects.post") } : undefined}
-                />
-              );
-            })}
-          </div>
+        <section>
+          <h2 class="label">{tr("home.projects")}</h2>
+          <ul>
+            {projects.map((p) => (
+              <li class="row">
+                <a href={`${path(lang, "projects")}#${p.id}`} class="block font-semibold text-ink no-underline hover:text-acc">{p.name}</a>
+                {p.highlight && <span class="text-[15px] text-ink2">{p.highlight[lang]}</span>}
+              </li>
+            ))}
+          </ul>
+          <a href={path(lang, "projects")} class="more">{tr("home.allProjects")} →</a>
         </section>
       )
     }
   </div>
 </Base>
+
+<style>
+  .label {
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mu);
+  }
+  .row {
+    display: block;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .more {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--acc);
+    text-decoration: none;
+  }
+  .more:hover {
+    text-decoration: underline;
+  }
+</style>
