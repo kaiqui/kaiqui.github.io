@@ -17,11 +17,11 @@ contacts:
 
 skills:
   - group: AI Platform
-    items: [agentes de IA, RAG, MCP, function calling, context engineering, structured outputs, evals, human in the loop]
+    items: [agentes de IA, RAG, MCP, function calling, context engineering, structured outputs, evals, human in the loop, LLMOps, MLOps]
   - group: AI Security
     items: [OWASP Top 10 for LLM Applications, MITRE ATLAS, prompt injection, data leakage, tool abuse, guardrails, agentic authorization]
   - group: LLM e cloud
-    items: [Google Vertex AI, Gemini, AgentScope, embeddings, busca vetorial, GCP, AWS]
+    items: [Google Vertex AI, Gemini, OpenAI, LangChain, LangGraph, AgentScope, embeddings, busca vetorial, GCP, AWS]
   - group: Plataforma
     items: [Python, Go, Java, Kotlin, FastAPI, Kubernetes, GKE, Docker, Terraform, GitHub Actions, arquitetura orientada a eventos]
   - group: Confiabilidade
@@ -37,17 +37,31 @@ jobs:
     role: AI Engineer · AI Platform, SRE & AI Security
     start: "2025-11"
     end: null
-    bullets:
-      - Desenvolve agentes de IA para investigação assistida de incidentes, integrando webhooks, FastAPI, APIs do Datadog, Vertex AI com Gemini e Slack para coleta de evidências, correlação de sinais e geração de hipóteses técnicas.
-      - Estrutura integrações de ferramentas por MCP e function calling, permitindo que agentes consultem observabilidade, inspecionem workloads Kubernetes e interajam com repositórios sob controles de autenticação, autorização e supervisão humana.
-      - Aplica threat modeling a arquiteturas com LLMs, RAG, MCP e function calling, avaliando riscos de prompt injection, vazamento de dados, uso indevido de ferramentas e excesso de privilégios.
-      - Define padrões de segurança para integrações entre modelos e sistemas corporativos, com segregação de permissões, proteção de credenciais e limitação de ações sensíveis.
-      - Implementa RAG para consulta semântica de runbooks, postmortems, documentação técnica e definições de SLO, com controle de acesso às fontes, gerenciamento de contexto, structured outputs e rastreabilidade das respostas.
-      - Desenvolve uma plataforma interna de Reliability Posture Management com operador Kubernetes em Python/Kopf, CRDs, scoring de resiliência, segurança, performance e custo, e automações de remediação via GitHub.
-      - Define SLOs e SLIs e automatiza monitores Datadog com Terraform para serviços críticos em GKE, apoiando investigação, postmortems e melhoria contínua.
-      - Liderou a migração da observabilidade de New Relic para Datadog, unificando métricas, logs e traces e reduzindo custo e fragmentação de ferramentas.
-      - Contribui na definição de arquitetura, stack e padrões técnicos para iniciativas internas de IA e plataforma, junto de desenvolvimento, segurança, arquitetura, produto e operações.
-    stack: [Python, FastAPI, Go, Vertex AI, Gemini, MCP, RAG, GKE, Kopf, Terraform, Datadog, GitHub Actions]
+    intro: Desenvolvo e coloco em produção agentes de IA e aplicações com LLMs (Python, Vertex AI/Gemini e OpenAI), com segurança e observabilidade desde o desenho.
+    groups:
+      - title: Agentes de IA e LLMs
+        items:
+          - "Sistema multiagente em Python que investiga incidentes com dados reais do Datadog, GitHub e Jira via MCP e gera hipóteses com Vertex AI/Gemini: a triagem caiu de ~30 para ~3 minutos e o MTTR, em ~40%."
+          - Agentes que identificam a causa raiz de incidentes e aplicam a correção em produção, com aprovação humana antes de cada ação.
+          - Integração de ferramentas por MCP e function calling, com structured outputs e context engineering, usando os frameworks LangChain, LangGraph e AgentScope.
+          - APIs com FastAPI e integrações com Slack e webhooks.
+      - title: RAG e busca semântica
+        items:
+          - RAG sobre runbooks, postmortems, documentação técnica e definições de SLO, com embeddings e busca vetorial, controle de acesso às fontes e rastreabilidade das respostas.
+      - title: Segurança de IA
+        items:
+          - "Threat modeling de arquiteturas com LLMs, RAG e MCP, seguindo OWASP Top 10 for LLM Applications e MITRE ATLAS: prompt injection, vazamento de dados, abuso de ferramentas e excesso de privilégio."
+          - Guardrails nos agentes, com filtros de entrada e saída e mascaramento de dados pessoais, em linha com a LGPD.
+          - Permissão mínima por ferramenta e aprovação humana (human in the loop) nas ações sensíveis.
+          - "Padrões de segurança para integrar modelos a sistemas internos: segregação de permissões e proteção de credenciais."
+      - title: Qualidade e operação
+        items:
+          - "LLMOps e MLOps do ciclo dos agentes: deploy, avaliação contínua e monitoramento em produção."
+          - Avaliação (evals) das respostas e hipóteses dos agentes antes e depois de cada mudança.
+          - Deploy em GKE com Terraform e CI/CD no GitHub Actions, com observabilidade no Datadog.
+          - "Plataforma de Reliability Posture Management (operador Kubernetes em Python/Kopf): a conformidade subiu de ~40% para ~90% em centenas de workloads, com correções por PR automático."
+          - Liderei a migração de New Relic para Datadog.
+    stack: [Python, LangChain, LangGraph, AgentScope, OpenAI, Vertex AI, Gemini, MCP, RAG, FastAPI, GKE, Kopf, Terraform, Datadog, GitHub Actions]
 
   - id: itau
     org: { id: itau, name: Itaú Unibanco }

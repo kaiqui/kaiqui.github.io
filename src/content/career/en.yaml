@@ -17,11 +17,11 @@ contacts:
 
 skills:
   - group: AI Platform
-    items: [AI agents, RAG, MCP, function calling, context engineering, structured outputs, evals, human in the loop]
+    items: [AI agents, RAG, MCP, function calling, context engineering, structured outputs, evals, human in the loop, LLMOps, MLOps]
   - group: AI Security
     items: [OWASP Top 10 for LLM Applications, MITRE ATLAS, prompt injection, data leakage, tool abuse, guardrails, agentic authorization]
   - group: LLMs and cloud
-    items: [Google Vertex AI, Gemini, AgentScope, embeddings, vector search, GCP, AWS]
+    items: [Google Vertex AI, Gemini, OpenAI, LangChain, LangGraph, AgentScope, embeddings, vector search, GCP, AWS]
   - group: Platform
     items: [Python, Go, Java, Kotlin, FastAPI, Kubernetes, GKE, Docker, Terraform, GitHub Actions, event-driven architecture]
   - group: Reliability
@@ -37,17 +37,31 @@ jobs:
     role: AI Engineer · AI Platform, SRE & AI Security
     start: "2025-11"
     end: null
-    bullets:
-      - Builds AI agents for assisted incident investigation, wiring webhooks, FastAPI, Datadog APIs, Vertex AI with Gemini and Slack to gather evidence, correlate signals and generate technical hypotheses.
-      - Designs tool integrations through MCP and function calling so agents can query observability, inspect Kubernetes workloads and work with repositories under authentication, authorization and human-oversight controls.
-      - Applies threat modeling to architectures with LLMs, RAG, MCP and function calling, assessing prompt injection, data leakage, tool misuse and excessive privilege.
-      - Sets security standards for integrations between models and corporate systems, with permission segregation, credential protection and limits on sensitive actions.
-      - Implements RAG for semantic search over runbooks, postmortems, technical docs and SLO definitions, with source access control, context management, structured outputs and traceable answers.
-      - Builds an internal Reliability Posture Management platform with a Kubernetes operator in Python/Kopf, CRDs, resilience, security, performance and cost scoring, and remediation automation through GitHub.
-      - Defines SLOs and SLIs and automates Datadog monitors with Terraform for critical services on GKE, supporting investigations, postmortems and continuous improvement.
-      - Led the observability migration from New Relic to Datadog, unifying metrics, logs and traces and cutting cost and tool fragmentation.
-      - Helps define architecture, stack and technical standards for internal AI and platform initiatives alongside engineering, security, architecture, product and operations.
-    stack: [Python, FastAPI, Go, Vertex AI, Gemini, MCP, RAG, GKE, Kopf, Terraform, Datadog, GitHub Actions]
+    intro: I build AI agents and LLM applications and take them to production (Python, Vertex AI/Gemini and OpenAI), with security and observability from the design up.
+    groups:
+      - title: AI agents and LLMs
+        items:
+          - "A multi-agent system in Python that investigates incidents with real data from Datadog, GitHub and Jira via MCP and proposes hypotheses with Vertex AI/Gemini: triage dropped from ~30 to ~3 minutes and MTTR by ~40%."
+          - Agents that find the root cause of incidents and apply the fix in production, with human approval before each action.
+          - Tool integration through MCP and function calling, with structured outputs and context engineering, using the LangChain, LangGraph and AgentScope frameworks.
+          - FastAPI services and integrations with Slack and webhooks.
+      - title: RAG and semantic search
+        items:
+          - RAG over runbooks, postmortems, technical docs and SLO definitions, with embeddings and vector search, access control on sources and traceable answers.
+      - title: AI security
+        items:
+          - "Threat modeling of architectures with LLMs, RAG and MCP, following the OWASP Top 10 for LLM Applications and MITRE ATLAS: prompt injection, data leakage, tool abuse and excessive privilege."
+          - Guardrails on the agents, with input and output filters and masking of personal data, in line with LGPD (Brazil's data protection law).
+          - Least privilege per tool and human approval (human in the loop) for sensitive actions.
+          - "Security patterns for connecting models to internal systems: permission segregation and credential protection."
+      - title: Quality and operations
+        items:
+          - "LLMOps and MLOps across the agents' lifecycle: deployment, continuous evaluation and production monitoring."
+          - Evaluation (evals) of the agents' answers and hypotheses before and after each change.
+          - Deployment on GKE with Terraform and CI/CD on GitHub Actions, with observability in Datadog.
+          - "A Reliability Posture Management platform (a Kubernetes operator in Python/Kopf): compliance rose from ~40% to ~90% across hundreds of workloads, with fixes shipped as automatic PRs."
+          - Led the observability migration from New Relic to Datadog.
+    stack: [Python, LangChain, LangGraph, AgentScope, OpenAI, Vertex AI, Gemini, MCP, RAG, FastAPI, GKE, Kopf, Terraform, Datadog, GitHub Actions]
 
   - id: itau
     org: { id: itau, name: Itaú Unibanco }
