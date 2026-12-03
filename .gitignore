@@ -30,3 +30,6 @@ pnpm-debug.log*
 
 # documentos pessoais na raiz (perfil, CVs) não vão para o repositório público
 /*.pdf
+
+# gerador local dos currículos em PDF (tem telefone e versões de trabalho)
+/curriculo/
