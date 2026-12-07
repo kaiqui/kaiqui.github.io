@@ -34,11 +34,17 @@ skills:
 jobs:
   - id: jeitto
     org: { id: jeitto, name: Jeitto }
-    role: AI Engineer
+    role: Site Reliability Engineer (SRE)
     start: "2025-11"
     end: null
-    intro: I build AI agents and LLM applications and take them to production (Python, Vertex AI/Gemini and OpenAI), with security and observability from the design up.
+    intro: I keep critical services on GKE reliable, and I build AI agents and LLM applications and take them to production (Python, Vertex AI/Gemini and OpenAI), with security and observability from the design up.
     groups:
+      - title: SRE and platform
+        items:
+          - I define SLOs and SLIs and automate Datadog monitors with Terraform for critical services on GKE, supporting incident investigation, postmortems and continuous improvement.
+          - "A Reliability Posture Management platform (a Kubernetes operator in Python/Kopf): compliance rose from ~40% to ~90% across hundreds of workloads, with fixes shipped as automatic PRs."
+          - Led the observability migration from New Relic to Datadog, unifying metrics, logs and traces and cutting cost and tool sprawl.
+          - Deployment on GKE with Terraform and CI/CD on GitHub Actions.
       - title: AI agents and LLMs
         items:
           - "A multi-agent system in Python that investigates incidents with real data from Datadog, GitHub and Jira via MCP and proposes hypotheses with Vertex AI/Gemini: triage dropped from ~30 to ~3 minutes and MTTR by ~40%."
@@ -54,24 +60,22 @@ jobs:
           - Guardrails on the agents, with input and output filters and masking of personal data, in line with LGPD (Brazil's data protection law).
           - Least privilege per tool and human approval (human in the loop) for sensitive actions.
           - "Security patterns for connecting models to internal systems: permission segregation and credential protection."
-      - title: Quality and operations
+      - title: Running the agents
         items:
           - "LLMOps and MLOps across the agents' lifecycle: deployment, continuous evaluation and production monitoring."
           - Evaluation (evals) of the agents' answers and hypotheses before and after each change.
-          - Deployment on GKE with Terraform and CI/CD on GitHub Actions, with observability in Datadog.
-          - "A Reliability Posture Management platform (a Kubernetes operator in Python/Kopf): compliance rose from ~40% to ~90% across hundreds of workloads, with fixes shipped as automatic PRs."
-          - Led the observability migration from New Relic to Datadog.
     stack: [Python, LangChain, LangGraph, AgentScope, OpenAI, Vertex AI, Gemini, MCP, RAG, FastAPI, GKE, Kopf, Terraform, Datadog, GitHub Actions]
 
   - id: itau
     org: { id: itau, name: Itaú Unibanco }
-    role: Software Engineer · Java/Kotlin
+    role: Site Reliability Engineer (SRE)
     start: "2024-07"
     end: "2025-11"
     bullets:
-      - Built and maintained backend microservices in Java, Kotlin and Spring Boot on the Modo Protegido team — the Itaú app's security layer — in a high-criticality banking environment.
+      - Reliability of the Modo Protegido microservices — the Itaú app's security layer — in Java, Kotlin and Spring Boot, in a high-criticality banking environment, reviewing architectures for resilience and observability.
+      - SLOs and SLIs with Splunk, incident investigation, root cause analyses and recurrence-prevention plans.
+      - Took part in the team's Datadog rollout, testing and validating the tool during the migration from AppDynamics.
       - Worked with AWS (ECS, EKS, EC2, Lambda, SQS, SNS and DynamoDB) with availability, scalability, security and operational efficiency in mind.
-      - Took part in the team's Datadog rollout, testing and validating the tool during the migration from AppDynamics; worked with Splunk, SLOs and SLIs in investigations and root cause analyses.
       - Built CI/CD pipelines with GitHub Actions and provisioned infrastructure with Terraform, supporting technical designs and architecture reviews.
     stack: [Java, Kotlin, Spring Boot, AWS, EKS, Datadog, Splunk, Terraform, GitHub Actions]
     projects: [{ id: datadog-tracing-lib, label: "kaiqui/datadog-tracing-lib" }]
@@ -136,26 +140,26 @@ jobs:
 
   - id: tim
     org: { id: tim, name: TIM Brasil · via Engineering Brasil }
-    role: Software Engineer
+    role: Site Reliability Engineer (SRE)
     start: "2020-01"
     end: "2022-05"
-    intro: Backend development on the OMS (Order Management System) team, a critical telecom system, in agile squads (Scrum and Kanban).
+    intro: SRE on the OMS (Order Management System) team, a critical telecom system, in agile squads (Scrum and Kanban).
     groups:
-      - title: Backend development
+      - title: Incidents and observability
         items:
-          - Java and Python on high-criticality systems with a microservices architecture
-          - Integration through REST and SOAP APIs (XML/JSON) and messaging with RabbitMQ
-          - Weblogic application servers and Oracle database
+          - Incident management, root cause analysis and continuous improvement
+          - Monitoring and troubleshooting of distributed applications with Grafana, Prometheus and ELK Stack
+          - On-premise (Unix/Windows) and AWS environments
       - title: CI/CD and automation
         items:
           - "Automated Jenkins pipelines: build, automated tests and continuous deployment of backend applications"
           - Automation of release and versioning processes
           - Shell Script and PL/SQL scripts to reduce operational failures
-      - title: Quality and observability
+      - title: Running critical systems
         items:
-          - Incident management, root cause analysis and continuous improvement
-          - Monitoring and troubleshooting of distributed applications with Grafana, Prometheus and ELK Stack
-          - On-premise (Unix/Windows) and AWS environments
+          - Java and Python on high-criticality systems with a microservices architecture
+          - Integration through REST and SOAP APIs (XML/JSON) and messaging with RabbitMQ
+          - Weblogic application servers and Oracle database
       - title: Collaboration
         items:
           - Technical documentation of processes and incidents in a wiki
