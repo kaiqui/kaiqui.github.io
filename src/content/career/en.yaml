@@ -27,7 +27,7 @@ skills:
   - group: Reliability
     items: [Datadog, Splunk, metrics, logs, traces, SLOs and SLIs, RCA, postmortems, incident management]
   - group: AppSec and DevSecOps
-    items: [threat modeling, secure by design, code review, web/API/mobile pentesting, SAST, DAST, IAST, RASP, SCA, supply chain, IAM, RBAC, secrets management]
+    items: [threat modeling, secure by design, code review, web/API/mobile pentesting, Burp Suite, Nmap, Metasploit, SAST, DAST, IAST, RASP, SCA, supply chain, IAM, RBAC, secrets management]
   - group: Governance
     items: [PCI DSS, LGPD, ISO 27001, risk analysis]
 
@@ -64,6 +64,7 @@ jobs:
         items:
           - "LLMOps and MLOps across the agents' lifecycle: deployment, continuous evaluation and production monitoring."
           - Evaluation (evals) of the agents' answers and hypotheses before and after each change.
+          - "Resilient agent execution: retry with backoff, timeouts, circuit breakers, model fallback and recovery of interrupted runs."
     stack: [Python, LangChain, LangGraph, AgentScope, OpenAI, Vertex AI, Gemini, MCP, RAG, FastAPI, GKE, Kopf, Terraform, Datadog, GitHub Actions]
 
   - id: itau
@@ -82,13 +83,14 @@ jobs:
 
   - id: luizalabs
     org: { id: luizalabs, name: Luizalabs · via Sinqia }
-    role: Application Security Engineer
+    role: Application Security Engineer (Pentest / Red Team)
     start: "2023-07"
     end: "2024-02"
     bullets:
-      - "AppSec: threat modeling, secure code review and pentesting on web and mobile apps, APIs and e-commerce business flows, with risk-based vulnerability prioritization."
+      - "Pentesting of web and mobile apps, APIs and e-commerce business flows with Burp Suite, Nmap and Metasploit, plus threat modeling and secure code review, with risk-based vulnerability prioritization."
+      - "Technical reports with evidence, severity and mitigation guidance, and retests to validate fixes with the teams."
       - "DevSecOps: integrated SAST, SCA, secret detection, DAST and IAST/RASP into the CI/CD pipeline, with security gates and remediation before deploy."
-      - "Red Team: offensive testing on applications and integrations, assessing real exploitation of vulnerabilities and chained abuse paths."
+      - "Red Team: offensive testing on applications and integrations, chaining flaws into multi-step attacks to show real exploitation and business impact; security testing of cloud (GCP) and WAF."
       - Led the code-analysis tooling migration from Fortify to Snyk, cutting false positives and improving adoption by the development teams.
       - Built internal CLIs, SDKs and automation to increase adoption of security controls and improve developer experience.
     stack: [SAST, SCA, secret detection, DAST, IAST, RASP, Snyk, threat modeling, AWS]
@@ -96,13 +98,13 @@ jobs:
 
   - id: pagbank
     org: { id: pagbank, name: PagBank PagSeguro }
-    role: Application Security Engineer
+    role: Application Security Engineer (Pentest / Red Team)
     start: "2023-02"
     end: "2023-07"
     bullets:
-      - "AppSec: secure SDLC for APIs, web and mobile in a financial environment, with code review, vulnerability analysis and remediation guidance."
+      - "Pentesting of APIs, web and mobile apps and transactional flows with Burp Suite, Nmap and Metasploit in a regulated financial environment (PCI DSS), plus code review and secure SDLC."
       - "DevSecOps: automated controls in Jenkins pipelines and IaC (Terraform, CloudFormation), with SAST, DAST and SCA, and a WAF on CloudFront."
-      - "Red Team: threat modeling and security testing on transactional flows, plus security incident management and response."
+      - "Red Team: threat modeling and security testing on transactional flows and AWS infrastructure, with technical reports, fix retests and security incident management and response."
       - Applied security frameworks (OWASP Top 10/SAMM, NIST SSDF, CIS Controls and MITRE ATT&CK) and supported PCI DSS, LGPD, ISO 27001 and SOX compliance.
     stack: [SAST, DAST, SCA, Jenkins, Terraform, CloudFormation, WAF, PCI DSS]
 
@@ -169,7 +171,7 @@ jobs:
 education:
   - id: fiap
     org: { id: fiap, name: FIAP }
-    title: Postgraduate degree in Offensive Cybersecurity – Red Team
+    title: Pós-Tech in Offensive Cybersecurity – Red Team
     status: done
     date: "2024"
   - id: fatec
